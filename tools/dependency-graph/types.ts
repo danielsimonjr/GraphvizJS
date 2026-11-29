@@ -95,6 +95,8 @@ export interface Stats {
 }
 
 export interface Analysis {
+  /** The package name from package.json; written as metadata.name of the JSON graph. */
+  name: string;
   files: ParsedFile[];
   testFiles: ParsedFile[];
   modules: ModuleMap;

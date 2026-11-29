@@ -11,6 +11,7 @@ export function renderMermaid(modules: ModuleMap, edges: ModuleEdges): string {
 
 export function renderJson(a: Analysis): string {
   const model = {
+    metadata: { name: a.name },
     stats: a.stats,
     modules: Object.fromEntries(a.modules),
     moduleEdges: Object.fromEntries([...a.moduleEdges].map(([k, v]) => [k, [...v]])),

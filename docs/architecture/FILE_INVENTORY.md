@@ -199,9 +199,9 @@ This report lists each source file that the map census finds, with a disposition
 | `test/tools/analyze.test.ts` | (root) | tests | test | 173 |
 | `test/tools/categorize.test.ts` | (root) | tests | test | 54 |
 | `test/tools/docs-check.test.ts` | (root) | tests | test | 26 |
-| `test/tools/index.test.ts` | (root) | tests | test | 73 |
+| `test/tools/index.test.ts` | (root) | tests | test | 77 |
 | `test/tools/ipc.test.ts` | (root) | tests | test | 117 |
-| `test/tools/render.test.ts` | (root) | tests | test | 114 |
+| `test/tools/render.test.ts` | (root) | tests | test | 119 |
 | `test/tools/rules.test.ts` | (root) | tests | test | 96 |
 | `test/tools/scan.test.ts` | (root) | tests | test | 156 |
 | `test/utils/debounce.test.ts` | (root) | tests | test | 84 |
@@ -210,12 +210,12 @@ This report lists each source file that the map census finds, with a disposition
 | `test/workspace/resize.test.ts` | (root) | tests | test | 80 |
 | `tools/dependency-graph/analyze.ts` | (root) | tools | tool | 199 |
 | `tools/dependency-graph/categorize.ts` | (root) | tools | tool | 47 |
-| `tools/dependency-graph/index.ts` | (root) | tools | tool | 202 |
+| `tools/dependency-graph/index.ts` | (root) | tools | tool | 206 |
 | `tools/dependency-graph/ipc.ts` | (root) | tools | tool | 103 |
-| `tools/dependency-graph/render.ts` | (root) | tools | tool | 159 |
+| `tools/dependency-graph/render.ts` | (root) | tools | tool | 160 |
 | `tools/dependency-graph/rules.ts` | (root) | tools | tool | 90 |
 | `tools/dependency-graph/scan.ts` | (root) | tools | tool | 193 |
-| `tools/dependency-graph/types.ts` | (root) | tools | tool | 118 |
+| `tools/dependency-graph/types.ts` | (root) | tools | tool | 120 |
 | `tools/docs-check/index.ts` | (root) | tools | tool | 102 |
 | `vite.config.ts` | (root) | config | config | 64 |
 | `vitest.config.ts` | (root) | config | config | 27 |

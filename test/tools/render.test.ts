@@ -3,6 +3,7 @@ import { renderJson, renderMarkdown, renderMermaid } from '../../tools/dependenc
 import type { Analysis } from '../../tools/dependency-graph/types';
 
 const analysis = (): Analysis => ({
+  name: 'graphvizjs-desktop-client',
   files: [{ path: 'src/preview/render.ts', internalDeps: [], exports: ['render'], loc: 10 }],
   testFiles: [],
   modules: new Map([['preview', ['src/preview/render.ts']]]),
@@ -37,6 +38,12 @@ describe('renderMermaid', () => {
 });
 
 describe('renderJson', () => {
+  it('names the graph after the package (metadata.name)', () => {
+    expect(JSON.parse(renderJson(analysis())).metadata).toEqual({
+      name: 'graphvizjs-desktop-client',
+    });
+  });
+
   it('produces valid JSON with modules as arrays', () => {
     const parsed = JSON.parse(renderJson(analysis()));
     expect(parsed.modules.preview).toEqual(['src/preview/render.ts']);

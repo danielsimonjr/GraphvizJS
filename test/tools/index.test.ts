@@ -24,6 +24,10 @@ describe('staleDocs', () => {
 describe('buildAnalysis (real repo)', () => {
   const a = buildAnalysis(process.cwd());
 
+  it('takes the graph name from package.json', () => {
+    expect(a.name).toBe('graphvizjs-desktop-client');
+  });
+
   it('discovers the real module structure incl. the headless layers', () => {
     for (const mod of [
       'editor',

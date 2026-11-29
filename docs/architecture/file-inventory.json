@@ -1105,7 +1105,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 73
+      "loc": 77
     },
     {
       "file": "test/tools/ipc.test.ts",
@@ -1119,7 +1119,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 114
+      "loc": 119
     },
     {
       "file": "test/tools/rules.test.ts",
@@ -1182,7 +1182,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 202
+      "loc": 206
     },
     {
       "file": "tools/dependency-graph/ipc.ts",
@@ -1196,7 +1196,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 159
+      "loc": 160
     },
     {
       "file": "tools/dependency-graph/rules.ts",
@@ -1217,7 +1217,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 118
+      "loc": 120
     },
     {
       "file": "tools/docs-check/index.ts",
