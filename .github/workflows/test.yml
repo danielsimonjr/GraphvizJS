@@ -76,7 +76,7 @@ jobs:
       # The version is exact. A new release of repo-tools can change how it counts, or what it
       # accepts as plain text, and turn this job red with no change to the code. Raise the pin on
       # purpose, after a local run of the commands below.
-      REPO_TOOLS_VERSION: 2.2.7
+      REPO_TOOLS_VERSION: 2.8.0
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
