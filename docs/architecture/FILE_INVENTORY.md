@@ -201,7 +201,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/tools/docs-check.test.ts` | (root) | tests | test | 26 |
 | `test/tools/index.test.ts` | (root) | tests | test | 77 |
 | `test/tools/ipc.test.ts` | (root) | tests | test | 117 |
-| `test/tools/render.test.ts` | (root) | tests | test | 119 |
+| `test/tools/render.test.ts` | (root) | tests | test | 121 |
 | `test/tools/rules.test.ts` | (root) | tests | test | 96 |
 | `test/tools/scan.test.ts` | (root) | tests | test | 156 |
 | `test/utils/debounce.test.ts` | (root) | tests | test | 84 |

@@ -216,7 +216,7 @@ The values cover every source file of the repository. The counts of `tools/depen
 | Claim | Value | Source |
 |---|---|---|
 | totalSourceFiles | 174 | repo-tools map: dependency-graph.json |
-| totalLinesOfCode | 19557 | repo-tools map: dependency-graph.json |
+| totalLinesOfCode | 19559 | repo-tools map: dependency-graph.json |
 | totalModules | 4 | repo-tools map: dependency-graph.json |
 | totalExports | 278 | repo-tools map: dependency-graph.json |
 | runtimeCircularDeps | 0 | repo-tools map: dependency-graph.json |

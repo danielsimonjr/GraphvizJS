@@ -1119,7 +1119,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 119
+      "loc": 121
     },
     {
       "file": "test/tools/rules.test.ts",
