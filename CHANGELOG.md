@@ -14,6 +14,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- **The dependency graph has the package name.** `tools/dependency-graph` writes
+  `metadata.name` into `dependency-graph.json`, read from `package.json`
+  (`graphvizjs-desktop-client`). CI pins repo-tools 2.8.0 (was 2.2.7).
+
 - **Three generated reports in `docs/architecture/`, and a CI check that they are fresh.**
   `FILE_INVENTORY.md`, `unused-analysis.md` and `duplicate-symbols.md`, with the `.json` file of
   each, come from `repo-tools map` 2.2.7. That version reads the entry files from the `tsc -p`

@@ -1,4 +1,7 @@
 {
+  "metadata": {
+    "name": "graphvizjs-desktop-client"
+  },
   "stats": {
     "fileCount": 67,
     "moduleCount": 22,

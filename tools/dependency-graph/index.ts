@@ -65,7 +65,11 @@ export function buildAnalysis(root: string): Analysis {
           p === 'electron/preload.ts'
       )
   );
+  const { name } = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf-8')) as {
+    name: string;
+  };
   return {
+    name,
     files,
     testFiles,
     modules,
