@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- The two nested `overrides` entries `app-builder-lib/minimatch` and `@electron/universal/minimatch` were invalid keys: a bun install made npm fail with "Override without name" and installed nothing. They are now nested objects, which both bun and npm accept. `bun audit` reports no vulnerabilities.
+
 ### Security
 
 - `tar` is pinned to `^8.0.0` through `overrides` (20 high advisories on 7.x). The parent `app-builder-lib` 26.18.0 is the latest release and still asks for `tar` 7. `bun audit fix` also takes `cross-spawn` to 7.1.0 (critical) and `ws` to 8.23.x (high).
