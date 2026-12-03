@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Security
 
+- `tar` is pinned to `^8.0.0` through `overrides` (20 high advisories on 7.x). The parent `app-builder-lib` 26.18.0 is the latest release and still asks for `tar` 7. `bun audit fix` also takes `cross-spawn` to 7.1.0 (critical) and `ws` to 8.23.x (high).
 - `bun audit fix` takes undici to 7.30.1 and 6.29.1, electron to 43.8.1 and fast-uri to 3.1.9 inside their ranges (high advisories published after the last master run).
 - happy-dom (dev, test DOM) moves from ^20.10.2 to ^21.0.4 for the high advisory on 17.0.0 to 21.0.3.
 - rimraf (dev) moves to ^6.1.4, which takes glob to 14.0.7 for the moderate advisory on 9.0.0 to 14.0.1. electron-builder (dev) moves to ^26.18.0 inside its range.
