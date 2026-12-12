@@ -83,6 +83,12 @@
   "overrides": {
     "global-agent": "^4.1.3",
     "tar": "^8.0.0",
+    "@electron/asar": {
+      "glob": "^14.0.6"
+    },
+    "rimraf": {
+      "glob": "^14.0.6"
+    },
     "app-builder-lib": {
       "minimatch": "^11.0.9"
     },
