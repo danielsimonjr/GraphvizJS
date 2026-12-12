@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Security
 
 - Lockfile refresh clears the high and critical advisories reported by `bun audit` (cross-spawn, dompurify and 1 other (3 packages)). No dependency range and no source file changed.
+- Scoped overrides raise `glob` to `^14.0.6` under `@electron/asar` and `rimraf` (GHSA-c6wh-w8c3-cv3g, moderate). No patched 7.x exists. Packaging calls `createPackageFromStreams`, which does not use glob. The `rimraf` copy serves `electron-winstaller` only, which the nsis target does not run.
 
 ### Fixed
 
