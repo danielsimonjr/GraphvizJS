@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Security
+
+- Lockfile refresh clears the high and critical advisories reported by `bun audit` (cross-spawn, dompurify and 1 other (3 packages)). No dependency range and no source file changed.
+
 ### Fixed
 
 - The two nested `overrides` entries `app-builder-lib/minimatch` and `@electron/universal/minimatch` were invalid keys: a bun install made npm fail with "Override without name" and installed nothing. They are now nested objects, which both bun and npm accept. `bun audit` reports no vulnerabilities.
