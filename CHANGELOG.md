@@ -26,6 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- **`renovate.json`: self-hosted Renovate config.** Renovate opens dependency-update pull requests for the bun-managed root, which Dependabot cannot update. The config sets no day or hour limit: the start time of the Renovate run is the only schedule. At most one pull request is open, and at most one new pull request opens per hour. Non-major `devDependencies` updates form one group. Lock file maintenance is on, with no day or hour limit, because Renovate does not read versions from `bun.lock`. Security alerts open pull requests at any time. The `github-actions` manager is off (this repository has no Dependabot entry for it), and `engines` and `packageManager` are never bumped.
 - **The dependency graph has the package name.** `tools/dependency-graph` writes
   `metadata.name` into `dependency-graph.json`, read from `package.json`
   (`graphvizjs-desktop-client`). CI pins repo-tools 2.8.0 (was 2.2.7).
