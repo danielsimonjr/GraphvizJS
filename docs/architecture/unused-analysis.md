@@ -7,8 +7,8 @@
 ## Summary
 
 - **Files with no in-repo importer**: 2
-- **Dormant files**: 2
-  - **Orphaned (reachable from nothing)**: 2
+- **Dormant files**: 1
+  - **Orphaned (reachable from nothing)**: 1
   - **Test-only (only a test reaches them)**: 0
 - **Potentially unused exports**: 38
   - **Unreferenced anywhere**: 0
@@ -28,7 +28,6 @@
 Source files that no root and no test reaches. Verify each one before you delete it.
 
 - `src/platform/global.d.ts`
-- `src/vite-env.d.ts`
 
 ## Dormant files: test-only
 
