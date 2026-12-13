@@ -2,9 +2,9 @@
   "totalFiles": 174,
   "byDisposition": {
     "reachable": 44,
-    "build-entry": 23,
+    "build-entry": 24,
     "test-only": 0,
-    "orphan": 2,
+    "orphan": 1,
     "test": 90,
     "tool": 12,
     "config": 3,
@@ -502,7 +502,7 @@
       "file": "src/vite-env.d.ts",
       "package": "graphvizjs-desktop-client",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "build-entry",
       "loc": 1
     },
     {

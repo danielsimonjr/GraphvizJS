@@ -15,9 +15,9 @@ This report lists each source file that the map census finds, with a disposition
 | Disposition | Count | Meaning |
 | --- | --: | --- |
 | `reachable` | 44 | A `src`-area file that an entry root reaches. |
-| `build-entry` | 23 | A `src`-area file that is an entry root. |
+| `build-entry` | 24 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
-| `orphan` | 2 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
+| `orphan` | 1 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
 | `test` | 90 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 12 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 3 | A `*.config.*` file of TypeScript or JavaScript. |
@@ -113,7 +113,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/toolbar/shortcuts.ts` | graphvizjs-desktop-client | src | reachable | 101 |
 | `src/toolbar/theme-button.ts` | graphvizjs-desktop-client | src | reachable | 40 |
 | `src/utils/debounce.ts` | graphvizjs-desktop-client | src | reachable | 20 |
-| `src/vite-env.d.ts` | graphvizjs-desktop-client | src | orphan | 1 |
+| `src/vite-env.d.ts` | graphvizjs-desktop-client | src | build-entry | 1 |
 | `src/watch/file-watch.ts` | graphvizjs-desktop-client | src | reachable | 24 |
 | `src/watch/watch-plan.ts` | graphvizjs-desktop-client | src | reachable | 37 |
 | `src/window/state.ts` | graphvizjs-desktop-client | src | reachable | 33 |
