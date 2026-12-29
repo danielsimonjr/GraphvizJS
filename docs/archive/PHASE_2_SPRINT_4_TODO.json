@@ -1,0 +1,95 @@
+{
+  "_archived": "> Archived 2026-12-28: completed (evidence: 4d08ae7 (Phase 2 unit test infrastructure)).",
+  "phase": 2,
+  "sprint": 4,
+  "title": "Toolbar Tests",
+  "priority": "MEDIUM",
+  "effort": "90 minutes",
+  "status": "completed",
+  "completedAt": "2026-01-20",
+  "implementationNotes": "Created 88 tests (exceeded planned 42). All toolbar files tested with comprehensive coverage.",
+  "impact": "Tests all toolbar actions including file operations and exports",
+  "targetMetrics": {
+    "coverage": {
+      "current": "80%+ for toolbar files (some limitations with Vite import.meta.glob)",
+      "target": "90%+ for all toolbar/*.ts files"
+    }
+  },
+  "tasks": [
+    {
+      "id": "2.4.1",
+      "category": "testing",
+      "title": "Create new-diagram.test.ts",
+      "status": "completed",
+      "implementationNotes": "7 tests covering click handler, content replacement, callbacks. 100% coverage."
+    },
+    {
+      "id": "2.4.2",
+      "category": "testing",
+      "title": "Create open-diagram.test.ts",
+      "status": "completed",
+      "implementationNotes": "7 tests covering file dialog, content loading, path handling. 78% coverage."
+    },
+    {
+      "id": "2.4.3",
+      "category": "testing",
+      "title": "Create save-diagram.test.ts",
+      "status": "completed",
+      "implementationNotes": "7 tests covering save dialog, file writing, path handling. 93% coverage."
+    },
+    {
+      "id": "2.4.4",
+      "category": "testing",
+      "title": "Create export-diagram.test.ts",
+      "status": "completed",
+      "implementationNotes": "16 tests covering SVG export, PNG export, base name inference. 59% coverage (canvas/image operations hard to mock)."
+    },
+    {
+      "id": "2.4.5",
+      "category": "testing",
+      "title": "Create actions.test.ts",
+      "status": "completed",
+      "implementationNotes": "8 tests covering toolbar setup, confirm dialogs. 66% coverage (import.meta.glob not testable)."
+    },
+    {
+      "id": "2.4.6",
+      "category": "testing",
+      "title": "Create examples-menu.test.ts",
+      "status": "completed",
+      "implementationNotes": "19 tests covering menu rendering, toggle, item selection. 96% coverage."
+    },
+    {
+      "id": "2.4.7",
+      "category": "testing",
+      "title": "Create export-menu.test.ts",
+      "status": "completed",
+      "implementationNotes": "16 tests covering menu toggle, keyboard navigation, format selection. 95% coverage."
+    },
+    {
+      "id": "2.4.8",
+      "category": "testing",
+      "title": "Create shortcuts.test.ts",
+      "status": "completed",
+      "implementationNotes": "8 tests covering event listeners, key combinations. 93% coverage."
+    }
+  ],
+  "successCriteria": [
+    "All eight test files created",
+    "88 total test cases pass (exceeded 42 planned)",
+    "Toolbar files at high coverage",
+    "pnpm test passes"
+  ],
+  "filesCreated": [
+    "test/toolbar/new-diagram.test.ts",
+    "test/toolbar/open-diagram.test.ts",
+    "test/toolbar/save-diagram.test.ts",
+    "test/toolbar/export-diagram.test.ts",
+    "test/toolbar/actions.test.ts",
+    "test/toolbar/examples-menu.test.ts",
+    "test/toolbar/export-menu.test.ts",
+    "test/toolbar/shortcuts.test.ts"
+  ],
+  "filesModified": [],
+  "totalNewTests": 88,
+  "totalEstimatedHours": 1.55
+}

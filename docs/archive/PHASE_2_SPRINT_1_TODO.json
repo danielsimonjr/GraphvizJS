@@ -1,0 +1,86 @@
+{
+  "_archived": "> Archived 2026-12-28: completed (evidence: 4d08ae7 (Phase 2 unit test infrastructure)).",
+  "phase": 2,
+  "sprint": 1,
+  "title": "Test Infrastructure Setup",
+  "priority": "HIGH",
+  "effort": "30 minutes",
+  "status": "completed",
+  "completedAt": "2026-01-20",
+  "implementationNotes": "Vitest configured with happy-dom environment. Created mocks for Graphviz WASM and all Tauri APIs (dialog, fs, store, window). Test scripts added to package.json.",
+  "impact": "Foundation for all testing - must be completed first",
+  "targetMetrics": {
+    "infrastructure": {
+      "current": "Vitest configured with mocks and coverage",
+      "target": "Vitest configured with mocks and coverage"
+    }
+  },
+  "tasks": [
+    {
+      "id": "2.1.1",
+      "category": "setup",
+      "title": "Install Vitest and testing dependencies",
+      "status": "completed",
+      "implementationNotes": "Installed vitest@^2.x, @vitest/coverage-v8, happy-dom@^15.x"
+    },
+    {
+      "id": "2.1.2",
+      "category": "config",
+      "title": "Create vitest.config.ts",
+      "status": "completed",
+      "implementationNotes": "Created with happy-dom environment, coverage reporting, excludes main.ts"
+    },
+    {
+      "id": "2.1.3",
+      "category": "setup",
+      "title": "Create test directory structure",
+      "status": "completed",
+      "implementationNotes": "Created test/ with mocks/, editor/, preview/, toolbar/, utils/, window/, workspace/, help/"
+    },
+    {
+      "id": "2.1.4",
+      "category": "setup",
+      "title": "Create test setup file",
+      "status": "completed",
+      "implementationNotes": "Created test/setup.ts with mocks for matchMedia, ResizeObserver, IntersectionObserver, requestAnimationFrame, canvas"
+    },
+    {
+      "id": "2.1.5",
+      "category": "setup",
+      "title": "Create Graphviz mock",
+      "status": "completed",
+      "implementationNotes": "Created test/mocks/graphviz.ts with configurable responses and error simulation"
+    },
+    {
+      "id": "2.1.6",
+      "category": "setup",
+      "title": "Create Tauri API mocks",
+      "status": "completed",
+      "implementationNotes": "Created test/mocks/tauri.ts with mocks for dialog, fs, store, window APIs"
+    },
+    {
+      "id": "2.1.7",
+      "category": "config",
+      "title": "Add test scripts to package.json",
+      "status": "completed",
+      "implementationNotes": "Added test, test:watch, test:coverage scripts"
+    }
+  ],
+  "successCriteria": [
+    "All seven tasks completed",
+    "Vitest installed and configured",
+    "Test directory structure created",
+    "Mocks created for Graphviz and Tauri",
+    "Test scripts added to package.json",
+    "pnpm test runs without configuration errors"
+  ],
+  "filesCreated": [
+    "vitest.config.ts",
+    "test/setup.ts",
+    "test/mocks/graphviz.ts",
+    "test/mocks/tauri.ts"
+  ],
+  "filesModified": ["package.json"],
+  "totalNewTests": 0,
+  "totalEstimatedHours": 0.6
+}

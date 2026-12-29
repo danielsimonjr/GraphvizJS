@@ -1,9 +1,9 @@
 # GraphvizJS Desktop Roadmap
 
 > **Authoritative history lives in [`CHANGELOG.md`](../../CHANGELOG.md).** This file is a
-> high-level map of what's shipped and what's on the backlog. Per-feature design docs are in
-> [`docs/superpowers/specs`](../superpowers/specs); the frozen per-sprint TODO JSONs in this
-> folder are historical build logs, not a live plan.
+> high-level map of what's shipped and what's on the backlog. Per-feature design docs, the
+> implementation plans and the per-sprint TODO JSONs all shipped and now live in
+> [`docs/archive/`](../archive/) — historical build logs, not a live plan.
 
 ## Shipped
 
@@ -101,4 +101,5 @@ Remaining: deprecated-attribute warnings.
 - **Output ergonomics** — copy rendered SVG/PNG to clipboard, print, export current
   view/selection.
 
-Have an idea? Open an issue or add a design doc under `docs/superpowers/specs`.
+Have an idea? Open an issue or add a design doc under `docs/superpowers/specs` (it moves to
+[`docs/archive/`](../archive/) once the feature ships).
