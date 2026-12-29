@@ -1,12 +1,12 @@
 {
-  "totalFiles": 174,
+  "totalFiles": 177,
   "byDisposition": {
     "reachable": 44,
     "build-entry": 24,
     "test-only": 0,
     "orphan": 1,
-    "test": 90,
-    "tool": 12,
+    "test": 91,
+    "tool": 14,
     "config": 3,
     "bench": 0,
     "example": 0
@@ -14,11 +14,11 @@
   "byArea": {
     "src": 69,
     "config": 3,
-    "tools": 12,
-    "tests": 90
+    "tools": 14,
+    "tests": 91
   },
   "byPackage": {
-    "(root)": 129,
+    "(root)": 132,
     "graphvizjs-desktop-client": 45
   },
   "files": [
@@ -1136,6 +1136,13 @@
       "loc": 156
     },
     {
+      "file": "test/tools/site.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 38
+    },
+    {
       "file": "test/utils/debounce.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -1225,6 +1232,20 @@
       "area": "tools",
       "disposition": "tool",
       "loc": 102
+    },
+    {
+      "file": "tools/site/index.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 96
+    },
+    {
+      "file": "tools/site/site.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 152
     },
     {
       "file": "vite.config.ts",

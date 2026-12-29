@@ -4,6 +4,10 @@ Working backlog, maintained per the dev-workflow (session-start reads it, step 1
 step 16 pulls the next item). Statuses: 🟢 READY · 🟡 IN PROGRESS · ✅ DONE (pending commit) ·
 ⏸️ DEFERRED · 💤 FUTURE CYCLE.
 
+## Website
+
+- ✅ Build the project page and searchable CLI, core and Electron reference with `bun run docs:site`.
+
 ## v2.0.0 follow-ups — ✅ COMPLETE (branch `chore/v2.0.0-followups` since deleted)
 
 - ~~✅ **Tighten renderer CSP** — dropped `'unsafe-eval'`/`'wasm-unsafe-eval'` from `script-src`

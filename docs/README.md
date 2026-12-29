@@ -25,3 +25,16 @@ it. Nothing in `archive/` is a live plan.
 ## Tooling docs
 
 - [../tools/README.md](../tools/README.md) — the developer tools in `tools/`.
+
+## Website
+
+Run `bun install --frozen-lockfile` at the root of the repository.
+Run `bun run docs:site` to build the [website](https://danielsimonjr.com/GraphvizJS/).
+Open `site/index.html` for the project page and `site/api/index.html` for the reference.
+The generator reads the CLI help, exported core functions and Electron API from TypeScript source.
+Run `bun run test test/tools/site.test.ts` to check both pages.
+
+The [Site workflow](../.github/workflows/site.yml) runs on pushes to `master` and on manual requests for that branch.
+The build job has read access. A separate job accepts only the two HTML files.
+The deployment job sends the artifact to GitHub Pages. A final job checks both live pages.
+Select **GitHub Actions** as the Pages source after merge.

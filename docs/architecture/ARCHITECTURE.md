@@ -48,7 +48,7 @@ Regenerate with `bun run graph`.
 | Runtime circular dependencies | 0 |
 | IPC channels (fully wired) | 20 |
 
-`repo-tools map` counts a wider scope: every source file of the repository (TypeScript and JavaScript), including tests, scripts, tools and configuration. The wider scope gives 174 source files, 19,541 lines of code, 4 modules and 278 exports. The Verification table at the end of this document records these values.
+`repo-tools map` counts a wider scope: every source file of the repository (TypeScript and JavaScript), including tests, scripts, tools and configuration. The wider scope gives 177 source files, 19,845 lines of code, 4 modules and 279 exports. The Verification table at the end of this document records these values.
 
 ### Module Distribution
 
@@ -459,8 +459,8 @@ The values cover every source file of the repository. The counts of `tools/depen
 
 | Claim | Value | Source |
 |---|---|---|
-| totalSourceFiles | 174 | repo-tools map: dependency-graph.json |
-| totalLinesOfCode | 19559 | repo-tools map: dependency-graph.json |
+| totalSourceFiles | 177 | repo-tools map: dependency-graph.json |
+| totalLinesOfCode | 19845 | repo-tools map: dependency-graph.json |
 | totalModules | 4 | repo-tools map: dependency-graph.json |
-| totalExports | 278 | repo-tools map: dependency-graph.json |
+| totalExports | 279 | repo-tools map: dependency-graph.json |
 | runtimeCircularDeps | 0 | repo-tools map: dependency-graph.json |
