@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Security
 
+- The lockfile updates `tar` from 8.1.0 to 8.1.6 to clear the CI audit.
+
 - The lockfile updates Vite, parse5 and semver. An override lets `app-builder-lib` use semver 7.8.6.
 
 - Lockfile refresh clears the high and critical advisories reported by `bun audit` (cross-spawn, dompurify and 1 other (3 packages)). No dependency range and no source file changed.
@@ -27,6 +29,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - rimraf (dev) moves to ^6.1.4, which takes glob to 14.0.7 for the moderate advisory on 9.0.0 to 14.0.1. electron-builder (dev) moves to ^26.18.0 inside its range.
 
 ### Added
+
+- **Website and searchable reference.** `bun run docs:site` builds the project page and the CLI, core and Electron reference. The Site workflow deploys both pages to GitHub Pages.
 
 - **`renovate.json`: self-hosted Renovate config.** Renovate opens dependency-update pull requests for the bun-managed root, which Dependabot cannot update. The config sets no day or hour limit: the start time of the Renovate run is the only schedule. At most one pull request is open, and at most one new pull request opens per hour. Non-major `devDependencies` updates form one group. Lock file maintenance is on, with no day or hour limit, because Renovate does not read versions from `bun.lock`. Security alerts open pull requests at any time. The `github-actions` manager is off (this repository has no Dependabot entry for it), and `engines` and `packageManager` are never bumped.
 - **The dependency graph has the package name.** `tools/dependency-graph` writes

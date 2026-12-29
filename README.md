@@ -4,6 +4,8 @@ GraphvizJS is a desktop editor for [Graphviz](https://graphviz.org/) DOT diagram
 
 Based on [MermaidJS Desktop Client](https://github.com/skydiver/mermaidjs-desktop-client) by Martín M.
 
+[Website](https://danielsimonjr.com/GraphvizJS/) · [API reference](https://danielsimonjr.com/GraphvizJS/api/) · [Build the site](docs/README.md#website) · [Buy me a coffee](https://buymeacoffee.com/danielsimonjr)
+
 # Table of Contents
 
 1. [Features](#features)
@@ -125,6 +127,7 @@ their native `.node` binaries (`@resvg/resvg-js`, `canvas`) can't be inlined int
 - `bun run lint` – Run [Biome](https://biomejs.dev/) linter and formatter checks
 - `bun run lint:fix` – Automatically apply Biome fixes
 - `bun run typecheck` – Type-check the source and the tests without emitting files
+- `bun run docs:site` – Build the website and API reference in `site/`
 - `bun run graph` – Regenerate the dependency-graph report in `docs/architecture/`
 - `bun run graph:check` – Verify the architecture invariants (layer boundaries, no cycles, IPC wiring) and that the committed report is not stale. It writes nothing, and it exits non-zero on any violation (run in CI)
 - `bun run graph -- --impact <file>` – Print the transitive reverse-dependencies (blast radius) of a source file

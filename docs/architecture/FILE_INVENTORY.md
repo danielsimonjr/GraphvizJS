@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 174
+**Total files**: 177
 
 ## Disposition counts
 
@@ -18,12 +18,12 @@ This report lists each source file that the map census finds, with a disposition
 | `build-entry` | 24 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
 | `orphan` | 1 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 90 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
-| `tool` | 12 | A file in a `tools/` or `scripts/` folder outside `src/`. |
+| `test` | 91 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `tool` | 14 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 3 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **174** | |
+| **Total** | **177** | |
 
 ## Per-area counts
 
@@ -31,14 +31,14 @@ This report lists each source file that the map census finds, with a disposition
 | --- | --: |
 | `config` | 3 |
 | `src` | 69 |
-| `tests` | 90 |
-| `tools` | 12 |
+| `tests` | 91 |
+| `tools` | 14 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 129 |
+| `(root)` | 132 |
 | `graphvizjs-desktop-client` | 45 |
 
 ## All files
@@ -204,6 +204,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/tools/render.test.ts` | (root) | tests | test | 121 |
 | `test/tools/rules.test.ts` | (root) | tests | test | 96 |
 | `test/tools/scan.test.ts` | (root) | tests | test | 156 |
+| `test/tools/site.test.ts` | (root) | tests | test | 38 |
 | `test/utils/debounce.test.ts` | (root) | tests | test | 84 |
 | `test/watch/watch-plan.test.ts` | (root) | tests | test | 30 |
 | `test/window/state.test.ts` | (root) | tests | test | 36 |
@@ -217,6 +218,8 @@ This report lists each source file that the map census finds, with a disposition
 | `tools/dependency-graph/scan.ts` | (root) | tools | tool | 193 |
 | `tools/dependency-graph/types.ts` | (root) | tools | tool | 120 |
 | `tools/docs-check/index.ts` | (root) | tools | tool | 102 |
+| `tools/site/index.mjs` | (root) | tools | tool | 96 |
+| `tools/site/site.mjs` | (root) | tools | tool | 152 |
 | `vite.config.ts` | (root) | config | config | 64 |
 | `vitest.config.ts` | (root) | config | config | 27 |
 

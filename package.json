@@ -31,6 +31,7 @@
     "graph": "tsx tools/dependency-graph/index.ts",
     "graph:check": "tsx tools/dependency-graph/index.ts --check",
     "docs:check": "tsx tools/docs-check/index.ts",
+    "docs:site": "node --import tsx tools/site/index.mjs",
     "graphvizjs": "tsx cli/index.ts",
     "test": "vitest run",
     "test:watch": "vitest",
