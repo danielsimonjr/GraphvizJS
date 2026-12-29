@@ -1,0 +1,55 @@
+{
+  "_archived": "> Archived 2026-12-28: completed (evidence: 4d08ae7 (Phase 2 unit test infrastructure)).",
+  "phase": 2,
+  "sprint": 3,
+  "title": "Utility and Zoom Tests",
+  "priority": "HIGH",
+  "effort": "60 minutes",
+  "status": "completed",
+  "completedAt": "2026-01-20",
+  "implementationNotes": "Created 27 tests (exceeds planned 22). debounce.ts at 100%, editor/zoom.ts at 85%, preview/zoom.ts at 76%.",
+  "impact": "Tests foundational utilities and zoom functionality",
+  "targetMetrics": {
+    "coverage": {
+      "current": "100% debounce, 85% editor/zoom, 76% preview/zoom",
+      "target": "90%+ for debounce.ts, editor/zoom.ts, preview/zoom.ts"
+    }
+  },
+  "tasks": [
+    {
+      "id": "2.3.1",
+      "category": "testing",
+      "title": "Create debounce.test.ts",
+      "status": "completed",
+      "implementationNotes": "6 tests with vi.useFakeTimers for timing tests. 100% coverage achieved."
+    },
+    {
+      "id": "2.3.2",
+      "category": "testing",
+      "title": "Create editor/zoom.test.ts",
+      "status": "completed",
+      "implementationNotes": "9 tests covering zoom controller, bounds, keymap. 85% coverage achieved."
+    },
+    {
+      "id": "2.3.3",
+      "category": "testing",
+      "title": "Create preview/zoom.test.ts",
+      "status": "completed",
+      "implementationNotes": "12 tests covering zoom controls, wheel zoom, display formatting. 76% coverage (wheel event capture in happy-dom limited)."
+    }
+  ],
+  "successCriteria": [
+    "All three test files created",
+    "27 total test cases pass (exceeded 22 planned)",
+    "Utility files at high coverage",
+    "pnpm test passes"
+  ],
+  "filesCreated": [
+    "test/utils/debounce.test.ts",
+    "test/editor/zoom.test.ts",
+    "test/preview/zoom.test.ts"
+  ],
+  "filesModified": [],
+  "totalNewTests": 27,
+  "totalEstimatedHours": 1.0
+}

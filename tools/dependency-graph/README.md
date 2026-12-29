@@ -1,28 +1,35 @@
 # dependency-graph
 
-Dev tool: static import/export analysis of GraphvizJS `src/` (+ `test/`).
+Dev tool: static import/export analysis of the whole app — `src/`, `core/`, `cli/`,
+`electron/`, plus `test/` for coverage.
 
 ## Run
 
     bun run graph              # regenerate docs/architecture/*
     bun run graph --include-tests
+    bun run graph:check        # fail on a layer break, a runtime cycle, broken IPC, or a stale report
+    bun run graph -- --impact <file>   # transitive reverse-dependencies of one file
 
 ## Outputs (committed snapshot under docs/architecture/)
 
 - `DEPENDENCY_GRAPH.md` — modules, module-dependency table, circular-dependency
-  report, unused files/exports, src↔test coverage, IPC-boundary table, stats.
+  report, unused files/exports, source↔test coverage, IPC-boundary table, stats.
 - `dependency-graph.json` — the full model, machine-readable.
 - `dependency-graph.mermaid` — module-level `graph LR` diagram.
 
-Regenerate before architecture reviews; the committed copy can drift from code.
+`bun run graph:check` runs in CI, so the committed copy cannot drift: a stale
+report or a broken rule fails the build. Regenerate with `bun run graph` and
+commit the result whenever the module graph changes.
 
 ## Modules
 
 - `scan.ts` — walk + regex-parse files (imports/exports/LOC), resolve specifiers.
 - `categorize.ts` — bucket files into modules; aggregate folder-level edges.
-- `analyze.ts` — cycles, unused files/exports, src↔test coverage, stats.
+- `analyze.ts` — cycles, unused files/exports, source↔test coverage, stats.
 - `ipc.ts` — renderer↔Electron IPC-boundary check (contract ↔ preload ↔ main).
+- `rules.ts` — layer-boundary rules (the hard violations `--check` fails on).
 - `render.ts` — Markdown / JSON / Mermaid emitters.
+- `types.ts` — the analysis model shared by the modules above.
 - `index.ts` — CLI + orchestration.
 
 ## Known limits

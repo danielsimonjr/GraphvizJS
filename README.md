@@ -220,6 +220,8 @@ The codebase is split into a Node-only headless core, an Electron main process, 
 
 ## Documentation
 
+[`docs/README.md`](docs/README.md) is the documentation index. It lists the active documents and points to `docs/archive/`, where the completed design specs, implementation plans and per-sprint task logs live.
+
 The `docs/architecture/` directory holds the architecture documents:
 
 - [OVERVIEW.md](docs/architecture/OVERVIEW.md) – what the project is, how it is laid out, and the key numbers
