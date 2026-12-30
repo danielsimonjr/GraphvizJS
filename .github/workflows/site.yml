@@ -111,7 +111,7 @@ jobs:
             query="?run=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$attempt"
             if curl -fsSL --max-time 15 "$SITE_URL/$query" -o home.html &&
                curl -fsSL --max-time 15 "$SITE_URL/api/$query" -o api.html &&
-               curl -fsSL --max-time 15 "$SITE_URL/editor$query" -o editor.html &&
+               curl -fsSL --max-time 15 "$SITE_URL/editor/$query" -o editor.html &&
                printf '%s  %s\n' "$HOME_SHA" home.html "$API_SHA" api.html "$EDITOR_SHA" editor.html | sha256sum --check; then
               exit 0
             fi
