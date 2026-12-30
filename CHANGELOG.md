@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- Add an installable web editor with offline layout, browser storage and SVG, PNG and PDF downloads.
+- Use MathTS for zoom, fourJS for SVG geometry, SciEngJS for browser layouts and MemoryJS for desktop and CLI graph statistics.
+
 - **CI runs repo-tools 2.15.0.** The pin was 2.8.0. Three generated reports change: the current version classes an ambient `.d.ts` file that the compiler reads as a build entry, so `build-entry` moves from 23 to 24 and `orphan` from 2 to 1.
 
 ### Security

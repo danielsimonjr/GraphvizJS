@@ -131,7 +131,7 @@ export function writeSite(outputDir, site) {
     `
 <h1>${escapeHtml(site.name)}</h1>
 <p class="pitch">${escapeHtml(site.pitch)}</p>
-<div class="links"><a class="button" href="api/">Browse API reference</a><a href="#start">Quick start</a></div>
+<div class="links"><a class="button" href="editor/">Open editor</a><a href="api/">Browse API reference</a><a href="#start">Quick start</a></div>
 <div class="features">
 ${site.features
   .map(

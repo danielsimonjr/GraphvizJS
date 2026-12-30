@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 /**
  * Renderer purity (binding architectural constraint, v2.0.0+):
  *
- * All Graphviz rendering and SVG/PNG/PDF export live in the Node-only `core/`,
+ * Desktop Graphviz rendering and SVG/PNG/PDF export live in the Node-only `core/`,
  * invoked by the Electron main process (and the CLI) and reached from the
  * renderer ONLY over IPC. The renderer (`src/`) must therefore contain zero
  * Graphviz: it may not import `@hpcc-js/wasm`, and it may not import a *runtime*
@@ -55,12 +55,18 @@ describe('renderer purity', () => {
   });
 
   it('no src/ file has a runtime import of a core render/export module', () => {
-    // core/types is a pure type module — type-only imports of it are fine, but a
-    // RUNTIME import of core/{render,export,export-png,export-pdf,normalize-svg}
-    // would drag Graphviz/native deps into the renderer bundle.
+    // The browser encoder shares the pure SVG string helper. It must still
+    // never import the native encoders. The desktop build checks emitted modules.
     const coreRuntime = /(^|\/)core\/(render|export|export-png|export-pdf|normalize-svg)$/;
     const offenders = files
-      .filter((f) => hasRuntimeImportMatching(f.content, coreRuntime))
+      .filter((f) =>
+        hasRuntimeImportMatching(
+          f.content,
+          f.rel === 'platform/browser-export.ts'
+            ? /(^|\/)core\/(render|export|export-png|export-pdf)$/
+            : coreRuntime
+        )
+      )
       .map((f) => f.rel);
     expect(offenders).toEqual([]);
   });

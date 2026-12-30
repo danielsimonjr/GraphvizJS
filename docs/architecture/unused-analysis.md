@@ -6,9 +6,9 @@
 
 ## Summary
 
-- **Files with no in-repo importer**: 2
-- **Dormant files**: 1
-  - **Orphaned (reachable from nothing)**: 1
+- **Files with no in-repo importer**: 3
+- **Dormant files**: 2
+  - **Orphaned (reachable from nothing)**: 2
   - **Test-only (only a test reaches them)**: 0
 - **Potentially unused exports**: 38
   - **Unreferenced anywhere**: 0
@@ -28,6 +28,7 @@
 Source files that no root and no test reaches. Verify each one before you delete it.
 
 - `src/platform/global.d.ts`
+- `web/register.js`
 
 ## Dormant files: test-only
 
@@ -41,6 +42,7 @@ No file of this repository imports these files. Do not use the list as a deletio
 
 - `src/platform/global.d.ts`
 - `src/vite-env.d.ts`
+- `web/register.js`
 
 ## Exports unreferenced anywhere
 
@@ -55,9 +57,9 @@ No other file imports these names, but their own module uses them.
 - `cli/args.ts`: `ParseError`, `ParsedArgs`
 - `cli/index.ts`: `formatStats`
 - `core/dot-catalog.ts`: `AttrType`, `DotAttributeSpec`
-- `core/export-pdf.ts`: `PageGeometry`
 - `core/format.ts`: `FormatOptions`
 - `core/graph-stats.ts`: `computeStats`
+- `core/measure-graph.ts`: `EdgeIndex`
 - `core/normalize-svg.ts`: `NormalizedSvg`
 - `core/parse-graph.ts`: `Tok`, `TokKind`
 - `core/scan-dot.ts`: `BalanceResult`, `SpanKind`

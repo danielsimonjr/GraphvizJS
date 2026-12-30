@@ -19,6 +19,8 @@
 
 ## System Overview
 
+The web build loads the browser adapter in `src/main.ts`. It uses SciEngJS for layout and shares portable core functions for language tools, statistics and export geometry. The worker caches only the editor files. The sections below describe the desktop build.
+
 GraphvizJS is an Electron desktop editor for Graphviz DOT diagrams, structured as
 **one headless core with two consumers**:
 
@@ -28,7 +30,7 @@ GraphvizJS is an Electron desktop editor for Graphviz DOT diagrams, structured a
 - **`cli/`** — the `graphvizjs` binary, fused to `core/` in-process.
 - **Electron main process (`electron/`)** — embeds `core/` and re-publishes it to the
   renderer as IPC channels.
-- **Renderer (`src/`)** — the CodeMirror-based UI; contains zero Graphviz and reaches
+- **Desktop renderer (`src/`)** — the CodeMirror-based UI; contains zero Graphviz and reaches
   `core/` only over IPC.
 
 ### Key Statistics
@@ -39,16 +41,16 @@ Regenerate with `bun run graph`.
 
 | Metric | Value |
 |--------|-------|
-| Source files | 67 TypeScript files |
-| Lines of code | 8,420 |
+| Source files | 73 TypeScript files |
+| Lines of code | 8,691 |
 | Modules | 22 |
-| Internal edges | 130 |
-| Exports | 206 |
+| Internal edges | 152 |
+| Exports | 214 |
 | Layer violations | 0 |
 | Runtime circular dependencies | 0 |
 | IPC channels (fully wired) | 20 |
 
-`repo-tools map` counts a wider scope: every source file of the repository (TypeScript and JavaScript), including tests, scripts, tools and configuration. The wider scope gives 177 source files, 19,845 lines of code, 4 modules and 279 exports. The Verification table at the end of this document records these values.
+`repo-tools map` counts a wider scope: every source file of the repository (TypeScript and JavaScript), including tests, scripts, tools and configuration. The wider scope gives 190 source files, 20,462 lines of code, 4 modules and 289 exports. The Verification table at the end of this document records these values.
 
 ### Module Distribution
 
@@ -83,7 +85,7 @@ Regenerate with `bun run graph`.
 
 ### 1. Layering (enforced)
 - **`core/` is a leaf** — imports nothing from the app; pure Node + WASM/native.
-- **`cli/` and `electron/` depend on `core/`**; the renderer may reference `core/`
+- **`cli/` and `electron/` depend on `core/`**; the desktop renderer may reference `core/`
   **only** as the type-only `core/types` contract.
 - Encoded in `tools/dependency-graph/rules.ts`; any breach is a build-failing
   `graph:check` violation.
@@ -459,8 +461,8 @@ The values cover every source file of the repository. The counts of `tools/depen
 
 | Claim | Value | Source |
 |---|---|---|
-| totalSourceFiles | 177 | repo-tools map: dependency-graph.json |
-| totalLinesOfCode | 19845 | repo-tools map: dependency-graph.json |
+| totalSourceFiles | 190 | repo-tools map: dependency-graph.json |
+| totalLinesOfCode | 20462 | repo-tools map: dependency-graph.json |
 | totalModules | 4 | repo-tools map: dependency-graph.json |
-| totalExports | 279 | repo-tools map: dependency-graph.json |
+| totalExports | 289 | repo-tools map: dependency-graph.json |
 | runtimeCircularDeps | 0 | repo-tools map: dependency-graph.json |

@@ -1,10 +1,10 @@
 # GraphvizJS — Project Overview
 
-An **Electron desktop editor for Graphviz DOT diagrams** with live preview, syntax
+A **web and Electron desktop editor for Graphviz DOT diagrams** with live preview, syntax
 highlighting, inline linting, and SVG, PNG, and PDF export. The desktop app ships for Windows only
-(NSIS installer). All Graphviz work runs headlessly in a Node-only `core/`. This work includes the
+(NSIS installer). On the desktop, all Graphviz work runs headlessly in a Node-only `core/`. This work includes the
 DOT-to-SVG render, the validation, the export, and the pure DOT language tooling (scanner,
-vocabulary, structural lint, formatter). The renderer holds no Graphviz code and drives
+vocabulary, structural lint, formatter). The desktop renderer holds no Graphviz code and drives
 everything over IPC. The same `core/` also ships as a headless **`graphvizjs` CLI**. The
 project is based on
 [MermaidJS Desktop Client](https://github.com/skydiver/mermaidjs-desktop-client).
@@ -112,8 +112,8 @@ interface ExportResult { bytes: Uint8Array; ext: string; mime: string; }
 
 Two tools count the code. Each tool has its own scope.
 
-- `tools/dependency-graph` counts `src/`, `core/`, `cli/` and `electron/`: 67 files, 8,420 lines of code, 22 modules and 206 exports. Regenerate the counts with `bun run graph`.
-- `repo-tools map` counts every source file of the repository, in TypeScript and JavaScript. The scope includes tests, scripts, tools and configuration. The count is 177 files, 19,845 lines of code, 4 modules (the tool names them `src`, `config`, `tools` and `tests`) and 279 exports. The Verification table at the end of this document records these values.
+- `tools/dependency-graph` counts `src/`, `core/`, `cli/` and `electron/`: 73 files, 8,691 lines of code, 22 modules and 214 exports. Regenerate the counts with `bun run graph`.
+- `repo-tools map` counts every source file of the repository, in TypeScript and JavaScript. The scope includes tests, scripts, tools and configuration. The count is 190 files, 20,462 lines of code, 4 modules (the tool names them `src`, `config`, `tools` and `tests`) and 289 exports. The Verification table at the end of this document records these values.
 
 ## Directory structure
 
@@ -215,8 +215,8 @@ The values cover every source file of the repository. The counts of `tools/depen
 
 | Claim | Value | Source |
 |---|---|---|
-| totalSourceFiles | 177 | repo-tools map: dependency-graph.json |
-| totalLinesOfCode | 19845 | repo-tools map: dependency-graph.json |
+| totalSourceFiles | 190 | repo-tools map: dependency-graph.json |
+| totalLinesOfCode | 20462 | repo-tools map: dependency-graph.json |
 | totalModules | 4 | repo-tools map: dependency-graph.json |
-| totalExports | 279 | repo-tools map: dependency-graph.json |
+| totalExports | 289 | repo-tools map: dependency-graph.json |
 | runtimeCircularDeps | 0 | repo-tools map: dependency-graph.json |

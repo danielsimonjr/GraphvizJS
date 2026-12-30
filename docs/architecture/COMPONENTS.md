@@ -20,16 +20,16 @@ GraphvizJS is a layered Electron app with a headless core. File counts per modul
 
 ```
 ┌───────────────────────────────────────────────────────────────┐
-│  core/         │  Graphviz + DOT language tooling (18 files)   │
+│  core/         │  Graphviz + DOT language tooling (21 files)   │
 ├───────────────────────────────────────────────────────────────┤
 │  cli/          │  graphvizjs binary (2 files)                  │
 ├───────────────────────────────────────────────────────────────┤
 │  electron/     │  main process, preload, menu, watcher (4)     │
 ├───────────────────────────────────────────────────────────────┤
-│  src/platform/ │  renderer↔main IPC boundary (2 files)         │
+│  src/platform/ │  IPC and browser adapters (4 files)          │
 │  src/editor/   │  CodeMirror extensions (6 files)              │
 │  src/toolbar/  │  one module per action (15 files)             │
-│  src/preview/  │  live preview + zoom (2 files)                │
+│  src/preview/  │  preview and web layout (3 files)                │
 │  src/tabs/     │  multi-tab management (2 files)               │
 │  src/menu/     │  native menu template + dispatch (2 files)    │
 │  src/watch/    │  external-change detection (2 files)          │
@@ -39,9 +39,9 @@ GraphvizJS is a layered Electron app with a headless core. File counts per modul
 └───────────────────────────────────────────────────────────────┘
 ```
 
-**Total** (`src/`, `core/`, `cli/` and `electron/`): 67 TypeScript files · 8,420 LOC · 22 modules · 206 exports · 20 IPC channels.
+**Total** (`src/`, `core/`, `cli/` and `electron/`): 73 TypeScript files · 8,691 LOC · 22 modules · 214 exports · 20 IPC channels.
 
-The whole repository, including tests, scripts and tools, holds 177 source files, 19,845 lines of code, 4 modules and 279 exports (`repo-tools map`). The Verification table at the end of this document records these values.
+The whole repository, including tests, scripts and tools, holds 190 source files, 20,462 lines of code, 4 modules and 289 exports (`repo-tools map`). The Verification table at the end of this document records these values.
 
 ---
 
@@ -512,7 +512,7 @@ The values cover every source file of the repository. The counts of `tools/depen
 
 | Claim | Value | Source |
 |---|---|---|
-| totalSourceFiles | 177 | repo-tools map: dependency-graph.json |
-| totalLinesOfCode | 19845 | repo-tools map: dependency-graph.json |
+| totalSourceFiles | 190 | repo-tools map: dependency-graph.json |
+| totalLinesOfCode | 20462 | repo-tools map: dependency-graph.json |
 | totalModules | 4 | repo-tools map: dependency-graph.json |
-| totalExports | 279 | repo-tools map: dependency-graph.json |
+| totalExports | 289 | repo-tools map: dependency-graph.json |

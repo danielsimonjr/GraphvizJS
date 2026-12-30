@@ -20,6 +20,20 @@ export default defineConfig({
     exclude: ['@hpcc-js/wasm'],
   },
   plugins: [
+    {
+      name: 'desktop-renderer-boundary',
+      generateBundle(_, bundle) {
+        for (const chunk of Object.values(bundle)) {
+          if (chunk.type !== 'chunk') continue;
+          for (const id of Object.keys(chunk.modules)) {
+            const relative = path.relative(__dirname, id).replaceAll('\\', '/');
+            if (/^(core\/|src\/platform\/browser|src\/preview\/layout\.)/.test(relative)) {
+              this.error('Browser or core module in desktop renderer: ' + id);
+            }
+          }
+        }
+      },
+    },
     electron({
       main: {
         entry: path.resolve(__dirname, 'electron/main.ts'),

@@ -36,9 +36,9 @@ export function setupHelpDialog(button: HTMLButtonElement | null): void {
         <div class="help-dialog-body">
           <fieldset class="help-section">
             <legend>About</legend>
-            <p class="about-description">Desktop editor for Graphviz DOT diagrams with real-time preview, syntax highlighting, and SVG/PNG export.</p>
+            <p class="about-description">Graphviz DOT editor with live preview, syntax highlighting, and SVG, PNG and PDF export.</p>
             <div class="about-actions">
-              <button type="button" class="about-button" data-url="https://github.com/danielsimonjr/graphvizjs-desktop">
+              <button type="button" class="about-button" data-url="https://github.com/danielsimonjr/GraphvizJS">
                 <i class="ri-github-fill" aria-hidden="true"></i>
                 View Source
               </button>

@@ -1,25 +1,25 @@
 {
-  "totalFiles": 177,
+  "totalFiles": 190,
   "byDisposition": {
-    "reachable": 44,
-    "build-entry": 24,
+    "reachable": 47,
+    "build-entry": 27,
     "test-only": 0,
-    "orphan": 1,
-    "test": 91,
-    "tool": 14,
-    "config": 3,
+    "orphan": 2,
+    "test": 93,
+    "tool": 17,
+    "config": 4,
     "bench": 0,
     "example": 0
   },
   "byArea": {
-    "src": 69,
-    "config": 3,
-    "tools": 14,
-    "tests": 91
+    "src": 76,
+    "config": 4,
+    "tools": 17,
+    "tests": 93
   },
   "byPackage": {
-    "(root)": 132,
-    "graphvizjs-desktop-client": 45
+    "(root)": 142,
+    "graphvizjs-desktop-client": 48
   },
   "files": [
     {
@@ -42,6 +42,13 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 33
+    },
+    {
+      "file": "core/browser-graph-stats.ts",
+      "package": "(root)",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 22
     },
     {
       "file": "core/dot-catalog.ts",
@@ -76,7 +83,7 @@
       "package": "(root)",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 225
+      "loc": 152
     },
     {
       "file": "core/export-png.ts",
@@ -104,14 +111,28 @@
       "package": "(root)",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 119
+      "loc": 32
+    },
+    {
+      "file": "core/measure-graph.ts",
+      "package": "(root)",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 92
     },
     {
       "file": "core/normalize-svg.ts",
       "package": "(root)",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 92
+      "loc": 97
+    },
+    {
+      "file": "core/page-geometry.ts",
+      "package": "(root)",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 73
     },
     {
       "file": "core/parse-graph.ts",
@@ -205,6 +226,20 @@
       "loc": 109
     },
     {
+      "file": "scripts/build-pwa.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 29
+    },
+    {
+      "file": "scripts/editor-worker.js",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 41
+    },
+    {
       "file": "scripts/exe-entry.mjs",
       "package": "(root)",
       "area": "tools",
@@ -217,6 +252,13 @@
       "area": "tools",
       "disposition": "tool",
       "loc": 13
+    },
+    {
+      "file": "scripts/test-web.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 54
     },
     {
       "file": "src/autosave/constants.ts",
@@ -279,7 +321,7 @@
       "package": "graphvizjs-desktop-client",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 914
+      "loc": 926
     },
     {
       "file": "src/menu/commands.ts",
@@ -301,6 +343,20 @@
       "area": "src",
       "disposition": "reachable",
       "loc": 173
+    },
+    {
+      "file": "src/platform/browser-export.ts",
+      "package": "graphvizjs-desktop-client",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 65
+    },
+    {
+      "file": "src/platform/browser.ts",
+      "package": "graphvizjs-desktop-client",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 129
     },
     {
       "file": "src/platform/contract.ts",
@@ -331,6 +387,13 @@
       "loc": 118
     },
     {
+      "file": "src/preview/layout.ts",
+      "package": "graphvizjs-desktop-client",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 38
+    },
+    {
       "file": "src/preview/render.ts",
       "package": "graphvizjs-desktop-client",
       "area": "src",
@@ -342,7 +405,7 @@
       "package": "graphvizjs-desktop-client",
       "area": "src",
       "disposition": "reachable",
-      "loc": 149
+      "loc": 144
     },
     {
       "file": "src/recent/recent-files.ts",
@@ -545,7 +608,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 74
+      "loc": 80
     },
     {
       "file": "test/cli/args.test.ts",
@@ -643,14 +706,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 81
+      "loc": 95
     },
     {
       "file": "test/core/normalize-svg.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 47
+      "loc": 55
     },
     {
       "file": "test/core/parse-graph.test.ts",
@@ -867,7 +930,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 185
+      "loc": 183
     },
     {
       "file": "test/menu/commands.test.ts",
@@ -898,6 +961,13 @@
       "loc": 121
     },
     {
+      "file": "test/platform/browser.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 93
+    },
+    {
       "file": "test/platform/index.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -912,6 +982,13 @@
       "loc": 55
     },
     {
+      "file": "test/preview/layout.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 24
+    },
+    {
       "file": "test/preview/render.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -923,7 +1000,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 139
+      "loc": 152
     },
     {
       "file": "test/recent/recent-files.test.ts",
@@ -1126,7 +1203,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 96
+      "loc": 106
     },
     {
       "file": "test/tools/scan.test.ts",
@@ -1140,7 +1217,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 38
+      "loc": 39
     },
     {
       "file": "test/utils/debounce.test.ts",
@@ -1210,7 +1287,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 90
+      "loc": 98
     },
     {
       "file": "tools/dependency-graph/scan.ts",
@@ -1252,7 +1329,14 @@
       "package": "(root)",
       "area": "config",
       "disposition": "config",
-      "loc": 64
+      "loc": 78
+    },
+    {
+      "file": "vite.web.config.ts",
+      "package": "(root)",
+      "area": "config",
+      "disposition": "config",
+      "loc": 28
     },
     {
       "file": "vitest.config.ts",
@@ -1260,6 +1344,13 @@
       "area": "config",
       "disposition": "config",
       "loc": 27
+    },
+    {
+      "file": "web/register.js",
+      "package": "(root)",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 5
     }
   ],
   "skippedLinks": [],
