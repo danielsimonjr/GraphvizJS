@@ -4,7 +4,7 @@ GraphvizJS is a web and desktop editor for [Graphviz](https://graphviz.org/) DOT
 
 Based on [MermaidJS Desktop Client](https://github.com/skydiver/mermaidjs-desktop-client) by Martín M.
 
-[Open the editor](https://danielsimonjr.com/GraphvizJS/editor/) · [Website](https://danielsimonjr.com/GraphvizJS/) · [API reference](https://danielsimonjr.com/GraphvizJS/api/) · [Build the site](docs/README.md#website) · [Buy me a coffee](https://buymeacoffee.com/danielsimonjr)
+[Open the editor](https://danielsimonjr.com/GraphvizJS/editor/) · [Website](https://danielsimonjr.com/GraphvizJS/) · [API reference](https://danielsimonjr.com/GraphvizJS/api/) · [Buy me a coffee](https://buymeacoffee.com/danielsimonjr)
 
 Open the editor online once. Use the browser install command to run the editor as an app.
 You can edit and export diagrams offline after the browser saves the app files.
