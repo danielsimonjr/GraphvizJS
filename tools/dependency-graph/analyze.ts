@@ -50,6 +50,7 @@ function findCycles(graph: Map<string, string[]>): string[][] {
   return cycles;
 }
 
+/** Separate runtime cycles from cycles that require type imports. */
 export function detectCycles(files: ParsedFile[]): CycleReport {
   const known = new Set(files.map((f) => f.path));
   const runtimeGraph = new Map<string, string[]>();
@@ -65,6 +66,7 @@ export function detectCycles(files: ParsedFile[]): CycleReport {
   return { runtime, typeOnly };
 }
 
+/** Find files outside the entry graph and exports without named importers. */
 export function detectUnused(
   files: ParsedFile[],
   testFiles: ParsedFile[],
@@ -124,6 +126,7 @@ export function detectUnused(
   return { unusedFiles, dormantFiles, unusedExports };
 }
 
+/** List the test files that directly import each source file. */
 export function mapTestCoverage(srcFiles: ParsedFile[], testFiles: ParsedFile[]): CoverageRow[] {
   const known = new Set(srcFiles.map((f) => f.path));
   const cover = new Map<string, string[]>();
@@ -180,6 +183,7 @@ export function computeImpact(
   return { found: true, importers: [...impacted].sort() };
 }
 
+/** Count files, lines, exports and connections between modules. */
 export function computeStats(files: ParsedFile[], modules: ModuleMap, edges: ModuleEdges): Stats {
   const known = new Set(files.map((f) => f.path));
   let edgeCount = 0;

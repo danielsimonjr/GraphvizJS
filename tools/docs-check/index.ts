@@ -25,6 +25,7 @@ const ALL_DOCS = ['OVERVIEW.md', 'ARCHITECTURE.md', 'COMPONENTS.md', 'DATAFLOW.m
 /** Modules that need not be named literally: `root` is just `src/main.ts` (the bootstrap). */
 const MODULE_EXEMPT = new Set(['root']);
 
+/** Undocumented modules and IPC channels, with totals for both checks. */
 export interface DocsCheckResult {
   /** Module names present in the dependency graph but not named in COMPONENTS.md. */
   missingModules: string[];

@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- `bun run tools:deps` refreshes the application graph and repository reports, including direct test imports and package exports.
+
 - **CI runs repo-tools 2.15.0.** The pin was 2.8.0. Three generated reports change: the current version classes an ambient `.d.ts` file that the compiler reads as a build entry, so `build-entry` moves from 23 to 24 and `orphan` from 2 to 1.
 
 ### Security

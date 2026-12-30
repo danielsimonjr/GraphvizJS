@@ -17,6 +17,7 @@ import type { Analysis, CliOptions } from './types';
 
 const OUT_DIR = 'docs/architecture';
 
+/** Read the test, verification and impact options from the command line. */
 export function parseCli(argv: string[]): CliOptions {
   const impactIdx = argv.indexOf('--impact');
   return {
@@ -37,6 +38,7 @@ export function hardViolationCount(a: Analysis): number {
   );
 }
 
+/** Scan the application and tests, then check layering and IPC wiring. */
 export function buildAnalysis(root: string): Analysis {
   // The whole application: the renderer (src/) plus the headless layers the main
   // process and CLI share (core/, cli/, electron/). tools/ audits itself elsewhere.
@@ -96,6 +98,7 @@ function renderOutputs(root: string, a: Analysis): { path: string; content: stri
   ];
 }
 
+/** Write the Markdown, JSON and Mermaid reports and return their paths. */
 export function writeOutputs(root: string, a: Analysis): string[] {
   mkdirSync(path.join(root, OUT_DIR), { recursive: true });
   const outputs = renderOutputs(root, a);
@@ -143,6 +146,7 @@ function summaryLine(a: Analysis, prefix: string): string {
   );
 }
 
+/** Run the graph command in report, verification or impact mode. */
 export function main(argv: string[]): void {
   if (argv.includes('--help')) {
     console.log(

@@ -44,6 +44,7 @@ export function extractMainHandlers(src: string): string[] {
   return out;
 }
 
+/** Compare preload calls with the API contract and main process handlers. */
 export function analyzeIpc(contractSrc: string, preloadSrc: string, mainSrc: string): IpcReport {
   const contractMethods = new Set(extractContractMethods(contractSrc));
   const preload = extractPreloadChannels(preloadSrc);
@@ -88,6 +89,7 @@ export function analyzeIpc(contractSrc: string, preloadSrc: string, mainSrc: str
   };
 }
 
+/** Read the contract, preload and main process sources for the IPC audit. */
 export function analyzeIpcFromRoot(root: string): IpcReport {
   const read = (rel: string) => readFileSync(path.join(root, rel), 'utf-8');
   // Handlers may be registered in any electron/*.ts module (e.g. the file

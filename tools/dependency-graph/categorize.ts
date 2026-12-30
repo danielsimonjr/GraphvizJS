@@ -17,6 +17,7 @@ export function moduleOf(relPath: string): string {
   return parts[0];
 }
 
+/** Group application paths by module. */
 export function categorize(files: ParsedFile[]): ModuleMap {
   const map: ModuleMap = new Map();
   for (const f of files) {
@@ -28,6 +29,7 @@ export function categorize(files: ParsedFile[]): ModuleMap {
   return map;
 }
 
+/** Collect the dependencies between modules from resolved imports. */
 export function computeModuleEdges(files: ParsedFile[]): ModuleEdges {
   const known = new Set(files.map((f) => f.path));
   const edges: ModuleEdges = new Map();
