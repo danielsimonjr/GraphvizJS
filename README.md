@@ -4,7 +4,7 @@ GraphvizJS is a desktop editor for [Graphviz](https://graphviz.org/) DOT diagram
 
 Based on [MermaidJS Desktop Client](https://github.com/skydiver/mermaidjs-desktop-client) by Martín M.
 
-[Website](https://danielsimonjr.com/GraphvizJS/) · [API reference](https://danielsimonjr.com/GraphvizJS/api/) · [Build the site](docs/README.md#website) · [Buy me a coffee](https://buymeacoffee.com/danielsimonjr)
+[Website](https://danielsimonjr.com/GraphvizJS/) · [API reference](https://danielsimonjr.com/GraphvizJS/api/) · [Buy me a coffee](https://buymeacoffee.com/danielsimonjr)
 
 # Table of Contents
 
