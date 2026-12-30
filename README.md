@@ -128,6 +128,10 @@ their native `.node` binaries (`@resvg/resvg-js`, `canvas`) can't be inlined int
 
 ## Tooling
 
+Run `bun run tools:deps` to refresh the [architecture reports](docs/architecture/).
+Use the version of `repo-tools` in the [test workflow](.github/workflows/test.yml).
+The alias `bun run tools:deps:full` includes the same test data.
+
 - `bun run clean` – Remove build artifacts (`dist/`)
 - `bun run lint` – Run [Biome](https://biomejs.dev/) linter and formatter checks
 - `bun run lint:fix` – Automatically apply Biome fixes

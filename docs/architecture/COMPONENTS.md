@@ -15,7 +15,7 @@
 
 ## Overview
 
-GraphvizJS is a layered Electron app with a headless core. File counts per module
+GraphvizJS shares editor components between Electron and the web build. File counts per module
 (from `docs/architecture/dependency-graph.json`, regenerate with `bun run graph`):
 
 ```
@@ -26,10 +26,10 @@ GraphvizJS is a layered Electron app with a headless core. File counts per modul
 ├───────────────────────────────────────────────────────────────┤
 │  electron/     │  main process, preload, menu, watcher (4)     │
 ├───────────────────────────────────────────────────────────────┤
-│  src/platform/ │  IPC and browser adapters (4 files)          │
+│  src/platform/ │  IPC and browser adapters (4 files)           │
 │  src/editor/   │  CodeMirror extensions (6 files)              │
 │  src/toolbar/  │  one module per action (15 files)             │
-│  src/preview/  │  preview and web layout (3 files)                │
+│  src/preview/  │  preview and web layout (3 files)             │
 │  src/tabs/     │  multi-tab management (2 files)               │
 │  src/menu/     │  native menu template + dispatch (2 files)    │
 │  src/watch/    │  external-change detection (2 files)          │
@@ -41,14 +41,15 @@ GraphvizJS is a layered Electron app with a headless core. File counts per modul
 
 **Total** (`src/`, `core/`, `cli/` and `electron/`): 73 TypeScript files · 8,691 LOC · 22 modules · 214 exports · 20 IPC channels.
 
-The whole repository, including tests, scripts and tools, holds 190 source files, 20,462 lines of code, 4 modules and 289 exports (`repo-tools map`). The Verification table at the end of this document records these values.
+The [repository graph](repo-tools/dependency-graph.json) also counts tests, scripts, tools and configuration.
+The verification table gives the totals for that wider scope.
 
 ---
 
 ## Core Components
 
-`core/` is Node-only and DOM-free. Consumed by the Electron main process and the CLI;
-the renderer may import only `core/types` (type-only).
+The Electron main process and the CLI use `core/` in Node.js. PDF export uses jsdom.
+The desktop renderer imports only types from `core/types`. The web editor also uses portable core modules.
 
 ### render.ts (`core/render.ts`)
 
@@ -231,6 +232,10 @@ function parseGraph(source: string): GraphModel
 
 ### graph-stats.ts (`core/graph-stats.ts`)
 
+The CLI and Electron use the MemoryJS `RelationIndex`.
+The browser uses maps in `core/browser-graph-stats.ts`.
+Both pass their index to `measureGraph` in `core/measure-graph.ts`.
+
 **Purpose**: computes `GraphStats` structural metrics from a `GraphModel`. The metrics are:
 
 - node, edge, subgraph, and cluster counts
@@ -247,11 +252,13 @@ function computeStats(model: GraphModel): GraphStats
 function graphStats(source: string): GraphStats   // parseGraph(source) → computeStats
 ```
 
-`graphStats` is the single entry point for the statistics. The CLI `stats` command uses it.
-The `dot:stats` IPC handler uses it. The Graph Statistics dialog of the renderer uses it
-through the IPC wrapper.
+The CLI `stats` command and the desktop `dot:stats` handler call `graphStats` from `core/graph-stats.ts`.
+The browser adapter calls the version in `core/browser-graph-stats.ts`.
 
 ### export.ts / export-png.ts / export-pdf.ts / normalize-svg.ts
+
+`normalize-svg.ts` uses fourJS Math for the SVG dimensions.
+`page-geometry.ts` calculates the PDF page and drawing dimensions for both builds.
 
 **Purpose**: export pipeline.
 
@@ -268,7 +275,7 @@ async function exportDiagram(dot: string, engine: LayoutEngine, format: ExportFo
 **Purpose**: shared value types crossing the IPC boundary — `LayoutEngine`,
 `ExportFormat`, `DotValidationError`, `StructuralDiagnostic`, `DiagnosticFix`,
 `DiagramDiagnostics`, `DotVocabulary`, `PdfExportOptions`, `ExportResult`. **The only
-`core/` module the renderer may type-only import.**
+`core/` module the desktop renderer may type-only import.**
 
 ```typescript
 interface DiagnosticFix { from: number; to: number; text: string; label: string; }
@@ -320,7 +327,8 @@ corrected source to `-o <path>` or stdout. `stats` calls `core/graph-stats.ts`'s
 ### main.ts (`electron/main.ts`)
 
 **Purpose**: create the window, save and restore its bounds and its maximized state, register
-the 20 IPC handlers, own persistence and the native menu/watcher.
+19 IPC handlers and manage persistence and the native menu.
+`electron/file-watcher.ts` registers the twentieth handler, `watch:setPaths`.
 
 ```typescript
 function registerIpc(): void
@@ -351,8 +359,9 @@ Each `src/` subdirectory exports setup functions wired together by `main.ts`.
 
 ### platform/ (`src/platform/`)
 
-**Purpose**: the renderer↔main IPC boundary. `contract.ts` declares the `GraphvizApi`
-interface; `index.ts` provides thin wrappers over `window.graphviz`.
+`contract.ts` declares `GraphvizApi`. The wrappers in `index.ts` call `window.graphviz`.
+Electron exposes the API through its preload script. The web build installs `createBrowserApi` from `browser.ts`.
+`browser-export.ts` uses browser APIs to export SVG, PNG and PDF files.
 
 ```typescript
 // src/platform/index.ts (selected)
@@ -376,7 +385,7 @@ function makeDotCompletionSource(vocab: DotVocabulary): CompletionSource  // aut
 function createDotAutocomplete(vocab: DotVocabulary): Extension
 function createDotLinter(opts: { getEngine: () => LayoutEngine; validate: (dot, engine) => Promise<DiagramDiagnostics>; delay?: number }): Extension  // linting.ts
 function createSearch(): Extension                                  // search.ts (find/replace)
-// theme.ts (editor theme) · zoom.ts (font zoom) · dot-data.ts (attr value enums + colors)
+// theme.ts (editor theme) · zoom.ts (font zoom)
 ```
 
 `linting.ts` maps both `syntax` (line/column) and `structural` (character offsets)
@@ -387,7 +396,9 @@ consumes for `validate --fix`.
 
 ### preview/ (`src/preview/`)
 
-**Purpose**: debounced live preview + preview zoom.
+`render.ts` schedules the live preview. The desktop uses IPC for layout.
+In the web build, `layout.ts` calls `dotToSvg` and `checkDot` from SciEngJS.
+The zoom controller uses the MathTS `BigNumber` type to limit each step to the supported range.
 
 ```typescript
 type PreviewScheduler = (doc: string) => void
@@ -406,7 +417,7 @@ function createPreview(previewEl: HTMLElement, delay: number, options: PreviewOp
 - Shell: `theme-button`, `shortcuts`
 
 Each exports a `setup*` function receiving its button(s) + callbacks. `format.ts`'s
-`formatView` is async (awaits the IPC formatter); the Shift+Alt+F keymap fires the
+`formatView` is async (awaits the platform formatter); the Shift+Alt+F keymap fires the
 format and returns `true` synchronously.
 
 ### tabs/ (`src/tabs/`)
@@ -437,7 +448,7 @@ bar with event delegation.
 
 **Purpose**: the Graph Statistics modal dialog. `createStatsDialog` lazily builds a
 `<dialog class="stats-dialog">`. It fetches `GraphStats` for the source of the current tab
-over the `dot:stats` IPC (via the injected `graphStats` callback). It renders the result as
+through the `graphStats` callback. The desktop uses `dot:stats` IPC. The web editor runs the calculation locally. The dialog shows the result as
 a `label: value` definition list in this order: Directed, Strict, Nodes, Edges, Subgraphs,
 and Clusters. Roots and Leaves follow when the graph is directed. Isolated, Self-loops, and
 Cyclic come last. The command palette ("Show Graph Statistics") and the View menu
@@ -475,15 +486,14 @@ in order:
 
 ## Component Dependencies
 
-Module-level dependency edges (from `bun run graph`; the renderer never imports `core/`
-at runtime — its `core/types` reference is type-only):
+The [application graph](DEPENDENCY_GRAPH.md) includes both builds. The following diagram shows selected edges.
 
 ```
 root ──► (everything in src/) + core (type-only)
 │
-├── platform ──► core (type-only)
+├── platform ──► core (types and web helpers), preview, recent
 ├── editor   ──► core (type-only)
-├── preview  ──► core (type-only), utils
+├── preview  ──► core (types and web diagnostics), utils
 ├── toolbar  ──► core (type-only), platform, theme
 ├── tabs     ──► core (type-only)
 ├── stats    ──► core (type-only)
@@ -498,21 +508,22 @@ cli      ──► core
 ```
 
 **Shared boundaries**:
-- `platform/` is the single door from the renderer to `core/` (over IPC).
-- `core/types` is the one `core/` module the renderer may reference (type-only).
+- The desktop renderer calls the main process through `platform/` and IPC.
+- The browser adapters and layout module can import the helpers in the [layer rules](../../tools/dependency-graph/rules.ts).
 - The Electron main process may reuse only the pure shared renderer modules
   (`menu`, `watch`, `platform`) at runtime.
 
 ## Verification
 
 Generated by `repo-tools map`.
-Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <repo> --docs=docs/architecture`
+Regenerate: `bun run tools:deps` · Check: `repo-tools check . --docs=docs/architecture`
 
-The values cover every source file of the repository. The counts of `tools/dependency-graph` in the text cover `src/`, `core/`, `cli/` and `electron/` only. Write the output of `repo-tools map` outside `docs/architecture/`. `tools/dependency-graph` already writes a `dependency-graph.json` of its own in that folder.
+The values cover every source file of the repository. The counts of `tools/dependency-graph` in the text cover `src/`, `core/`, `cli/` and `electron/` only. Run `bun run tools:deps` to refresh both sets of reports.
+The application graph keeps its IPC and layer checks. The [repository graph](repo-tools/dependency-graph.json) supplies the counts below.
 
 | Claim | Value | Source |
 |---|---|---|
 | totalSourceFiles | 190 | repo-tools map: dependency-graph.json |
-| totalLinesOfCode | 20462 | repo-tools map: dependency-graph.json |
+| totalLinesOfCode | 20488 | repo-tools map: dependency-graph.json |
 | totalModules | 4 | repo-tools map: dependency-graph.json |
 | totalExports | 289 | repo-tools map: dependency-graph.json |

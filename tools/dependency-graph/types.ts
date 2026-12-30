@@ -25,6 +25,7 @@ export type ModuleMap = Map<string, string[]>;
 /** module name -> set of module names it depends on (folder-level edges). */
 export type ModuleEdges = Map<string, Set<string>>;
 
+/** Import cycles grouped by the edges required to form them. */
 export interface CycleReport {
   /** Cycles present in the runtime (value) import graph. */
   runtime: string[][];
@@ -32,6 +33,7 @@ export interface CycleReport {
   typeOnly: string[][];
 }
 
+/** Files and named exports that the application and test graphs may leave unused. */
 export interface UnusedReport {
   /** Non-entry files that nothing imports. */
   unusedFiles: string[];
@@ -45,6 +47,7 @@ export interface UnusedReport {
   unusedExports: { file: string; name: string }[];
 }
 
+/** Direct test imports for one application file. */
 export interface CoverageRow {
   /** A src file. */
   file: string;
@@ -52,6 +55,7 @@ export interface CoverageRow {
   testFiles: string[];
 }
 
+/** One IPC channel and its connections across the process boundary. */
 export interface IpcChannel {
   channel: string;
   /** The GraphvizApi method that exposes this channel (from preload), if any. */
@@ -61,6 +65,7 @@ export interface IpcChannel {
   hasHandler: boolean;
 }
 
+/** Matched channels and gaps in the IPC contract and handlers. */
 export interface IpcReport {
   /** contract method -> preload invoke -> main handle. */
   fullyWired: IpcChannel[];
@@ -85,6 +90,7 @@ export interface LayerViolation {
   rule: string;
 }
 
+/** Aggregate measurements of the application graph. */
 export interface Stats {
   fileCount: number;
   moduleCount: number;
@@ -94,6 +100,7 @@ export interface Stats {
   exportCount: number;
 }
 
+/** The file graph, module graph and audit results for one project. */
 export interface Analysis {
   /** The package name from package.json; written as metadata.name of the JSON graph. */
   name: string;
@@ -110,6 +117,7 @@ export interface Analysis {
   stats: Stats;
 }
 
+/** Options for the graph report, drift check and impact query. */
 export interface CliOptions {
   /** Reserved flag: include test-only files as their own module rows. */
   includeTests: boolean;

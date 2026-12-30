@@ -1,9 +1,9 @@
 # GraphvizJS — API Reference
 
-GraphvizJS exposes three public surfaces, all backed by the same `core/`:
+GraphvizJS exposes three public surfaces.
 
 1. The **`graphvizjs` CLI** — headless render / validate / format.
-2. The **`GraphvizApi` IPC contract** — `window.graphviz` in the renderer.
+2. The **`GraphvizApi` contract** on `window.graphviz` in Electron and the browser.
 3. The **`core/` module functions** — consumed by the CLI and the Electron main process.
 
 The symbol counts come from `repo-tools map`. The scope is every source file of the repository, including tests and tools. The tool counts 289 exports. The tool also counts 71 interfaces, 169 functions, 22 constants and 1 class. The Verification table at the end of this document records them.
@@ -27,7 +27,7 @@ source with `bun run graphvizjs -- <args>` (tsx). Input `-` reads from stdin.
 ```
 graphvizjs render   <input.dot|-> -o <output> [--engine E] [--format svg|png|pdf]
                      [--scale 1|2] [--pdf-page fit|letter|a4] [--pdf-orientation auto|portrait|landscape]
-graphvizjs validate <input.dot|-> [--engine E] [--json] [--strict]
+graphvizjs validate <input.dot|-> [--engine E] [--json] [--strict] [--fix [-o <output>]]
 graphvizjs format   <input.dot|-> [-o <output>]
 graphvizjs stats    <input.dot|-> [--json]
 graphvizjs --help | --version
@@ -57,14 +57,18 @@ cat g.dot | graphvizjs render - -o g.svg
 ### `validate` — the oracle
 
 Validates DOT for **syntax** errors (Graphviz) and **structural** warnings (delimiter
-balance, unknown attributes).
+balance, unknown attributes). Semantic checks also examine attribute values.
 
 ```bash
 graphvizjs validate g.dot                # human output on stderr; "<name>: ok" when valid
 graphvizjs validate g.dot --json         # machine-readable (see below)
 graphvizjs validate g.dot --strict       # exit 1 if any structural warnings
 graphvizjs validate g.dot --engine neato
+graphvizjs validate g.dot --fix -o corrected.dot
 ```
+
+`--fix` applies available fixes and writes DOT to the specified file or standard output.
+A successful write returns 0 before the JSON and strict checks.
 
 **`--json` output:**
 
@@ -122,8 +126,11 @@ cat g.dot | graphvizjs stats -
 ## IPC Contract (`GraphvizApi`)
 
 Declared in `src/platform/contract.ts`, exposed on `window.graphviz` by
-`electron/preload.ts`, and wrapped for renderer use in `src/platform/index.ts`. Every
-method maps to one IPC channel; `graph:check` enforces that all four sides line up.
+`electron/preload.ts`, and wrapped for renderer use in `src/platform/index.ts`.
+`graph:check` compares preload calls to `ipcRenderer.invoke` with the contract and main process handlers.
+Renderer wrappers and push events fall outside the check.
+The [browser adapter](../../src/platform/browser.ts) implements the same interface without IPC.
+File writes start downloads. Native menu and file watch methods have no effect in the browser.
 
 ```typescript
 interface GraphvizApi {
@@ -169,9 +176,9 @@ touching `window.graphviz` directly — e.g. `renderSvg`, `validateDiagram`, `fo
 
 ## Core Functions
 
-`core/` is Node-only. Import paths carry explicit `.js` extensions (NodeNext) within
-`core/`/`cli/`; the renderer must **not** import these at runtime (type-only
-`core/types` is the sole exception).
+The CLI and Electron main process use Node imports with explicit `.js` extensions.
+The desktop renderer imports only the types from `core/types`.
+The [layer rules](../../tools/dependency-graph/rules.ts) list the portable functions available to the web build.
 
 ```typescript
 // core/render.ts
@@ -189,6 +196,9 @@ function formatDot(source: string, opts?: { indent?: string }): string
 // core/structure-lint.ts
 function structuralDiagnostics(source: string): StructuralDiagnostic[]
 
+// core/semantic-lint.ts
+function semanticDiagnostics(source: string): StructuralDiagnostic[]
+
 // core/scan-dot.ts
 function scanDot(source: string): Span[]
 function checkBalance(source: string): { balanced: boolean; error?: { pos: number; message: string } }
@@ -201,7 +211,8 @@ const DOT_ATTRIBUTES: readonly string[]
 function exportDiagram(dot: string, engine: LayoutEngine, format: ExportFormat, options?: PdfExportOptions): Promise<ExportResult>
 
 // core/normalize-svg.ts
-function normalizeSvg(svg: string): string   // pure viewBox/padding rewrite
+interface NormalizedSvg { svg: string; width: number; height: number; }
+function normalizeSvg(svg: string, padding?: number): NormalizedSvg   // Default padding is 10.
 
 // core/parse-graph.ts
 function parseGraph(source: string): GraphModel   // pure, never throws
@@ -214,8 +225,7 @@ function graphStats(source: string): GraphStats    // parseGraph(source) → com
 
 ## Value Types
 
-Declared in `core/types.ts` — the shared vocabulary across the IPC boundary and the
-only `core/` module the renderer may (type-only) import.
+The value types in `core/types.ts` define the data that the desktop and browser adapters exchange with the editor.
 
 ```typescript
 type LayoutEngine = 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork';
@@ -225,7 +235,8 @@ type PdfPageSize = 'letter' | 'a4';
 type PdfOrientation = 'auto' | 'portrait' | 'landscape';
 
 interface DotValidationError { message: string; line?: number; column?: number; }
-interface StructuralDiagnostic { from: number; to: number; severity: 'error' | 'warning'; message: string; }
+interface DiagnosticFix { from: number; to: number; text: string; label: string; }
+interface StructuralDiagnostic { from: number; to: number; severity: 'error' | 'warning'; message: string; code?: string; fix?: DiagnosticFix; }
 interface DiagramDiagnostics { syntax: DotValidationError | null; structural: StructuralDiagnostic[]; }
 interface DotVocabulary { keywords: string[]; attributes: string[]; attributeValues: Record<string, string[]>; colorAttributes: string[]; colors: string[]; }
 interface PdfExportOptions { mode: PdfPageMode; pageSize: PdfPageSize; orientation: PdfOrientation; }
@@ -249,9 +260,10 @@ Renderer-side contract helper types (`src/platform/contract.ts`): `DiagramFilter
 ## Verification
 
 Generated by `repo-tools map`.
-Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <repo> --docs=docs/architecture`
+Regenerate: `bun run tools:deps` · Check: `repo-tools check . --docs=docs/architecture`
 
-The values cover every source file of the repository. Write the output of `repo-tools map` outside `docs/architecture/`. `tools/dependency-graph` already writes a `dependency-graph.json` of its own in that folder.
+The values cover every source file of the repository. Run `bun run tools:deps` to refresh both sets of reports.
+The application graph keeps its IPC and layer checks. The [repository graph](repo-tools/dependency-graph.json) supplies the counts below.
 
 | Claim | Value | Source |
 |---|---|---|

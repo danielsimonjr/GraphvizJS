@@ -19,12 +19,12 @@
 
 ## System Overview
 
-The web build loads the browser adapter in `src/main.ts`. It uses SciEngJS for layout and shares portable core functions for language tools, statistics and export geometry. The worker caches only the editor files. The sections below describe the desktop build.
+The web build loads the browser adapter in `src/main.ts`. It uses SciEngJS for layout and shares portable core functions for language tools, statistics and export geometry. The service worker caches only the editor files. The sections below describe the desktop build.
 
 GraphvizJS is an Electron desktop editor for Graphviz DOT diagrams, structured as
 **one headless core with two consumers**:
 
-- **`core/`** — Node-only, DOM-free. Owns every Graphviz operation (DOT→SVG render,
+- **`core/`** — Runs in Node.js without a browser. Owns every Graphviz operation (DOT→SVG render,
   validation, SVG/PNG/PDF export) and all pure DOT language tooling (scanner,
   vocabulary, structural lint, formatter, combined validator).
 - **`cli/`** — the `graphvizjs` binary, fused to `core/` in-process.
@@ -50,7 +50,8 @@ Regenerate with `bun run graph`.
 | Runtime circular dependencies | 0 |
 | IPC channels (fully wired) | 20 |
 
-`repo-tools map` counts a wider scope: every source file of the repository (TypeScript and JavaScript), including tests, scripts, tools and configuration. The wider scope gives 190 source files, 20,462 lines of code, 4 modules and 289 exports. The Verification table at the end of this document records these values.
+The [repository graph](repo-tools/dependency-graph.json) also counts tests, scripts, tools and configuration.
+The verification table gives the totals for that wider scope.
 
 ### Module Distribution
 
@@ -59,12 +60,12 @@ Regenerate with `bun run graph`.
 | `core` | repo root | `renderDotToSvg`, `validateDot`, `validateDiagram`, `exportDiagram`, `formatDot`, `structuralDiagnostics`, `scanDot`, `DOT_KEYWORDS`/`DOT_ATTRIBUTES`, `normalizeSvg`, `parseGraph`, `graphStats`, `types` |
 | `cli` | repo root | `main`, `parseArgs`, `offsetToLineCol`, `formatStats` |
 | `electron` | repo root | `main.ts` (IPC handlers), `preload.ts` (`window.graphviz`), `app-menu.ts`, `file-watcher.ts` |
-| `platform` | `src/` | `GraphvizApi` contract + renderer wrappers (`renderSvg`, `validateDiagram`, `exportRender`, `formatDot`, `dotVocabulary`, `graphStats`, `store`, dialogs, …) |
-| `editor` | `src/` | `createDotLanguage`, `makeDotCompletionSource`/`createDotAutocomplete`, `createDotLinter`, `createSearch`, editor theme, font zoom, `dot-data` completion data |
-| `preview` | `src/` | `createPreview` (debounced render), preview zoom controller |
-| `toolbar` | `src/` | 15 action modules (new/open/save/save-as, export + menu, examples, recent, layout-engine, find, format, pdf-options, theme-button, shortcuts) + `actions` |
+| `platform` | `src/` | `GraphvizApi` contract, browser adapter and renderer wrappers (`renderSvg`, `validateDiagram`, `exportRender`, `formatDot`, `dotVocabulary`, `graphStats`, `store`, dialogs, …) |
+| `editor` | `src/` | `createDotLanguage`, `makeDotCompletionSource`/`createDotAutocomplete`, `createDotLinter`, `createSearch`, editor theme, font zoom and completions from the DOT vocabulary |
+| `preview` | `src/` | `createPreview` (debounced render), MathTS zoom controller and browser layout |
+| `toolbar` | `src/` | `actions.ts` coordinates the other 14 toolbar modules for file operations, export, examples, recent files, layout, search, formatting, theme and shortcuts |
 | `tabs` | `src/` | `TabManager`, `TabState` |
-| `stats` | `src/` | `createStatsDialog` (Graph Statistics dialog, over `dot:stats`) |
+| `stats` | `src/` | `createStatsDialog` (Graph Statistics dialog, with `dot:stats` on the desktop) |
 | `session` | `src/` | `captureSession`, `loadSession`, `persistSession` |
 | `recent` | `src/` | recent-files list core |
 | `watch` | `src/` | `watch-plan` (pure) + renderer-side reaction |
@@ -91,19 +92,18 @@ Regenerate with `bun run graph`.
   `graph:check` violation.
 
 ### 2. Renderer purity
-- No `src/` file imports `@hpcc-js/wasm` or a runtime value from a `core/`
-  render/export module. Guarded by both `graph:check` and
-  `test/architecture/renderer-purity.test.ts`. Keeps native `.node`/WASM deps out
-  of the Vite renderer bundle.
+- The desktop Vite build rejects core modules, browser adapters and the web layout module in renderer chunks.
+- The web build uses `src/platform/browser.ts`, `src/platform/browser-export.ts` and `src/preview/layout.ts`.
+  The layer rules allow specific portable core imports from these three files.
+  See the [browser flow](DATAFLOW.md#web-editor) and the [layer rules](../../tools/dependency-graph/rules.ts).
 
 ### 3. Single source of truth
 - Every DOT language operation exists once, in `core/`, and is consumed by both the
   CLI (direct) and the renderer (over IPC). No duplicated scanner/vocabulary/lint.
 
 ### 4. IPC integrity
-- Each channel must line up across `contract.ts` → `preload.ts` → main-process
-  handler → `platform/index.ts`. `graph:check` fails on any orphan handler, missing
-  handler, or missing-contract mismatch.
+- `graph:check` compares calls to `ipcRenderer.invoke` in `preload.ts` with methods in `contract.ts` and handlers in `electron/`.
+  The check excludes push events and renderer wrappers.
 
 ### 5. Testability
 - `core/` is unit-tested headlessly; the renderer injects its dependencies
@@ -144,7 +144,7 @@ Regenerate with `bun run graph`.
                  └───────────────┬──────────────────┘
                                  ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│  core/  (Node-only, no DOM)                                     │
+│  core/  (runs in Node.js)                                     │
 │  ┌─────────────────────┐  ┌──────────────────────────────────┐ │
 │  │ Graphviz            │  │ DOT language                     │ │
 │  │ render.ts (WASM)    │  │ scan-dot · dot-vocab             │ │
@@ -177,7 +177,7 @@ Regenerate with `bun run graph`.
 
 ### Layer 1: `core/` (the substance)
 
-**Responsibility**: all Graphviz work + pure DOT language tooling. No DOM, no Electron.
+**Responsibility**: all Graphviz work + pure DOT language tooling. PDF export uses jsdom. The core runs without Electron.
 
 ```typescript
 // core/render.ts — WASM singleton
@@ -210,7 +210,7 @@ function graphStats(source: string): GraphStats
 
 ```typescript
 // electron/main.ts
-function registerIpc(): void   // 20 ipcMain.handle(...) registrations
+function registerIpc(): void   // 19 registrations here, plus watch:setPaths in file-watcher.ts
 // render:svg → renderDotToSvg · render:validate → validateDiagram
 // export:render → exportDiagram · dot:format → formatDot · dot:stats → graphStats
 // dot:vocabulary → buildDotVocabulary() · plus fs/dialog/store/menu/watch/shell channels
@@ -275,7 +275,7 @@ See [OVERVIEW.md](./OVERVIEW.md#data-model) for the full type listing. In brief:
 - **`core/types.ts`** — the render/export value types shared across the IPC boundary:
   `LayoutEngine`, `ExportFormat`, `DotValidationError`, `StructuralDiagnostic`,
   `DiagramDiagnostics`, `DotVocabulary`, `PdfExportOptions`, `ExportResult`.
-  `core/types.ts` is the **only** `core/` module that the renderer can import, and only as types.
+  `core/types.ts` is the **only** `core/` module that the desktop renderer can import, and only as types.
 
 There is no persistent database; documents live on disk as `.dot`/`.gv` files, and
 session state persists via `electron-store` under the `session` key.
@@ -286,7 +286,7 @@ session state persists via `electron-store` under the `session` key.
 
 ### 1. Why a headless `core/` + IPC boundary?
 
-**Decision**: All Graphviz work lives in a Node-only `core/`; the renderer reaches it
+**Decision**: Desktop Graphviz operations run in Node. The desktop renderer reaches them
 only over IPC.
 
 **Rationale**:
@@ -305,8 +305,7 @@ renderer uses over IPC.
 
 **Rationale**: gives a headless reproduction of exactly what the UI shows. If
 `graphvizjs validate bug.dot --json` repros a symptom, the bug is in `core/`; if not,
-it's in the renderer or the IPC seam. Also proves `core/` is free of DOM/Electron
-coupling (it runs under plain Node).
+it's in the renderer or the IPC seam. The CLI also exercises `core/` in Node.js without Electron.
 
 ### 3. Why relocate DOT language tooling into `core/`?
 
@@ -314,7 +313,7 @@ coupling (it runs under plain Node).
 `src/editor/` into `core/`.
 
 **Rationale**: the CLI and the renderer would otherwise need two copies. The layer rule
-forbids the renderer to import `core/` at runtime. The layer rule also forbids `core/` to
+forbids the desktop renderer to import `core/` at runtime. The layer rule also forbids `core/` to
 import the renderer. A single shared copy can therefore live only in `core/`. The renderer
 reaches that copy over IPC. `render:validate` returns the combined `{ syntax, structural }`
 result. `dot:format` and `dot:vocabulary` back the Format action and the highlighting.
@@ -347,17 +346,15 @@ restoring the previous working set is less friction than a recovery dialog. The 
 
 ### Render (preview)
 `renderDotToSvg(dot, engine)` calls the `@hpcc-js/wasm` Graphviz singleton
-(`layout(dot, 'svg', engine)`). `normalize-svg.ts` rewrites the viewBox/padding as a
-pure string transform (no DOM `getBBox`), so it runs identically in the renderer host
-and headlessly in the CLI.
+(`layout(dot, 'svg', engine)`). The preview receives the raw SVG.
 
 ### Validate
-`validateDiagram(source, engine)` = `validateDot` (Graphviz attempts a layout; a throw
-is parsed into `{ message, line?, column? }`) **plus** `structuralDiagnostics(source)`
-(pure delimiter-balance + unknown-attribute checks). The two are independent —
-structural warnings surface even when syntax is valid.
+`validateDiagram(source, engine)` calls `validateDot` to check Graphviz syntax.
+The `structural` array combines the results of `structuralDiagnostics(source)` and `semanticDiagnostics(source)`.
+Both checks run even when the syntax is valid.
 
 ### Export
+`normalizeSvg` rewrites the viewBox and adds padding before conversion.
 `exportDiagram(dot, engine, format, options)` dispatches by `ExportFormat`:
 - `svg` — normalized SVG string → bytes.
 - `png` / `pngx2` — `@resvg/resvg-js` rasterization (1× / 2×).
@@ -394,7 +391,7 @@ GraphvizJS follows Electron's recommended hardening (`electron/main.ts`):
 - **Navigation locked down** — `setWindowOpenHandler(() => ({ action: 'deny' }))` and a
   `will-navigate` `preventDefault` keep the SPA from navigating or spawning windows;
   external links go through `shell.openExternal` (http/https only).
-- **No renderer Graphviz** — native/WASM code never enters the renderer bundle
+- **Desktop isolation** — the desktop renderer bundle excludes Graphviz and native encoders
   (renderer-purity guard), shrinking the attack surface of the sandboxed process.
 - **File access via main** — reads/writes go through `fs:*` IPC handlers in the main
   process, not the renderer.
@@ -426,7 +423,8 @@ GraphvizJS follows Electron's recommended hardening (`electron/main.ts`):
 | `test/editor/`, `test/preview/`, `test/toolbar/` | editor extensions, preview, toolbar actions |
 | `test/tabs/`, `test/session/`, `test/recent/`, `test/watch/` | documents, session restore, recent, external-change |
 | `test/menu/`, `test/palette/`, `test/preferences/`, `test/theme/` | app shell |
-| `test/platform/` | IPC wrapper delegation |
+| `test/platform/` | IPC wrapper delegation and browser file and storage operations |
+| `scripts/test-web.mjs` | Offline reload, preview, downloads and mobile layout in Chromium |
 | `test/architecture/` | renderer-purity guard; no always-true assertion and no skipped step in a test |
 | `test/tools/` | dependency-graph tool (IPC wiring, layering) |
 | `test/e2e/` | Playwright end-to-end |
@@ -455,14 +453,15 @@ GraphvizJS prioritizes:
 ## Verification
 
 Generated by `repo-tools map`.
-Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <repo> --docs=docs/architecture`
+Regenerate: `bun run tools:deps` · Check: `repo-tools check . --docs=docs/architecture`
 
-The values cover every source file of the repository. The counts of `tools/dependency-graph` in the text cover `src/`, `core/`, `cli/` and `electron/` only. Write the output of `repo-tools map` outside `docs/architecture/`. `tools/dependency-graph` already writes a `dependency-graph.json` of its own in that folder.
+The values cover every source file of the repository. The counts of `tools/dependency-graph` in the text cover `src/`, `core/`, `cli/` and `electron/` only. Run `bun run tools:deps` to refresh both sets of reports.
+The application graph keeps its IPC and layer checks. The [repository graph](repo-tools/dependency-graph.json) supplies the counts below.
 
 | Claim | Value | Source |
 |---|---|---|
 | totalSourceFiles | 190 | repo-tools map: dependency-graph.json |
-| totalLinesOfCode | 20462 | repo-tools map: dependency-graph.json |
+| totalLinesOfCode | 20488 | repo-tools map: dependency-graph.json |
 | totalModules | 4 | repo-tools map: dependency-graph.json |
 | totalExports | 289 | repo-tools map: dependency-graph.json |
 | runtimeCircularDeps | 0 | repo-tools map: dependency-graph.json |

@@ -1252,35 +1252,35 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 199
+      "loc": 203
     },
     {
       "file": "tools/dependency-graph/categorize.ts",
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 47
+      "loc": 49
     },
     {
       "file": "tools/dependency-graph/index.ts",
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 206
+      "loc": 210
     },
     {
       "file": "tools/dependency-graph/ipc.ts",
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 103
+      "loc": 105
     },
     {
       "file": "tools/dependency-graph/render.ts",
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 160
+      "loc": 163
     },
     {
       "file": "tools/dependency-graph/rules.ts",
@@ -1294,21 +1294,21 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 193
+      "loc": 195
     },
     {
       "file": "tools/dependency-graph/types.ts",
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 120
+      "loc": 128
     },
     {
       "file": "tools/docs-check/index.ts",
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 102
+      "loc": 103
     },
     {
       "file": "tools/site/index.mjs",

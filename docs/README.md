@@ -6,7 +6,8 @@ One line per document. Active documents first, archived documents last.
 
 - [planning/ROADMAP.md](planning/ROADMAP.md) — what has shipped and what is on the backlog.
 - [architecture/](architecture/) — OVERVIEW, ARCHITECTURE, COMPONENTS, DATAFLOW, API, plus the
-  generated graph, inventory, unused-symbol and duplicate-symbol reports.
+  generated graph, inventory, [test imports](architecture/TEST_COVERAGE.md) and [package exports](architecture/package-export-surfaces.json).
+  Run `bun run tools:deps` to refresh the reports.
 - `superpowers/specs/` — design docs for new features. Create the folder with the first new
   spec. A spec moves to `archive/` when its feature ships.
 - `superpowers/plans/` — implementation plans for new features. Create the folder with the first

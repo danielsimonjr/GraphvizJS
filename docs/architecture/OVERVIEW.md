@@ -9,13 +9,20 @@ everything over IPC. The same `core/` also ships as a headless **`graphvizjs` CL
 project is based on
 [MermaidJS Desktop Client](https://github.com/skydiver/mermaidjs-desktop-client).
 
+The web editor runs Graphviz through SciEngJS in the browser.
+After the first online load, the service worker can serve the editor offline.
+The browser downloads files and stores sessions in local storage when available.
+Recent files stay in memory until you close or reload the page.
+
 ## Key capabilities
+
+The IPC channels and native file operations below apply to the desktop app.
 
 | Area | Description |
 |---|---|
 | Live editing | CodeMirror 6 editor: DOT highlighting, autocomplete (keywords / attributes / value enums) + snippets, line wrapping, tab indent |
 | Live preview | Debounced (300 ms) DOT→SVG render over the `render:svg` IPC, with stale-token cancellation |
-| Inline linting | One lint pass combining Graphviz **syntax** errors and **structural** warnings (delimiter balance, unknown attributes) via `render:validate` |
+| Inline linting | Graphviz syntax errors, structural checks and semantic diagnostics. Electron uses `render:validate`. The browser uses `checkDot` and the shared linters. |
 | Layout engines | All Graphviz engines — `dot`, `neato`, `fdp`, `sfdp`, `circo`, `twopi`, `osage`, `patchwork` — selectable per tab |
 | Multi-tab | Independent tabs; each holds its own file, dirty state, editor, and layout engine (`TabManager` / `TabState`); all editors share one zoom level |
 | Session restore | Silent capture/restore of tabs, unsaved edits, and per-tab settings across launches (no crash-recovery prompt) |
@@ -26,14 +33,13 @@ project is based on
 | Theme | System / Light / Dark color-scheme controller, applied early in bootstrap to avoid flash |
 | Command palette | Fuzzy-search-and-run any command (Ctrl/Cmd+Shift+P) via subsequence `fuzzyScore` |
 | Preferences | Preferences dialog (Cmd/Ctrl+,) — Appearance → Theme, built to grow |
-| Headless core | `core/` (Node-only, no DOM) owns all Graphviz + pure DOT language work; consumed by the Electron main process **and** the CLI |
+| Headless core | `core/` (runs in Node.js) owns all Graphviz + pure DOT language work; consumed by the Electron main process **and** the CLI |
 | CLI | `graphvizjs render` / `validate` / `format` / `stats` — the same `core/` headlessly, `validate --json` as a UI-troubleshooting **oracle** |
 | Architecture guard | `bun run graph:check` fails the build on layer violations, runtime cycles, IPC-integrity gaps, and stale generated docs |
 
 ## Quick architecture overview
 
-One headless `core/`; two subjects consume it — the **CLI** (fused, in-process) and
-the **renderer** (bridged over IPC by the Electron main process).
+The diagram shows the desktop and CLI paths. See [browser data flow](DATAFLOW.md#web-editor) for the web build.
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
@@ -59,7 +65,7 @@ the **renderer** (bridged over IPC by the Electron main process).
                 └───────────────┬─────────────┘
                                 ▼
 ┌──────────────────────────────────────────────────────────────┐
-│  core/  (Node-only, no DOM) — the substance                  │
+│  core/  (runs in Node.js) — the substance                  │
 │  Graphviz:  render.ts (DOT→SVG + validateDot, @hpcc-js/wasm) │
 │             export-png.ts (@resvg/resvg-js) · export-pdf.ts  │
 │             (jsPDF + svg2pdf.js + jsdom) · export.ts · normalize-svg.ts │
@@ -71,9 +77,9 @@ the **renderer** (bridged over IPC by the Electron main process).
 
 `bun run graph:check` enforces the **layer policy**:
 
-- `core/` is a leaf. It imports nothing.
+- `core/` is a leaf. It imports no other application layer. PDF export uses jsdom inside Node.js.
 - `cli/` and the Electron main process can import `core/`.
-- The renderer (`src/`) can reference `core/` **only** as the type-only `core/types` contract.
+- The desktop renderer imports types from `core/types`. The web build can use the portable functions listed in `tools/dependency-graph/rules.ts`.
 
 ## Data model
 
@@ -101,7 +107,8 @@ type LayoutEngine = 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osag
 type ExportFormat = 'png' | 'pngx2' | 'svg' | 'pdf';
 
 interface DotValidationError { message: string; line?: number; column?: number; }
-interface StructuralDiagnostic { from: number; to: number; severity: 'error' | 'warning'; message: string; }
+interface DiagnosticFix { from: number; to: number; text: string; label: string; }
+interface StructuralDiagnostic { from: number; to: number; severity: 'error' | 'warning'; message: string; code?: string; fix?: DiagnosticFix; }
 interface DiagramDiagnostics { syntax: DotValidationError | null; structural: StructuralDiagnostic[]; }
 interface DotVocabulary { keywords: string[]; attributes: string[]; attributeValues: Record<string, string[]>; colorAttributes: string[]; colors: string[]; }
 interface PdfExportOptions { mode: 'fit' | 'standard'; pageSize: 'letter' | 'a4'; orientation: 'auto' | 'portrait' | 'landscape'; }
@@ -112,13 +119,15 @@ interface ExportResult { bytes: Uint8Array; ext: string; mime: string; }
 
 Two tools count the code. Each tool has its own scope.
 
-- `tools/dependency-graph` counts `src/`, `core/`, `cli/` and `electron/`: 73 files, 8,691 lines of code, 22 modules and 214 exports. Regenerate the counts with `bun run graph`.
-- `repo-tools map` counts every source file of the repository, in TypeScript and JavaScript. The scope includes tests, scripts, tools and configuration. The count is 190 files, 20,462 lines of code, 4 modules (the tool names them `src`, `config`, `tools` and `tests`) and 289 exports. The Verification table at the end of this document records these values.
+- The [application graph](DEPENDENCY_GRAPH.md) covers `src/`, `core/`, `cli/` and `electron/`. It checks layer boundaries, cycles and IPC channels.
+- The [repository graph](repo-tools/dependency-graph.json) includes tests, scripts, tools and configuration. See the verification table for the totals.
+
+Run `bun run tools:deps` to regenerate both graphs.
 
 ## Directory structure
 
 ```
-core/            # Node-only, no DOM — all Graphviz + pure DOT language tooling
+core/            # Node rendering and shared DOT tools
 ├── render.ts        # DOT→SVG + validateDot (@hpcc-js/wasm singleton)
 ├── normalize-svg.ts # pure-string viewBox/padding rewrite (no DOM getBBox)
 ├── export-png.ts    # @resvg/resvg-js
@@ -130,8 +139,11 @@ core/            # Node-only, no DOM — all Graphviz + pure DOT language toolin
 ├── format.ts        # formatDot
 ├── validate.ts      # validateDiagram (syntax + structural — the oracle)
 ├── parse-graph.ts   # DOT source → structural GraphModel
-├── graph-stats.ts   # graphStats — structural metrics + cycle detection
-└── types.ts         # shared value types (renderer may type-only import THIS)
+├── graph-stats.ts   # MemoryJS index for Node
+├── browser-graph-stats.ts # Map index for the browser
+├── measure-graph.ts # shared statistics and cycle detection
+├── page-geometry.ts # shared PDF page dimensions
+└── types.ts         # shared value types for desktop and web
 
 cli/             # the graphvizjs binary (compiled to dist-cli/)
 ├── args.ts          # parse render / validate / format / stats
@@ -144,9 +156,9 @@ electron/        # Electron main process
 └── file-watcher.ts  # external-change watch
 
 src/             # renderer (Vite) — setup functions wired by main.ts
-├── platform/        # renderer↔main IPC boundary (contract.ts + index.ts)
+├── platform/        # desktop IPC wrappers and browser adapters
 ├── editor/          # language, autocomplete, linting, search, theme, zoom
-├── preview/         # debounced preview + preview zoom
+├── preview/         # debounced preview, MathTS zoom and browser layout
 ├── toolbar/         # one module per action (15)
 ├── tabs/            # TabManager + tab bar
 ├── session/  recent/  watch/       # session restore, recent files, watch reactions
@@ -163,9 +175,9 @@ The autogenerated module breakdown lives in
 
 ## Key design principles
 
-1. **One headless core, two subjects.** `core/` is the substance; the CLI is fused to it (in-process), the renderer is bridged to it over IPC. Neither duplicates Graphviz logic.
-2. **Renderer purity.** The renderer imports `core/` only as the type-only `core/types` contract — enforced by `graph:check` and `test/architecture/renderer-purity.test.ts`. This keeps native/WASM deps out of the browser bundle.
-3. **CLI as oracle.** `render`, `validate`, and `format` call the same `core/` functions that the renderer reaches over IPC. The CLI therefore reproduces what the UI shows. A bug that reproduces in the CLI is in `core/`. A bug that does not is in the renderer or the IPC.
+1. **Shared core.** Electron and the CLI call the same Node functions. The web editor reuses the portable modules.
+2. **Desktop isolation.** The desktop Vite build rejects browser adapters and core modules in the renderer bundle.
+3. **CLI diagnostics.** Use the CLI to reproduce desktop render, validation and formatting problems outside Electron.
 4. **Core → CLI → IPC → UI.** New capability lands in `core/`. A CLI command with `--json` exposes the capability. Headless tests cover the capability. A new IPC channel then surfaces the capability in the UI.
 5. **Guarded architecture.** `bun run graph:check` fails the build on layer breaks, runtime cycles, IPC-integrity gaps, and stale generated docs. A docs freshness guard keeps these hand-authored docs in sync.
 6. **Callback wiring, no global bus.** Each `src/` subdirectory exports setup functions. These functions receive DOM elements and callbacks from `main.ts`. There is no shared global state and no event bus.
@@ -180,7 +192,8 @@ The autogenerated module breakdown lives in
 ## Getting started
 
 ```bash
-bun install
+bun install --frozen-lockfile
+bun run build:site   # project page, API reference and offline editor
 bun run dev          # frontend-only dev server (http://localhost:5173)
 bun run package      # build the Windows NSIS installer
 bun run build:cli    # compile the graphvizjs CLI to dist-cli/
@@ -196,6 +209,11 @@ graphvizjs stats diagram.dot --json
 
 ## Related documentation
 
+- [Repository graph](repo-tools/dependency-graph.json) — TypeScript and JavaScript files, including tests and tools
+- [Application dependencies](repo-tools/DEPENDENCY_GRAPH.md) — detailed module relationships
+- [Test imports](TEST_COVERAGE.md) — direct imports by test file, independent of runtime coverage
+- [Dependency layers](dependency-layers.json) — repository dependencies and cycles
+- [Package exports](package-export-surfaces.json) — entry points that the scanner can resolve
 - [ARCHITECTURE.md](./ARCHITECTURE.md) — in-depth technical architecture
 - [COMPONENTS.md](./COMPONENTS.md) — module-by-module breakdown
 - [DATAFLOW.md](./DATAFLOW.md) — render / validate / export / IPC flows
@@ -209,14 +227,15 @@ graphvizjs stats diagram.dot --json
 ## Verification
 
 Generated by `repo-tools map`.
-Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <repo> --docs=docs/architecture`
+Regenerate: `bun run tools:deps` · Check: `repo-tools check . --docs=docs/architecture`
 
-The values cover every source file of the repository. The counts of `tools/dependency-graph` in the text cover `src/`, `core/`, `cli/` and `electron/` only. Write the output of `repo-tools map` outside `docs/architecture/`. `tools/dependency-graph` already writes a `dependency-graph.json` of its own in that folder.
+The values cover every source file of the repository. The counts of `tools/dependency-graph` in the text cover `src/`, `core/`, `cli/` and `electron/` only. Run `bun run tools:deps` to refresh both sets of reports.
+The application graph keeps its IPC and layer checks. The [repository graph](repo-tools/dependency-graph.json) supplies the counts below.
 
 | Claim | Value | Source |
 |---|---|---|
 | totalSourceFiles | 190 | repo-tools map: dependency-graph.json |
-| totalLinesOfCode | 20462 | repo-tools map: dependency-graph.json |
+| totalLinesOfCode | 20488 | repo-tools map: dependency-graph.json |
 | totalModules | 4 | repo-tools map: dependency-graph.json |
 | totalExports | 289 | repo-tools map: dependency-graph.json |
 | runtimeCircularDeps | 0 | repo-tools map: dependency-graph.json |
