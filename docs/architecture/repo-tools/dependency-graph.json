@@ -1,0 +1,4173 @@
+{
+  "metadata": {
+    "name": "graphvizjs-desktop-client",
+    "schemaVersion": "2.0.0",
+    "language": "typescript",
+    "totalFiles": 177,
+    "totalModules": 4,
+    "totalExports": 279
+  },
+  "modules": {
+    "src": {
+      "cli/args.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "ExportFormat",
+              "LayoutEngine",
+              "PdfExportOptions",
+              "PdfOrientation"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "ParsedArgs",
+          "ParseError",
+          "parseArgs"
+        ]
+      },
+      "cli/index.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs/promises",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "core/apply-fixes.ts",
+            "imports": [
+              "applyFixes"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/export.ts",
+            "imports": [
+              "exportDiagram"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/format.ts",
+            "imports": [
+              "formatDot"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/graph-stats.ts",
+            "imports": [
+              "graphStats"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "ExportFormat",
+              "GraphStats"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "core/validate.ts",
+            "imports": [
+              "validateDiagram"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "cli/args.ts",
+            "imports": [
+              "parseArgs"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "offsetToLineCol",
+          "formatStats",
+          "main"
+        ]
+      },
+      "core/apply-fixes.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "DiagnosticFix",
+              "StructuralDiagnostic"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "applyFixes"
+        ]
+      },
+      "core/dot-catalog.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "AttrContext",
+          "AttrType",
+          "DotAttributeSpec",
+          "DOT_ATTRIBUTE_CATALOG",
+          "findAttribute"
+        ]
+      },
+      "core/dot-colors.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "DOT_COLORS",
+          "DOT_COLOR_ATTRIBUTES",
+          "isColorAttribute"
+        ]
+      },
+      "core/dot-vocab.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/dot-catalog.ts",
+            "imports": [
+              "DOT_ATTRIBUTE_CATALOG"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/dot-colors.ts",
+            "imports": [
+              "DOT_COLOR_ATTRIBUTES",
+              "DOT_COLORS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "DotVocabulary"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "DOT_KEYWORDS",
+          "DOT_ATTRIBUTES",
+          "buildDotVocabulary"
+        ]
+      },
+      "core/edit-distance.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "editDistance",
+          "nearest"
+        ]
+      },
+      "core/export-pdf.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "PdfExportOptions"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "PageGeometry",
+          "computePageGeometry",
+          "svgToPdfBytes"
+        ]
+      },
+      "core/export-png.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "toPngBytes"
+        ]
+      },
+      "core/export.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/export-pdf.ts",
+            "imports": [
+              "svgToPdfBytes"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/export-png.ts",
+            "imports": [
+              "toPngBytes"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/normalize-svg.ts",
+            "imports": [
+              "normalizeSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/render.ts",
+            "imports": [
+              "renderDotToSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "ExportFormat",
+              "ExportResult",
+              "LayoutEngine",
+              "PdfExportOptions"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "exportDiagram"
+        ]
+      },
+      "core/format.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/scan-dot.ts",
+            "imports": [
+              "Span"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "core/scan-dot.ts",
+            "imports": [
+              "checkBalance",
+              "scanDot"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "FormatOptions",
+          "formatDot"
+        ]
+      },
+      "core/graph-stats.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/parse-graph.ts",
+            "imports": [
+              "parseGraph"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "GraphEdge",
+              "GraphModel",
+              "GraphStats"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "computeStats",
+          "graphStats"
+        ]
+      },
+      "core/normalize-svg.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "NormalizedSvg",
+          "normalizeSvg"
+        ]
+      },
+      "core/parse-graph.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/scan-dot.ts",
+            "imports": [
+              "scanDot"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "GraphEdge",
+              "GraphModel",
+              "GraphSubgraph"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "TokKind",
+          "Tok",
+          "tokenizeDot",
+          "parseGraph"
+        ]
+      },
+      "core/render.ts": {
+        "externalDependencies": [
+          "@hpcc-js/wasm"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "DotValidationError",
+              "LayoutEngine"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "initGraphviz",
+          "renderDotToSvg",
+          "isGraphvizReady",
+          "validateDot"
+        ]
+      },
+      "core/scan-dot.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "SpanKind",
+          "Span",
+          "scanDot",
+          "BalanceResult",
+          "checkBalance"
+        ]
+      },
+      "core/semantic-lint.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/dot-catalog.ts",
+            "imports": [
+              "AttrContext"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "core/dot-catalog.ts",
+            "imports": [
+              "findAttribute"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/dot-colors.ts",
+            "imports": [
+              "DOT_COLORS",
+              "isColorAttribute"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/edit-distance.ts",
+            "imports": [
+              "nearest"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/scan-dot.ts",
+            "imports": [
+              "Span"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "core/scan-dot.ts",
+            "imports": [
+              "scanDot"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "StructuralDiagnostic"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "StructuralDiagnostic"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "StructuralDiagnostic",
+          "semanticDiagnostics"
+        ]
+      },
+      "core/structure-lint.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/dot-vocab.ts",
+            "imports": [
+              "DOT_ATTRIBUTES"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/scan-dot.ts",
+            "imports": [
+              "checkBalance",
+              "scanDot"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "StructuralDiagnostic"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "StructuralDiagnostic"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "StructuralDiagnostic",
+          "structuralDiagnostics"
+        ]
+      },
+      "core/types.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "LayoutEngine",
+          "DotValidationError",
+          "ExportFormat",
+          "PdfPageMode",
+          "PdfPageSize",
+          "PdfOrientation",
+          "PdfExportOptions",
+          "ExportResult",
+          "DotVocabulary",
+          "DiagnosticFix",
+          "StructuralDiagnostic",
+          "DiagramDiagnostics",
+          "GraphEdge",
+          "GraphSubgraph",
+          "GraphModel",
+          "GraphStats"
+        ]
+      },
+      "core/validate.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/render.ts",
+            "imports": [
+              "validateDot"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/semantic-lint.ts",
+            "imports": [
+              "semanticDiagnostics"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/structure-lint.ts",
+            "imports": [
+              "structuralDiagnostics"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "DiagramDiagnostics",
+              "LayoutEngine"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "DiagramDiagnostics"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "DiagramDiagnostics",
+          "validateDiagram"
+        ]
+      },
+      "electron/app-menu.ts": {
+        "externalDependencies": [
+          "electron"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/menu/menu-template.ts",
+            "imports": [
+              "buildMenuTemplate",
+              "MenuActionId"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/theme/color-scheme.ts",
+            "imports": [
+              "ColorScheme"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "rebuildAppMenu",
+          "setupAppMenu",
+          "setMenuRecentFiles",
+          "setMenuTheme"
+        ]
+      },
+      "electron/file-watcher.ts": {
+        "externalDependencies": [
+          "electron"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/watch/watch-plan.ts",
+            "imports": [
+              "dirDiff",
+              "groupByDir"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "setupFileWatcher"
+        ]
+      },
+      "electron/main.ts": {
+        "externalDependencies": [
+          "electron",
+          "electron-store"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:fs/promises",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "core/dot-vocab.ts",
+            "imports": [
+              "buildDotVocabulary"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/export.ts",
+            "imports": [
+              "exportDiagram"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/format.ts",
+            "imports": [
+              "formatDot"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/graph-stats.ts",
+            "imports": [
+              "graphStats"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/render.ts",
+            "imports": [
+              "initGraphviz",
+              "renderDotToSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "ExportFormat",
+              "LayoutEngine",
+              "PdfExportOptions"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "core/validate.ts",
+            "imports": [
+              "validateDiagram"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/platform/contract.ts",
+            "imports": [
+              "ConfirmOptions",
+              "DiagramFilter"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "electron/app-menu.ts",
+            "imports": [
+              "setMenuRecentFiles",
+              "setMenuTheme",
+              "setupAppMenu"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "electron/file-watcher.ts",
+            "imports": [
+              "setupFileWatcher"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "electron/preload.ts": {
+        "externalDependencies": [
+          "electron"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/platform/contract.ts",
+            "imports": [
+              "ConfirmOptions",
+              "DiagramFilter",
+              "GraphvizApi"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": []
+      },
+      "src/autosave/constants.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "TAB_DRAFTS_KEY",
+          "AUTOSAVE_INTERVAL"
+        ]
+      },
+      "src/editor/autocomplete.ts": {
+        "externalDependencies": [
+          "@codemirror/autocomplete",
+          "@codemirror/state"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "DotVocabulary"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "makeDotCompletionSource",
+          "createDotAutocomplete"
+        ]
+      },
+      "src/editor/language.ts": {
+        "externalDependencies": [
+          "@codemirror/language",
+          "@codemirror/state"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "DotVocabulary"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "createDotLanguage"
+        ]
+      },
+      "src/editor/linting.ts": {
+        "externalDependencies": [
+          "@codemirror/lint",
+          "@codemirror/state",
+          "@codemirror/view"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "DiagramDiagnostics",
+              "LayoutEngine"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "DotLinterOptions",
+          "createDotLinter",
+          "lintGutter"
+        ]
+      },
+      "src/editor/search.ts": {
+        "externalDependencies": [
+          "@codemirror/search",
+          "@codemirror/state"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "createSearch"
+        ]
+      },
+      "src/editor/theme.ts": {
+        "externalDependencies": [
+          "@codemirror/state",
+          "codemirror"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "createEditorTheme"
+        ]
+      },
+      "src/editor/zoom.ts": {
+        "externalDependencies": [
+          "@codemirror/state",
+          "@codemirror/view"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "EditorZoomController",
+          "createEditorZoomExtension",
+          "createEditorZoomController",
+          "createEditorZoomKeymap"
+        ]
+      },
+      "src/help/dialog.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/platform/index.ts",
+            "imports": [
+              "appInfo",
+              "openExternal"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "setupHelpDialog"
+        ]
+      },
+      "src/main.ts": {
+        "externalDependencies": [
+          "@codemirror/commands",
+          "@codemirror/state",
+          "@codemirror/view",
+          "codemirror",
+          "remixicon/fonts/remixicon.css"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "LayoutEngine"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/autosave/constants.ts",
+            "imports": [
+              "AUTOSAVE_INTERVAL",
+              "TAB_DRAFTS_KEY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/editor/autocomplete.ts",
+            "imports": [
+              "createDotAutocomplete"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/editor/language.ts",
+            "imports": [
+              "createDotLanguage"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/editor/linting.ts",
+            "imports": [
+              "createDotLinter",
+              "lintGutter"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/editor/search.ts",
+            "imports": [
+              "createSearch"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/editor/theme.ts",
+            "imports": [
+              "createEditorTheme"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/editor/zoom.ts",
+            "imports": [
+              "createEditorZoomController",
+              "createEditorZoomExtension",
+              "createEditorZoomKeymap"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/help/dialog.ts",
+            "imports": [
+              "setupHelpDialog"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/menu/commands.ts",
+            "imports": [
+              "MenuCommandHandlers",
+              "setupMenuCommands"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/menu/menu-template.ts",
+            "imports": [
+              "LAYOUT_ENGINES"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/palette/command-palette.ts",
+            "imports": [
+              "Command",
+              "CommandPalette",
+              "createCommandPalette"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/platform/index.ts",
+            "imports": [
+              "confirm",
+              "dotVocabulary",
+              "graphStats",
+              "store",
+              "readTextFile",
+              "renderSvg",
+              "setMenuRecent",
+              "setMenuTheme",
+              "validateDiagram"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/preferences/preferences-dialog.ts",
+            "imports": [
+              "createPreferencesDialog"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/preview/render.ts",
+            "imports": [
+              "createPreview"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/preview/zoom.ts",
+            "imports": [
+              "createZoomController",
+              "setupWheelZoom",
+              "setupZoomControls",
+              "updateLevelDisplay"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/recent/recent-files.ts",
+            "imports": [
+              "addRecent",
+              "loadRecent",
+              "removeRecent",
+              "saveRecent"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/session/session.ts",
+            "imports": [
+              "captureSession",
+              "loadSession",
+              "persistSession",
+              "SessionData"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/stats/stats-dialog.ts",
+            "imports": [
+              "createStatsDialog"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/tabs/manager.ts",
+            "imports": [
+              "TabState"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/tabs/manager.ts",
+            "imports": [
+              "MAX_TABS",
+              "TabManager"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/tabs/tab-bar.ts",
+            "imports": [
+              "renderTabBar",
+              "setupTabBar"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/theme/color-scheme.ts",
+            "imports": [
+              "COLOR_SCHEMES",
+              "ColorScheme",
+              "ColorSchemeController",
+              "createColorSchemeController",
+              "loadColorScheme",
+              "saveColorScheme"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/toolbar/actions.ts",
+            "imports": [
+              "setupToolbarActions"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/toolbar/format.ts",
+            "imports": [
+              "makeFormatKeymap"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/toolbar/layout-engine.ts",
+            "imports": [
+              "setupLayoutEngine"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/toolbar/shortcuts.ts",
+            "imports": [
+              "setupToolbarShortcuts"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/toolbar/theme-button.ts",
+            "imports": [
+              "setupThemeButton"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/watch/file-watch.ts",
+            "imports": [
+              "setupFileWatch"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/window/state.ts",
+            "imports": [
+              "loadEditorZoom",
+              "saveEditorZoom"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/workspace/resize.ts",
+            "imports": [
+              "initHorizontalResize"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "src/menu/commands.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/platform/index.ts",
+            "imports": [
+              "onMenuAction"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/menu/menu-template.ts",
+            "imports": [
+              "MenuActionId"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "MenuCommandHandlers",
+          "dispatchMenuAction",
+          "setupMenuCommands"
+        ]
+      },
+      "src/menu/menu-template.ts": {
+        "externalDependencies": [
+          "electron"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/theme/color-scheme.ts",
+            "imports": [
+              "ColorScheme"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "MenuActionId",
+          "MenuBuildOptions",
+          "LAYOUT_ENGINES",
+          "buildMenuTemplate"
+        ]
+      },
+      "src/palette/command-palette.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "Command",
+          "fuzzyScore",
+          "filterCommands",
+          "CommandPalette",
+          "createCommandPalette"
+        ]
+      },
+      "src/platform/contract.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "DiagramDiagnostics",
+              "DotVocabulary",
+              "ExportFormat",
+              "GraphStats",
+              "LayoutEngine",
+              "PdfExportOptions"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "DiagramFilter",
+          "OpenedFile",
+          "ConfirmOptions",
+          "GraphvizApi"
+        ]
+      },
+      "src/platform/global.d.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/platform/contract.ts",
+            "imports": [
+              "GraphvizApi"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": []
+      },
+      "src/platform/index.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "DiagramDiagnostics",
+              "DotVocabulary",
+              "ExportFormat",
+              "GraphStats",
+              "LayoutEngine",
+              "PdfExportOptions"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/platform/contract.ts",
+            "imports": [
+              "ConfirmOptions",
+              "DiagramFilter",
+              "OpenedFile"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/platform/contract.ts",
+            "imports": [
+              "ConfirmOptions",
+              "DiagramFilter",
+              "OpenedFile"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "ConfirmOptions",
+          "DiagramFilter",
+          "OpenedFile",
+          "openTextFile",
+          "pickSavePath",
+          "readTextFile",
+          "writeTextFile",
+          "writeBinaryFile",
+          "store",
+          "PlatformStore",
+          "confirm",
+          "openExternal",
+          "appInfo",
+          "setWatchedPaths",
+          "onFileChanged",
+          "onMenuAction",
+          "setMenuRecent",
+          "setMenuTheme",
+          "renderSvg",
+          "validateDiagram",
+          "formatDot",
+          "dotVocabulary",
+          "graphStats",
+          "exportRender"
+        ]
+      },
+      "src/preferences/preferences-dialog.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/theme/color-scheme.ts",
+            "imports": [
+              "ColorScheme"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "PreferencesDialogOptions",
+          "PreferencesDialog",
+          "createPreferencesDialog"
+        ]
+      },
+      "src/preview/render.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "LayoutEngine"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/utils/debounce.ts",
+            "imports": [
+              "debounce"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "PreviewScheduler",
+          "PreviewStatusCallbacks",
+          "PreviewOptions",
+          "createPreview"
+        ]
+      },
+      "src/preview/zoom.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "ZoomController",
+          "createZoomController",
+          "setupZoomControls",
+          "setupWheelZoom",
+          "updateLevelDisplay"
+        ]
+      },
+      "src/recent/recent-files.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/platform/index.ts",
+            "imports": [
+              "PlatformStore"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "RECENT_FILES_KEY",
+          "MAX_RECENT",
+          "addRecent",
+          "removeRecent",
+          "loadRecent",
+          "saveRecent"
+        ]
+      },
+      "src/session/session.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "LayoutEngine"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/autosave/constants.ts",
+            "imports": [
+              "TAB_DRAFTS_KEY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/platform/index.ts",
+            "imports": [
+              "PlatformStore"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "SESSION_KEY",
+          "SessionTab",
+          "SessionData",
+          "CapturableTab",
+          "captureSession",
+          "deserializeSession",
+          "migrateLegacyDrafts",
+          "loadSession",
+          "persistSession"
+        ]
+      },
+      "src/stats/stats-dialog.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "GraphStats"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "StatsDialogOptions",
+          "StatsDialog",
+          "createStatsDialog"
+        ]
+      },
+      "src/tabs/manager.ts": {
+        "externalDependencies": [
+          "codemirror"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "LayoutEngine"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "MAX_TABS",
+          "TabState",
+          "CreateTabOptions",
+          "TabManager"
+        ]
+      },
+      "src/tabs/tab-bar.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/tabs/manager.ts",
+            "imports": [
+              "TabState"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "TabBarCallbacks",
+          "TabBarOptions",
+          "renderTabBar",
+          "setupTabBar"
+        ]
+      },
+      "src/theme/color-scheme.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/platform/index.ts",
+            "imports": [
+              "store"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "ColorScheme",
+          "COLOR_SCHEMES",
+          "COLOR_SCHEME_KEY",
+          "resolveDark",
+          "nextScheme",
+          "applyScheme",
+          "loadColorScheme",
+          "saveColorScheme",
+          "ColorSchemeController",
+          "ColorSchemeDeps",
+          "createColorSchemeController"
+        ]
+      },
+      "src/toolbar/actions.ts": {
+        "externalDependencies": [
+          "codemirror"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "LayoutEngine"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/toolbar/examples-menu.ts",
+            "imports": [
+              "ExampleItem",
+              "setupExamplesMenu"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/toolbar/export-diagram.ts",
+            "imports": [
+              "createExportHandler"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/toolbar/export-menu.ts",
+            "imports": [
+              "setupExportMenu"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/toolbar/find.ts",
+            "imports": [
+              "setupFind"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/toolbar/format.ts",
+            "imports": [
+              "setupFormat"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/toolbar/new-diagram.ts",
+            "imports": [
+              "setupNewDiagramAction"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/toolbar/open-diagram.ts",
+            "imports": [
+              "setupOpenDiagramAction"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/toolbar/recent-menu.ts",
+            "imports": [
+              "setupRecentMenu"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/toolbar/save-as.ts",
+            "imports": [
+              "setupSaveAsAction"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/toolbar/save-diagram.ts",
+            "imports": [
+              "setupSaveDiagramAction"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "ToolbarActionsOptions",
+          "setupToolbarActions"
+        ]
+      },
+      "src/toolbar/examples-menu.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "ExampleItem",
+          "ExamplesMenuOptions",
+          "setupExamplesMenu"
+        ]
+      },
+      "src/toolbar/export-diagram.ts": {
+        "externalDependencies": [
+          "codemirror"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "LayoutEngine"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/platform/index.ts",
+            "imports": [
+              "exportRender",
+              "pickSavePath",
+              "writeBinaryFile"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/toolbar/export-menu.ts",
+            "imports": [
+              "ExportFormat"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/toolbar/pdf-options-dialog.ts",
+            "imports": [
+              "openPdfOptionsDialog"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "createExportHandler"
+        ]
+      },
+      "src/toolbar/export-menu.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "ExportFormat"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "ExportFormat"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "ExportFormat",
+          "ExportMenuOptions",
+          "setupExportMenu"
+        ]
+      },
+      "src/toolbar/find.ts": {
+        "externalDependencies": [
+          "@codemirror/search",
+          "codemirror"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "FindActionOptions",
+          "setupFind"
+        ]
+      },
+      "src/toolbar/format.ts": {
+        "externalDependencies": [
+          "@codemirror/view",
+          "codemirror"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/platform/index.ts",
+            "imports": [
+              "formatDot"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "formatView",
+          "FormatActionOptions",
+          "setupFormat",
+          "makeFormatKeymap"
+        ]
+      },
+      "src/toolbar/layout-engine.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "LayoutEngine"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "setupLayoutEngine",
+          "resetLayoutEngineCache"
+        ]
+      },
+      "src/toolbar/new-diagram.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "setupNewDiagramAction"
+        ]
+      },
+      "src/toolbar/open-diagram.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/platform/index.ts",
+            "imports": [
+              "openTextFile"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "setupOpenDiagramAction"
+        ]
+      },
+      "src/toolbar/pdf-options-dialog.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "PdfExportOptions"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "openPdfOptionsDialog"
+        ]
+      },
+      "src/toolbar/recent-menu.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "RecentMenuOptions",
+          "setupRecentMenu"
+        ]
+      },
+      "src/toolbar/save-as.ts": {
+        "externalDependencies": [
+          "codemirror"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/platform/index.ts",
+            "imports": [
+              "pickSavePath",
+              "writeTextFile"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "SaveAsOptions",
+          "performSaveAs",
+          "setupSaveAsAction"
+        ]
+      },
+      "src/toolbar/save-diagram.ts": {
+        "externalDependencies": [
+          "codemirror"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/platform/index.ts",
+            "imports": [
+              "pickSavePath",
+              "writeTextFile"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "setupSaveDiagramAction"
+        ]
+      },
+      "src/toolbar/shortcuts.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "ToolbarShortcutsOptions",
+          "setupToolbarShortcuts"
+        ]
+      },
+      "src/toolbar/theme-button.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/theme/color-scheme.ts",
+            "imports": [
+              "ColorScheme"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "ThemeButtonOptions",
+          "setupThemeButton"
+        ]
+      },
+      "src/utils/debounce.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "debounce"
+        ]
+      },
+      "src/vite-env.d.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": []
+      },
+      "src/watch/file-watch.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/platform/index.ts",
+            "imports": [
+              "onFileChanged",
+              "setWatchedPaths"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "FileWatchOptions",
+          "setupFileWatch"
+        ]
+      },
+      "src/watch/watch-plan.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "groupByDir",
+          "dirDiff"
+        ]
+      },
+      "src/window/state.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/platform/index.ts",
+            "imports": [
+              "store"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "loadEditorZoom",
+          "saveEditorZoom"
+        ]
+      },
+      "src/workspace/resize.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "initHorizontalResize"
+        ]
+      }
+    },
+    "config": {
+      "playwright.config.ts": {
+        "externalDependencies": [
+          "@playwright/test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": []
+      },
+      "vite.config.ts": {
+        "externalDependencies": [
+          "vite",
+          "vite-plugin-electron/simple"
+        ],
+        "nodeDependencies": [
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [],
+        "exports": []
+      },
+      "vitest.config.ts": {
+        "externalDependencies": [
+          "vitest/config"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": []
+      }
+    },
+    "tools": {
+      "scripts/build-cli-exe.mjs": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:module",
+          "node:path"
+        ],
+        "internalDependencies": [],
+        "exports": []
+      },
+      "scripts/exe-entry.mjs": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "cli/index.ts",
+            "imports": [
+              "main"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "scripts/render-icon.mjs": {
+        "externalDependencies": [
+          "@resvg/resvg-js"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [],
+        "exports": []
+      },
+      "tools/dependency-graph/analyze.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "tools/dependency-graph/scan.ts",
+            "imports": [
+              "resolveCandidates"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "tools/dependency-graph/types.ts",
+            "imports": [
+              "CoverageRow",
+              "CycleReport",
+              "ModuleEdges",
+              "ModuleMap",
+              "ParsedFile",
+              "Stats",
+              "UnusedReport"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "detectCycles",
+          "detectUnused",
+          "mapTestCoverage",
+          "computeImpact",
+          "computeStats"
+        ]
+      },
+      "tools/dependency-graph/categorize.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "tools/dependency-graph/scan.ts",
+            "imports": [
+              "resolveCandidates"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "tools/dependency-graph/types.ts",
+            "imports": [
+              "ModuleEdges",
+              "ModuleMap",
+              "ParsedFile"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "moduleOf",
+          "categorize",
+          "computeModuleEdges"
+        ]
+      },
+      "tools/dependency-graph/index.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "tools/dependency-graph/analyze.ts",
+            "imports": [
+              "computeImpact",
+              "computeStats",
+              "detectCycles",
+              "detectUnused",
+              "mapTestCoverage"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "tools/dependency-graph/categorize.ts",
+            "imports": [
+              "categorize",
+              "computeModuleEdges"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "tools/dependency-graph/ipc.ts",
+            "imports": [
+              "analyzeIpcFromRoot"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "tools/dependency-graph/render.ts",
+            "imports": [
+              "renderJson",
+              "renderMarkdown",
+              "renderMermaid"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "tools/dependency-graph/rules.ts",
+            "imports": [
+              "checkLayering"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "tools/dependency-graph/scan.ts",
+            "imports": [
+              "scanDir"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "tools/dependency-graph/types.ts",
+            "imports": [
+              "Analysis",
+              "CliOptions"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "parseCli",
+          "hardViolationCount",
+          "buildAnalysis",
+          "writeOutputs",
+          "staleDocs",
+          "main"
+        ]
+      },
+      "tools/dependency-graph/ipc.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "tools/dependency-graph/types.ts",
+            "imports": [
+              "IpcChannel",
+              "IpcReport"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "extractContractMethods",
+          "extractPreloadChannels",
+          "extractMainHandlers",
+          "analyzeIpc",
+          "analyzeIpcFromRoot"
+        ]
+      },
+      "tools/dependency-graph/render.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "tools/dependency-graph/types.ts",
+            "imports": [
+              "Analysis",
+              "ModuleEdges",
+              "ModuleMap"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "renderMermaid",
+          "renderJson",
+          "renderMarkdown"
+        ]
+      },
+      "tools/dependency-graph/rules.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "tools/dependency-graph/categorize.ts",
+            "imports": [
+              "moduleOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "tools/dependency-graph/scan.ts",
+            "imports": [
+              "resolveCandidates"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "tools/dependency-graph/types.ts",
+            "imports": [
+              "LayerViolation",
+              "ParsedFile"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "layerOf",
+          "checkLayering"
+        ]
+      },
+      "tools/dependency-graph/scan.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "tools/dependency-graph/types.ts",
+            "imports": [
+              "InternalDep",
+              "ParsedFile"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "isSourceFile",
+          "scanDir",
+          "parseFile",
+          "resolveImport",
+          "resolveCandidates"
+        ]
+      },
+      "tools/dependency-graph/types.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "InternalDep",
+          "ParsedFile",
+          "ModuleMap",
+          "ModuleEdges",
+          "CycleReport",
+          "UnusedReport",
+          "CoverageRow",
+          "IpcChannel",
+          "IpcReport",
+          "LayerViolation",
+          "Stats",
+          "Analysis",
+          "CliOptions"
+        ]
+      },
+      "tools/docs-check/index.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "tools/dependency-graph/index.ts",
+            "imports": [
+              "buildAnalysis"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "DocsCheckResult",
+          "checkDocs",
+          "main"
+        ]
+      },
+      "tools/site/index.mjs": {
+        "externalDependencies": [
+          "typescript/unstable/ast",
+          "typescript/unstable/sync"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "tools/dependency-graph/ipc.ts",
+            "imports": [
+              "analyzeIpcFromRoot"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "tools/dependency-graph/scan.ts",
+            "imports": [
+              "scanDir"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "tools/site/site.mjs",
+            "imports": [
+              "writeSite"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "tools/site/site.mjs": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [],
+        "exports": [
+          "writeSite"
+        ]
+      }
+    },
+    "tests": {
+      "test/architecture/no-vacuous-assertions.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [],
+        "exports": []
+      },
+      "test/architecture/renderer-purity.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [],
+        "exports": []
+      },
+      "test/cli/args.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "cli/args.ts",
+            "imports": [
+              "parseArgs"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/cli/cli.integration.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "cli/index.ts",
+            "imports": [
+              "main"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/cli/dist.integration.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [],
+        "exports": []
+      },
+      "test/cli/offset.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "cli/index.ts",
+            "imports": [
+              "offsetToLineCol"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/core/apply-fixes.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/apply-fixes.ts",
+            "imports": [
+              "applyFixes"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/core/dot-catalog.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/dot-catalog.ts",
+            "imports": [
+              "DOT_ATTRIBUTE_CATALOG",
+              "findAttribute"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/dot-vocab.ts",
+            "imports": [
+              "DOT_ATTRIBUTES"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/core/dot-colors.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/dot-colors.ts",
+            "imports": [
+              "DOT_COLORS",
+              "isColorAttribute"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/core/dot-vocab.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/dot-catalog.ts",
+            "imports": [
+              "DOT_ATTRIBUTE_CATALOG"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/dot-colors.ts",
+            "imports": [
+              "DOT_COLORS",
+              "isColorAttribute"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/dot-vocab.ts",
+            "imports": [
+              "buildDotVocabulary",
+              "DOT_ATTRIBUTES",
+              "DOT_KEYWORDS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/core/edit-distance.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/edit-distance.ts",
+            "imports": [
+              "editDistance",
+              "nearest"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/core/export-pdf.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/export-pdf.ts",
+            "imports": [
+              "computePageGeometry",
+              "svgToPdfBytes"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/normalize-svg.ts",
+            "imports": [
+              "normalizeSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/render.ts",
+            "imports": [
+              "renderDotToSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/core/export-png.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/export-png.ts",
+            "imports": [
+              "toPngBytes"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/normalize-svg.ts",
+            "imports": [
+              "normalizeSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/render.ts",
+            "imports": [
+              "renderDotToSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/core/export.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/export.ts",
+            "imports": [
+              "exportDiagram"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/core/format.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/format.ts",
+            "imports": [
+              "formatDot"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/core/graph-stats.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/graph-stats.ts",
+            "imports": [
+              "graphStats"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/core/normalize-svg.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/normalize-svg.ts",
+            "imports": [
+              "normalizeSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/render.ts",
+            "imports": [
+              "renderDotToSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/core/parse-graph.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/parse-graph.ts",
+            "imports": [
+              "parseGraph",
+              "tokenizeDot"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/core/render.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/render.ts",
+            "imports": [
+              "renderDotToSvg",
+              "validateDot"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/core/scan-dot.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/scan-dot.ts",
+            "imports": [
+              "checkBalance",
+              "scanDot"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/core/semantic-lint.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "core/semantic-lint.ts",
+            "imports": [
+              "semanticDiagnostics"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/core/structure-lint.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/structure-lint.ts",
+            "imports": [
+              "structuralDiagnostics"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/core/validate-diagram.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/mocks/graphviz.ts",
+            "imports": [],
+            "typeOnly": false
+          },
+          {
+            "file": "test/mocks/graphviz.ts",
+            "imports": [
+              "configureMockError",
+              "resetMockGraphviz"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/validate.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/core/validate.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/mocks/graphviz.ts",
+            "imports": [],
+            "typeOnly": false
+          },
+          {
+            "file": "test/mocks/graphviz.ts",
+            "imports": [
+              "configureMockError",
+              "getCurrentInstance",
+              "resetMockGraphviz"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/render.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/e2e/app-menu.spec.ts": {
+        "externalDependencies": [
+          "@playwright/test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/e2e/helpers.ts",
+            "imports": [
+              "launchApp"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/e2e/app.spec.ts": {
+        "externalDependencies": [
+          "@playwright/test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/e2e/helpers.ts",
+            "imports": [
+              "launchApp",
+              "selectors",
+              "waitForAppReady"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/e2e/editor-authoring.spec.ts": {
+        "externalDependencies": [
+          "@playwright/test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/e2e/helpers.ts",
+            "imports": [
+              "activeEditorContent",
+              "getEditorContent",
+              "launchApp",
+              "selectors",
+              "waitForAppReady"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/e2e/editor-zoom.spec.ts": {
+        "externalDependencies": [
+          "@playwright/test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/e2e/helpers.ts",
+            "imports": [
+              "activeEditorContent",
+              "activeEditorScroller",
+              "launchApp",
+              "waitForAppReady"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/e2e/examples.spec.ts": {
+        "externalDependencies": [
+          "@playwright/test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/e2e/helpers.ts",
+            "imports": [
+              "getEditorContent",
+              "launchApp",
+              "readExamples",
+              "selectors",
+              "waitForAppReady",
+              "withoutWhiteSpace"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/e2e/export.spec.ts": {
+        "externalDependencies": [
+          "@playwright/test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/e2e/helpers.ts",
+            "imports": [
+              "launchApp",
+              "selectors",
+              "setEditorContent",
+              "waitForAppReady",
+              "waitForPreviewUpdate"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/e2e/external-change.spec.ts": {
+        "externalDependencies": [
+          "@playwright/test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/e2e/helpers.ts",
+            "imports": [
+              "activeEditorContent",
+              "launchApp"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/e2e/file-operations.spec.ts": {
+        "externalDependencies": [
+          "@playwright/test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/e2e/helpers.ts",
+            "imports": [
+              "getEditorContent",
+              "launchApp",
+              "selectors",
+              "setEditorContent",
+              "waitForAppReady",
+              "waitForPreviewUpdate"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/e2e/global-setup.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [],
+        "exports": []
+      },
+      "test/e2e/helpers.ts": {
+        "externalDependencies": [
+          "@playwright/test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [],
+        "exports": [
+          "ExampleSource",
+          "readExamples",
+          "withoutWhiteSpace",
+          "launchApp",
+          "waitForAppReady",
+          "activeEditorContent",
+          "activeEditorScroller",
+          "getEditorContent",
+          "setEditorContent",
+          "waitForPreviewUpdate",
+          "hasPreviewError",
+          "getPreviewError",
+          "selectors"
+        ]
+      },
+      "test/e2e/keyboard-shortcuts.spec.ts": {
+        "externalDependencies": [
+          "@playwright/test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/e2e/helpers.ts",
+            "imports": [
+              "activeEditorContent",
+              "activeEditorScroller",
+              "getEditorContent",
+              "launchApp",
+              "selectors",
+              "waitForAppReady"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/e2e/per-doc-engine.spec.ts": {
+        "externalDependencies": [
+          "@playwright/test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/e2e/helpers.ts",
+            "imports": [
+              "launchApp",
+              "waitForAppReady"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/e2e/recent-files.spec.ts": {
+        "externalDependencies": [
+          "@playwright/test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/e2e/helpers.ts",
+            "imports": [
+              "launchApp"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/e2e/rendering.spec.ts": {
+        "externalDependencies": [
+          "@playwright/test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/e2e/helpers.ts",
+            "imports": [
+              "getPreviewError",
+              "hasPreviewError",
+              "launchApp",
+              "selectors",
+              "setEditorContent",
+              "waitForAppReady",
+              "waitForPreviewUpdate"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/e2e/save-as.spec.ts": {
+        "externalDependencies": [
+          "@playwright/test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/e2e/helpers.ts",
+            "imports": [
+              "launchApp",
+              "waitForAppReady"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/e2e/session-restore.spec.ts": {
+        "externalDependencies": [
+          "@playwright/test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [],
+        "exports": []
+      },
+      "test/e2e/stats.spec.ts": {
+        "externalDependencies": [
+          "@playwright/test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/e2e/helpers.ts",
+            "imports": [
+              "launchApp",
+              "setEditorContent",
+              "waitForAppReady",
+              "waitForPreviewUpdate"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/editor/autocomplete.test.ts": {
+        "externalDependencies": [
+          "@codemirror/autocomplete",
+          "@codemirror/state",
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/dot-vocab.ts",
+            "imports": [
+              "buildDotVocabulary"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/editor/autocomplete.ts",
+            "imports": [
+              "makeDotCompletionSource"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/editor/language.test.ts": {
+        "externalDependencies": [
+          "@codemirror/language",
+          "@codemirror/state",
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/dot-vocab.ts",
+            "imports": [
+              "buildDotVocabulary"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "DotVocabulary"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/editor/language.ts",
+            "imports": [
+              "createDotLanguage"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/editor/linting.test.ts": {
+        "externalDependencies": [
+          "@codemirror/lint",
+          "@codemirror/state",
+          "@codemirror/view",
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "DiagramDiagnostics",
+              "DotValidationError",
+              "LayoutEngine",
+              "StructuralDiagnostic"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/editor/linting.ts",
+            "imports": [
+              "createDotLinter",
+              "lintGutter"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/editor/search.test.ts": {
+        "externalDependencies": [
+          "@codemirror/search",
+          "@codemirror/state",
+          "@codemirror/view",
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/editor/search.ts",
+            "imports": [
+              "createSearch"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/editor/theme.test.ts": {
+        "externalDependencies": [
+          "@codemirror/state",
+          "@codemirror/view",
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/editor/theme.ts",
+            "imports": [
+              "createEditorTheme"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/editor/zoom.test.ts": {
+        "externalDependencies": [
+          "@codemirror/state",
+          "@codemirror/view",
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/editor/zoom.ts",
+            "imports": [
+              "createEditorZoomController",
+              "createEditorZoomExtension",
+              "createEditorZoomKeymap"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/help/dialog.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/platform/index.ts",
+            "imports": [
+              "appInfo",
+              "openExternal"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/help/dialog.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/menu/commands.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/menu/commands.ts",
+            "imports": [
+              "dispatchMenuAction",
+              "MenuCommandHandlers"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/menu/menu-template.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/menu/menu-template.ts",
+            "imports": [
+              "buildMenuTemplate",
+              "LAYOUT_ENGINES",
+              "MenuBuildOptions"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/mocks/graphviz.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "MockGraphvizInstance",
+          "createMockGraphvizInstance",
+          "mockGraphviz",
+          "getCurrentInstance",
+          "configureMockError",
+          "resetMockGraphviz",
+          "DEFAULT_SVG"
+        ]
+      },
+      "test/palette/command-palette.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/palette/command-palette.ts",
+            "imports": [
+              "Command",
+              "createCommandPalette",
+              "filterCommands",
+              "fuzzyScore"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/platform/index.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/platform/index.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/preferences/preferences-dialog.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/preferences/preferences-dialog.ts",
+            "imports": [
+              "createPreferencesDialog"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/preview/render.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/preview/render.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/preview/zoom.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/preview/zoom.ts",
+            "imports": [
+              "createZoomController",
+              "setupWheelZoom",
+              "setupZoomControls",
+              "updateLevelDisplay"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/recent/recent-files.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/recent/recent-files.ts",
+            "imports": [
+              "addRecent",
+              "loadRecent",
+              "MAX_RECENT",
+              "RECENT_FILES_KEY",
+              "removeRecent",
+              "saveRecent"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/session/session.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "LayoutEngine"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/autosave/constants.ts",
+            "imports": [
+              "TAB_DRAFTS_KEY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/session/session.ts",
+            "imports": [
+              "captureSession",
+              "deserializeSession",
+              "loadSession",
+              "migrateLegacyDrafts",
+              "persistSession",
+              "SESSION_KEY",
+              "SessionTab"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/setup.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": []
+      },
+      "test/stats/stats-dialog.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/stats/stats-dialog.ts",
+            "imports": [
+              "createStatsDialog"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/tabs/manager.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/types.ts",
+            "imports": [
+              "LayoutEngine"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/tabs/manager.ts",
+            "imports": [
+              "MAX_TABS",
+              "TabManager"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/tabs/tab-bar.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/tabs/manager.ts",
+            "imports": [
+              "TabState"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/tabs/tab-bar.ts",
+            "imports": [
+              "renderTabBar",
+              "setupTabBar"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/theme/color-scheme.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/platform/index.ts",
+            "imports": [
+              "store"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/theme/color-scheme.ts",
+            "imports": [
+              "applyScheme",
+              "ColorScheme",
+              "createColorSchemeController",
+              "loadColorScheme",
+              "nextScheme",
+              "resolveDark",
+              "saveColorScheme"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/toolbar/actions.test.ts": {
+        "externalDependencies": [
+          "@codemirror/search",
+          "@codemirror/state",
+          "@codemirror/view",
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/toolbar/actions.ts",
+            "imports": [
+              "ToolbarActionsOptions"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/mocks/graphviz.ts",
+            "imports": [],
+            "typeOnly": false
+          },
+          {
+            "file": "test/mocks/graphviz.ts",
+            "imports": [
+              "resetMockGraphviz"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/toolbar/actions.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/toolbar/examples-menu.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/toolbar/examples-menu.ts",
+            "imports": [
+              "ExampleItem",
+              "setupExamplesMenu"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/toolbar/export-diagram.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/platform/index.ts",
+            "imports": [
+              "exportRender",
+              "pickSavePath",
+              "writeBinaryFile"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/toolbar/export-diagram.ts",
+            "imports": [
+              "createExportHandler"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/toolbar/pdf-options-dialog.ts",
+            "imports": [
+              "openPdfOptionsDialog"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/toolbar/export-menu.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/toolbar/export-menu.ts",
+            "imports": [
+              "ExportFormat",
+              "setupExportMenu"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/toolbar/find.test.ts": {
+        "externalDependencies": [
+          "@codemirror/search",
+          "@codemirror/state",
+          "@codemirror/view",
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/toolbar/find.ts",
+            "imports": [
+              "setupFind"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/toolbar/format.test.ts": {
+        "externalDependencies": [
+          "@codemirror/state",
+          "@codemirror/view",
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "core/format.ts",
+            "imports": [
+              "formatDot"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/toolbar/format.ts",
+            "imports": [
+              "formatView",
+              "makeFormatKeymap",
+              "setupFormat"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/toolbar/layout-engine.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/toolbar/layout-engine.ts",
+            "imports": [
+              "resetLayoutEngineCache",
+              "setupLayoutEngine"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/toolbar/new-diagram.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/toolbar/new-diagram.ts",
+            "imports": [
+              "setupNewDiagramAction"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/toolbar/open-diagram.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/toolbar/open-diagram.ts",
+            "imports": [
+              "setupOpenDiagramAction"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/platform/index.ts",
+            "imports": [
+              "openTextFile"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/toolbar/pdf-options-dialog.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/toolbar/pdf-options-dialog.ts",
+            "imports": [
+              "openPdfOptionsDialog"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/toolbar/recent-menu.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/toolbar/recent-menu.ts",
+            "imports": [
+              "setupRecentMenu"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/toolbar/save-as.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/platform/index.ts",
+            "imports": [
+              "pickSavePath",
+              "writeTextFile"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/toolbar/save-as.ts",
+            "imports": [
+              "performSaveAs"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/toolbar/save-diagram.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/toolbar/save-diagram.ts",
+            "imports": [
+              "setupSaveDiagramAction"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/platform/index.ts",
+            "imports": [
+              "pickSavePath",
+              "writeTextFile"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/toolbar/shortcuts.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/toolbar/shortcuts.ts",
+            "imports": [
+              "setupToolbarShortcuts"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/toolbar/theme-button.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/toolbar/theme-button.ts",
+            "imports": [
+              "setupThemeButton"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/tools/analyze.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "tools/dependency-graph/analyze.ts",
+            "imports": [
+              "computeImpact",
+              "computeStats",
+              "detectCycles",
+              "detectUnused",
+              "mapTestCoverage"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "tools/dependency-graph/types.ts",
+            "imports": [
+              "ParsedFile"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": []
+      },
+      "test/tools/categorize.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "tools/dependency-graph/categorize.ts",
+            "imports": [
+              "categorize",
+              "computeModuleEdges",
+              "moduleOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "tools/dependency-graph/types.ts",
+            "imports": [
+              "ParsedFile"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": []
+      },
+      "test/tools/docs-check.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "tools/docs-check/index.ts",
+            "imports": [
+              "checkDocs"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/tools/index.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "tools/dependency-graph/index.ts",
+            "imports": [
+              "buildAnalysis",
+              "staleDocs",
+              "writeOutputs"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/tools/ipc.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "tools/dependency-graph/ipc.ts",
+            "imports": [
+              "analyzeIpc",
+              "analyzeIpcFromRoot",
+              "extractContractMethods",
+              "extractMainHandlers",
+              "extractPreloadChannels"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/tools/render.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "tools/dependency-graph/render.ts",
+            "imports": [
+              "renderJson",
+              "renderMarkdown",
+              "renderMermaid"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "tools/dependency-graph/types.ts",
+            "imports": [
+              "Analysis"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": []
+      },
+      "test/tools/rules.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "tools/dependency-graph/rules.ts",
+            "imports": [
+              "checkLayering",
+              "layerOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "tools/dependency-graph/types.ts",
+            "imports": [
+              "ParsedFile"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": []
+      },
+      "test/tools/scan.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "tools/dependency-graph/scan.ts",
+            "imports": [
+              "isSourceFile",
+              "parseFile",
+              "resolveCandidates",
+              "resolveImport"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/tools/site.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [],
+        "exports": []
+      },
+      "test/utils/debounce.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/utils/debounce.ts",
+            "imports": [
+              "debounce"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/watch/watch-plan.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/watch/watch-plan.ts",
+            "imports": [
+              "dirDiff",
+              "groupByDir"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/window/state.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/platform/index.ts",
+            "imports": [
+              "store"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/window/state.ts",
+            "imports": [
+              "loadEditorZoom",
+              "saveEditorZoom"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/workspace/resize.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/workspace/resize.ts",
+            "imports": [
+              "initHorizontalResize"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      }
+    }
+  },
+  "statistics": {
+    "totalTypeScriptFiles": 177,
+    "totalSourceFiles": 177,
+    "totalModules": 4,
+    "totalLinesOfCode": 19871,
+    "totalExports": 279,
+    "entryRoots": 25,
+    "reachableFiles": 68,
+    "dormantFiles": 1,
+    "orphanedFiles": 1,
+    "testOnlyFiles": 0,
+    "runtimeCircularDeps": 0,
+    "typeOnlyCircularDeps": 0,
+    "totalTypeOnlyImports": 67,
+    "noImporterFileCount": 2,
+    "unusedExportsCount": 38,
+    "circularDepsTruncated": false,
+    "runtimeCyclicComponents": 0,
+    "typeOnlyCyclicComponents": 0,
+    "runtimeFilesInCycles": 0,
+    "typeOnlyFilesInCycles": 0,
+    "totalClasses": 1,
+    "totalInterfaces": 70,
+    "totalFunctions": 165,
+    "totalTypeGuards": 3,
+    "totalEnums": 0,
+    "totalConstants": 19,
+    "totalReExports": 7
+  },
+  "reachability": {
+    "roots": [
+      "cli/args.ts",
+      "cli/index.ts",
+      "core/apply-fixes.ts",
+      "core/dot-catalog.ts",
+      "core/dot-colors.ts",
+      "core/dot-vocab.ts",
+      "core/edit-distance.ts",
+      "core/export-pdf.ts",
+      "core/export-png.ts",
+      "core/export.ts",
+      "core/format.ts",
+      "core/graph-stats.ts",
+      "core/normalize-svg.ts",
+      "core/parse-graph.ts",
+      "core/render.ts",
+      "core/scan-dot.ts",
+      "core/semantic-lint.ts",
+      "core/structure-lint.ts",
+      "core/types.ts",
+      "core/validate.ts",
+      "test/e2e/global-setup.ts",
+      "electron/main.ts",
+      "electron/preload.ts",
+      "test/setup.ts",
+      "src/main.ts"
+    ],
+    "reachableCount": 68,
+    "dormantCount": 1,
+    "orphaned": [
+      "src/platform/global.d.ts"
+    ],
+    "testOnly": []
+  },
+  "warnings": [
+    "package.json entry 'dist-electron/main.js' did not resolve to a known source file. The entry is ignored.",
+    "package.json entry 'dist-cli/cli/index.js' did not resolve to a known source file. The entry is ignored."
+  ]
+}

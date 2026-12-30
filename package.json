@@ -28,6 +28,8 @@
     "lint:fix": "biome check --write .",
     "preview": "vite preview",
     "clean": "rimraf dist",
+    "tools:deps": "repo-tools map . --skip-report=DEPENDENCY_GRAPH.md && bun run graph && repo-tools map . --out=docs/architecture/repo-tools --skip-report=dependency-graph.yaml,dependency-layers.json,dependency-summary.compact.json,duplicate-symbols.json,duplicate-symbols.md,file-inventory.json,FILE_INVENTORY.md,package-export-surfaces.json,test-coverage.json,TEST_COVERAGE.md,unused-analysis.json,unused-analysis.md",
+    "tools:deps:full": "bun run tools:deps",
     "graph": "tsx tools/dependency-graph/index.ts",
     "graph:check": "tsx tools/dependency-graph/index.ts --check",
     "docs:check": "tsx tools/docs-check/index.ts",
