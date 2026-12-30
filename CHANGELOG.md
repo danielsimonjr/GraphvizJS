@@ -12,7 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Security
 
-- The lockfile updates `tar` from 8.1.0 to 8.1.6 to clear the CI audit.
+- The lockfile updates `minimatch` to 11.0.25 and `tar` to 8.2.2 to resolve the audit findings.
 
 - The lockfile updates Vite, parse5 and semver. An override lets `app-builder-lib` use semver 7.8.6.
 
