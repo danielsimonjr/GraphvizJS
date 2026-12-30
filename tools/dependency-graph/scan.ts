@@ -32,6 +32,7 @@ function walk(root: string, dirAbs: string, out: string[]): void {
   }
 }
 
+/** Parse the source files under a project subdirectory. */
 export function scanDir(root: string, subdir: string): ParsedFile[] {
   const files: string[] = [];
   walk(root, path.join(root, subdir), files);
@@ -145,6 +146,7 @@ function countLoc(content: string): number {
   return lines[lines.length - 1] === '' ? lines.length - 1 : lines.length;
 }
 
+/** Extract imports, exported names and the line count from one file. */
 export function parseFile(relPath: string, content: string): ParsedFile {
   return {
     path: relPath,

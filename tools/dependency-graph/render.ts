@@ -1,5 +1,6 @@
 import type { Analysis, ModuleEdges, ModuleMap } from './types';
 
+/** Draw a directed edge for each dependency between modules. */
 export function renderMermaid(modules: ModuleMap, edges: ModuleEdges): string {
   const lines = ['graph LR'];
   for (const mod of [...modules.keys()].sort()) lines.push(`  ${mod}["${mod}"]`);
@@ -9,6 +10,7 @@ export function renderMermaid(modules: ModuleMap, edges: ModuleEdges): string {
   return `${lines.join('\n')}\n`;
 }
 
+/** Serialize the analysis with plain objects and arrays for the module maps. */
 export function renderJson(a: Analysis): string {
   const model = {
     metadata: { name: a.name },
@@ -32,6 +34,7 @@ function table(headers: string[], rows: string[][]): string {
   return `${head}\n${sep}\n${body || `| ${headers.map(() => '—').join(' | ')} |`}`;
 }
 
+/** Build the human-readable dependency and IPC report. */
 export function renderMarkdown(a: Analysis): string {
   const s = a.stats;
   const out: string[] = [];

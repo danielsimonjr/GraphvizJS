@@ -1,0 +1,2741 @@
+{
+  "metadata": {
+    "name": "graphvizjs-desktop-client",
+    "version": "2.8.1",
+    "schemaVersion": "2.0.0",
+    "language": "typescript"
+  },
+  "entryPoints": [],
+  "modules": {
+    "cli": {
+      "cli/args.ts": {
+        "description": "Parse `graphvizjs` CLI arguments. Pure function, no I/O: returns either a",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "path",
+            "imports": [
+              "extname"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../core/types.js",
+            "imports": [
+              "ExportFormat",
+              "LayoutEngine",
+              "PdfExportOptions",
+              "PdfOrientation"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "parseArgs"
+        ],
+        "interfaces": [
+          "ParsedArgs",
+          "ParseError"
+        ],
+        "functions": [
+          "parseArgs"
+        ]
+      },
+      "cli/index.ts": {
+        "description": "Read this package's version from the nearest ancestor package.json. Walking up",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "fs/promises",
+            "imports": [
+              "readFile",
+              "writeFile"
+            ]
+          },
+          {
+            "module": "path",
+            "imports": [
+              "dirname",
+              "join"
+            ]
+          },
+          {
+            "module": "url",
+            "imports": [
+              "fileURLToPath",
+              "pathToFileURL"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../core/apply-fixes.js",
+            "imports": [
+              "applyFixes"
+            ]
+          },
+          {
+            "file": "../core/export.js",
+            "imports": [
+              "exportDiagram"
+            ]
+          },
+          {
+            "file": "../core/format.js",
+            "imports": [
+              "formatDot"
+            ]
+          },
+          {
+            "file": "../core/graph-stats.js",
+            "imports": [
+              "graphStats"
+            ]
+          },
+          {
+            "file": "../core/types.js",
+            "imports": [
+              "ExportFormat",
+              "GraphStats"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../core/validate.js",
+            "imports": [
+              "validateDiagram"
+            ]
+          },
+          {
+            "file": "./args.js",
+            "imports": [
+              "parseArgs"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "offsetToLineCol",
+          "formatStats",
+          "main"
+        ],
+        "functions": [
+          "offsetToLineCol",
+          "formatStats",
+          "main"
+        ]
+      }
+    },
+    "core": {
+      "core/apply-fixes.ts": {
+        "description": "Applies the quick fixes attached to structural diagnostics to `source`.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./types.js",
+            "imports": [
+              "DiagnosticFix",
+              "StructuralDiagnostic"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "applyFixes"
+        ],
+        "functions": [
+          "applyFixes"
+        ]
+      },
+      "core/dot-catalog.ts": {
+        "description": "The kind of value that a DOT attribute accepts.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "DOT_ATTRIBUTE_CATALOG",
+          "findAttribute"
+        ],
+        "interfaces": [
+          "DotAttributeSpec"
+        ],
+        "functions": [
+          "findAttribute"
+        ],
+        "constants": [
+          "DOT_ATTRIBUTE_CATALOG"
+        ]
+      },
+      "core/dot-colors.ts": {
+        "description": "The attribute names that take a color value. The color check and the vocabulary IPC both",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "DOT_COLORS",
+          "DOT_COLOR_ATTRIBUTES",
+          "isColorAttribute"
+        ],
+        "functions": [
+          "isColorAttribute"
+        ],
+        "constants": [
+          "DOT_COLORS",
+          "DOT_COLOR_ATTRIBUTES"
+        ]
+      },
+      "core/dot-vocab.ts": {
+        "description": "The DOT attribute names. The structural lint checks names against this list, and the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./dot-catalog.js",
+            "imports": [
+              "DOT_ATTRIBUTE_CATALOG"
+            ]
+          },
+          {
+            "file": "./dot-colors.js",
+            "imports": [
+              "DOT_COLOR_ATTRIBUTES",
+              "DOT_COLORS"
+            ]
+          },
+          {
+            "file": "./types.js",
+            "imports": [
+              "DotVocabulary"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "DOT_KEYWORDS",
+          "DOT_ATTRIBUTES",
+          "buildDotVocabulary"
+        ],
+        "functions": [
+          "buildDotVocabulary"
+        ],
+        "constants": [
+          "DOT_KEYWORDS",
+          "DOT_ATTRIBUTES"
+        ]
+      },
+      "core/edit-distance.ts": {
+        "description": "edit-distance module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "editDistance",
+          "nearest"
+        ],
+        "functions": [
+          "editDistance",
+          "nearest"
+        ]
+      },
+      "core/export-pdf.ts": {
+        "description": "Headless VECTOR PDF export via jsPDF + svg2pdf.js.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./types.js",
+            "imports": [
+              "PdfExportOptions"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "computePageGeometry",
+          "svgToPdfBytes"
+        ],
+        "interfaces": [
+          "PageGeometry"
+        ],
+        "functions": [
+          "computePageGeometry",
+          "svgToPdfBytes"
+        ]
+      },
+      "core/export-png.ts": {
+        "description": "Headless PNG export via @resvg/resvg-js.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "toPngBytes"
+        ],
+        "functions": [
+          "toPngBytes"
+        ]
+      },
+      "core/export.ts": {
+        "description": "Render DOT source and convert the result to one export format.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./export-pdf.js",
+            "imports": [
+              "svgToPdfBytes"
+            ]
+          },
+          {
+            "file": "./export-png.js",
+            "imports": [
+              "toPngBytes"
+            ]
+          },
+          {
+            "file": "./normalize-svg.js",
+            "imports": [
+              "normalizeSvg"
+            ]
+          },
+          {
+            "file": "./render.js",
+            "imports": [
+              "renderDotToSvg"
+            ]
+          },
+          {
+            "file": "./types.js",
+            "imports": [
+              "ExportFormat",
+              "ExportResult",
+              "LayoutEngine",
+              "PdfExportOptions"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "exportDiagram"
+        ],
+        "functions": [
+          "exportDiagram"
+        ]
+      },
+      "core/format.ts": {
+        "description": "Options for formatDot, with an indent that defaults to two spaces.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./scan-dot.js",
+            "imports": [
+              "Span"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./scan-dot.js",
+            "imports": [
+              "checkBalance",
+              "scanDot"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "formatDot"
+        ],
+        "interfaces": [
+          "FormatOptions"
+        ],
+        "functions": [
+          "formatDot"
+        ]
+      },
+      "core/graph-stats.ts": {
+        "description": "Measure a parsed graph and return its counts and flags.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./parse-graph.js",
+            "imports": [
+              "parseGraph"
+            ]
+          },
+          {
+            "file": "./types.js",
+            "imports": [
+              "GraphEdge",
+              "GraphModel",
+              "GraphStats"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "computeStats",
+          "graphStats"
+        ],
+        "functions": [
+          "computeStats",
+          "graphStats"
+        ]
+      },
+      "core/normalize-svg.ts": {
+        "description": "Pure string-based SVG normalization.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "normalizeSvg"
+        ],
+        "interfaces": [
+          "NormalizedSvg"
+        ],
+        "functions": [
+          "normalizeSvg"
+        ]
+      },
+      "core/parse-graph.ts": {
+        "description": "The kinds of token that tokenizeDot returns.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./scan-dot.js",
+            "imports": [
+              "scanDot"
+            ]
+          },
+          {
+            "file": "./types.js",
+            "imports": [
+              "GraphEdge",
+              "GraphModel",
+              "GraphSubgraph"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "tokenizeDot",
+          "parseGraph"
+        ],
+        "interfaces": [
+          "Tok"
+        ],
+        "functions": [
+          "tokenizeDot",
+          "parseGraph"
+        ]
+      },
+      "core/render.ts": {
+        "description": "Graphviz WASM Renderer Utility",
+        "externalDependencies": [
+          {
+            "package": "@hpcc-js/wasm",
+            "imports": [
+              "Graphviz"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./types.js",
+            "imports": [
+              "DotValidationError",
+              "LayoutEngine"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "initGraphviz",
+          "renderDotToSvg",
+          "isGraphvizReady",
+          "validateDot"
+        ],
+        "functions": [
+          "initGraphviz",
+          "renderDotToSvg",
+          "isGraphvizReady",
+          "validateDot"
+        ]
+      },
+      "core/scan-dot.ts": {
+        "description": "The kinds of source region that scanDot reports.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "scanDot",
+          "checkBalance"
+        ],
+        "interfaces": [
+          "Span",
+          "BalanceResult"
+        ],
+        "functions": [
+          "scanDot",
+          "checkBalance"
+        ]
+      },
+      "core/semantic-lint.ts": {
+        "description": "`arrowhead`/`arrowtail` values are composable in real Graphviz: an optional `o` (open)",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./dot-catalog.js",
+            "imports": [
+              "AttrContext"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./dot-catalog.js",
+            "imports": [
+              "findAttribute"
+            ]
+          },
+          {
+            "file": "./dot-colors.js",
+            "imports": [
+              "DOT_COLORS",
+              "isColorAttribute"
+            ]
+          },
+          {
+            "file": "./edit-distance.js",
+            "imports": [
+              "nearest"
+            ]
+          },
+          {
+            "file": "./scan-dot.js",
+            "imports": [
+              "Span"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./scan-dot.js",
+            "imports": [
+              "scanDot"
+            ]
+          },
+          {
+            "file": "./types.js",
+            "imports": [
+              "StructuralDiagnostic"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./types.js",
+            "imports": [
+              "StructuralDiagnostic"
+            ],
+            "reExport": true,
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "StructuralDiagnostic",
+          "semanticDiagnostics"
+        ],
+        "reExported": [
+          "StructuralDiagnostic"
+        ],
+        "functions": [
+          "semanticDiagnostics"
+        ]
+      },
+      "core/structure-lint.ts": {
+        "description": "Tokenize an attribute-list body into entries. Each entry is a `name`",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./dot-vocab.js",
+            "imports": [
+              "DOT_ATTRIBUTES"
+            ]
+          },
+          {
+            "file": "./scan-dot.js",
+            "imports": [
+              "checkBalance",
+              "scanDot"
+            ]
+          },
+          {
+            "file": "./types.js",
+            "imports": [
+              "StructuralDiagnostic"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./types.js",
+            "imports": [
+              "StructuralDiagnostic"
+            ],
+            "reExport": true,
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "StructuralDiagnostic",
+          "structuralDiagnostics"
+        ],
+        "reExported": [
+          "StructuralDiagnostic"
+        ],
+        "functions": [
+          "structuralDiagnostics"
+        ]
+      },
+      "core/types.ts": {
+        "description": "Available Graphviz layout engines",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [],
+        "interfaces": [
+          "DotValidationError",
+          "PdfExportOptions",
+          "ExportResult",
+          "DotVocabulary",
+          "DiagnosticFix",
+          "StructuralDiagnostic",
+          "DiagramDiagnostics",
+          "GraphEdge",
+          "GraphSubgraph",
+          "GraphModel",
+          "GraphStats"
+        ]
+      },
+      "core/validate.ts": {
+        "description": "The single source of truth for \"what's wrong with this DOT\", consumed by both",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./render.js",
+            "imports": [
+              "validateDot"
+            ]
+          },
+          {
+            "file": "./semantic-lint.js",
+            "imports": [
+              "semanticDiagnostics"
+            ]
+          },
+          {
+            "file": "./structure-lint.js",
+            "imports": [
+              "structuralDiagnostics"
+            ]
+          },
+          {
+            "file": "./types.js",
+            "imports": [
+              "DiagramDiagnostics",
+              "LayoutEngine"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./types.js",
+            "imports": [
+              "DiagramDiagnostics"
+            ],
+            "reExport": true,
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "DiagramDiagnostics",
+          "validateDiagram"
+        ],
+        "reExported": [
+          "DiagramDiagnostics"
+        ],
+        "functions": [
+          "validateDiagram"
+        ]
+      }
+    },
+    "electron": {
+      "electron/app-menu.ts": {
+        "description": "app-menu module",
+        "externalDependencies": [
+          {
+            "package": "electron",
+            "imports": [
+              "app",
+              "BrowserWindow",
+              "dialog",
+              "Menu",
+              "shell"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../src/menu/menu-template",
+            "imports": [
+              "buildMenuTemplate",
+              "MenuActionId"
+            ]
+          },
+          {
+            "file": "../src/theme/color-scheme",
+            "imports": [
+              "ColorScheme"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "rebuildAppMenu",
+          "setupAppMenu",
+          "setMenuRecentFiles",
+          "setMenuTheme"
+        ],
+        "functions": [
+          "rebuildAppMenu",
+          "setupAppMenu",
+          "setMenuRecentFiles",
+          "setMenuTheme"
+        ]
+      },
+      "electron/file-watcher.ts": {
+        "description": "file-watcher module",
+        "externalDependencies": [
+          {
+            "package": "electron",
+            "imports": [
+              "BrowserWindow",
+              "ipcMain"
+            ]
+          }
+        ],
+        "nodeDependencies": [
+          {
+            "module": "fs",
+            "imports": [
+              "FSWatcher",
+              "watch"
+            ]
+          },
+          {
+            "module": "path",
+            "imports": [
+              "default"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../src/watch/watch-plan",
+            "imports": [
+              "dirDiff",
+              "groupByDir"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "setupFileWatcher"
+        ],
+        "functions": [
+          "setupFileWatcher"
+        ]
+      },
+      "electron/main.ts": {
+        "description": "Test seam: isolate persisted state to a temp dir under Playwright so session",
+        "externalDependencies": [
+          {
+            "package": "electron",
+            "imports": [
+              "app",
+              "BrowserWindow",
+              "dialog",
+              "ipcMain",
+              "screen",
+              "shell"
+            ]
+          },
+          {
+            "package": "electron-store",
+            "imports": [
+              "default"
+            ]
+          }
+        ],
+        "nodeDependencies": [
+          {
+            "module": "fs",
+            "imports": [
+              "existsSync"
+            ]
+          },
+          {
+            "module": "fs/promises",
+            "imports": [
+              "readFile",
+              "writeFile"
+            ]
+          },
+          {
+            "module": "path",
+            "imports": [
+              "default"
+            ]
+          },
+          {
+            "module": "url",
+            "imports": [
+              "fileURLToPath"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../core/dot-vocab",
+            "imports": [
+              "buildDotVocabulary"
+            ]
+          },
+          {
+            "file": "../core/export",
+            "imports": [
+              "exportDiagram"
+            ]
+          },
+          {
+            "file": "../core/format",
+            "imports": [
+              "formatDot"
+            ]
+          },
+          {
+            "file": "../core/graph-stats",
+            "imports": [
+              "graphStats"
+            ]
+          },
+          {
+            "file": "../core/render",
+            "imports": [
+              "initGraphviz",
+              "renderDotToSvg"
+            ]
+          },
+          {
+            "file": "../core/types",
+            "imports": [
+              "ExportFormat",
+              "LayoutEngine",
+              "PdfExportOptions"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../core/validate",
+            "imports": [
+              "validateDiagram"
+            ]
+          },
+          {
+            "file": "../src/platform/contract",
+            "imports": [
+              "ConfirmOptions",
+              "DiagramFilter"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./app-menu",
+            "imports": [
+              "setMenuRecentFiles",
+              "setMenuTheme",
+              "setupAppMenu"
+            ]
+          },
+          {
+            "file": "./file-watcher",
+            "imports": [
+              "setupFileWatcher"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": []
+      },
+      "electron/preload.ts": {
+        "description": "preload module",
+        "externalDependencies": [
+          {
+            "package": "electron",
+            "imports": [
+              "contextBridge",
+              "IpcRendererEvent",
+              "ipcRenderer"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../src/platform/contract",
+            "imports": [
+              "ConfirmOptions",
+              "DiagramFilter",
+              "GraphvizApi"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": []
+      }
+    },
+    "autosave": {
+      "src/autosave/constants.ts": {
+        "description": "Store key for the legacy multi-tab draft data. Superseded by the `session`",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "TAB_DRAFTS_KEY",
+          "AUTOSAVE_INTERVAL"
+        ],
+        "constants": [
+          "TAB_DRAFTS_KEY",
+          "AUTOSAVE_INTERVAL"
+        ]
+      }
+    },
+    "editor": {
+      "src/editor/autocomplete.ts": {
+        "description": "Build the DOT completion source over a given vocabulary \u2014 keywords, attribute",
+        "externalDependencies": [
+          {
+            "package": "@codemirror/autocomplete",
+            "imports": [
+              "autocompletion",
+              "Completion",
+              "CompletionContext",
+              "CompletionResult",
+              "snippetCompletion"
+            ]
+          },
+          {
+            "package": "@codemirror/state",
+            "imports": [
+              "Extension"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../../core/types",
+            "imports": [
+              "DotVocabulary"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "makeDotCompletionSource",
+          "createDotAutocomplete"
+        ],
+        "functions": [
+          "makeDotCompletionSource",
+          "createDotAutocomplete"
+        ]
+      },
+      "src/editor/language.ts": {
+        "description": "Create a CodeMirror stream language that highlights DOT source.",
+        "externalDependencies": [
+          {
+            "package": "@codemirror/language",
+            "imports": [
+              "StringStream"
+            ]
+          },
+          {
+            "package": "@codemirror/language",
+            "imports": [
+              "StreamLanguage"
+            ]
+          },
+          {
+            "package": "@codemirror/state",
+            "imports": [
+              "Extension"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../../core/types",
+            "imports": [
+              "DotVocabulary"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "createDotLanguage"
+        ],
+        "functions": [
+          "createDotLanguage"
+        ]
+      },
+      "src/editor/linting.ts": {
+        "description": "DOT Syntax Linting for CodeMirror",
+        "externalDependencies": [
+          {
+            "package": "@codemirror/lint",
+            "imports": [
+              "Diagnostic",
+              "LintSource"
+            ]
+          },
+          {
+            "package": "@codemirror/lint",
+            "imports": [
+              "lintGutter",
+              "linter"
+            ]
+          },
+          {
+            "package": "@codemirror/state",
+            "imports": [
+              "Extension"
+            ]
+          },
+          {
+            "package": "@codemirror/view",
+            "imports": [
+              "EditorView"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../../core/types",
+            "imports": [
+              "DiagramDiagnostics",
+              "LayoutEngine"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "createDotLinter",
+          "lintGutter"
+        ],
+        "interfaces": [
+          "DotLinterOptions"
+        ],
+        "functions": [
+          "createDotLinter"
+        ],
+        "constants": [
+          "lintGutter"
+        ]
+      },
+      "src/editor/search.ts": {
+        "description": "search module",
+        "externalDependencies": [
+          {
+            "package": "@codemirror/search",
+            "imports": [
+              "search"
+            ]
+          },
+          {
+            "package": "@codemirror/state",
+            "imports": [
+              "Extension"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "createSearch"
+        ],
+        "functions": [
+          "createSearch"
+        ]
+      },
+      "src/editor/theme.ts": {
+        "description": "Create the CodeMirror theme for the editor frame, the text font, and the gutters.",
+        "externalDependencies": [
+          {
+            "package": "@codemirror/state",
+            "imports": [
+              "Extension"
+            ]
+          },
+          {
+            "package": "codemirror",
+            "imports": [
+              "EditorView"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "createEditorTheme"
+        ],
+        "functions": [
+          "createEditorTheme"
+        ]
+      },
+      "src/editor/zoom.ts": {
+        "description": "The zoom actions and the current level, shared by every editor that is attached.",
+        "externalDependencies": [
+          {
+            "package": "@codemirror/state",
+            "imports": [
+              "Compartment"
+            ]
+          },
+          {
+            "package": "@codemirror/view",
+            "imports": [
+              "EditorView",
+              "keymap"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "createEditorZoomExtension",
+          "createEditorZoomController",
+          "createEditorZoomKeymap"
+        ],
+        "interfaces": [
+          "EditorZoomController"
+        ],
+        "functions": [
+          "createEditorZoomExtension",
+          "createEditorZoomController",
+          "createEditorZoomKeymap"
+        ]
+      }
+    },
+    "help": {
+      "src/help/dialog.ts": {
+        "description": "Attach the help dialog to a button and to the F1 key.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../platform",
+            "imports": [
+              "appInfo",
+              "openExternal"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "setupHelpDialog"
+        ],
+        "functions": [
+          "setupHelpDialog"
+        ]
+      }
+    },
+    "root": {
+      "src/main.ts": {
+        "description": "main module",
+        "externalDependencies": [
+          {
+            "package": "@codemirror/commands",
+            "imports": [
+              "indentWithTab",
+              "redo",
+              "undo"
+            ]
+          },
+          {
+            "package": "@codemirror/state",
+            "imports": [
+              "Compartment",
+              "EditorState",
+              "StateEffect"
+            ]
+          },
+          {
+            "package": "@codemirror/view",
+            "imports": [
+              "keymap"
+            ]
+          },
+          {
+            "package": "codemirror",
+            "imports": [
+              "basicSetup",
+              "EditorView"
+            ]
+          },
+          {
+            "package": "remixicon/fonts/remixicon.css",
+            "imports": []
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../core/types",
+            "imports": [
+              "LayoutEngine"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./autosave/constants",
+            "imports": [
+              "AUTOSAVE_INTERVAL",
+              "TAB_DRAFTS_KEY"
+            ]
+          },
+          {
+            "file": "./editor/autocomplete",
+            "imports": [
+              "createDotAutocomplete"
+            ]
+          },
+          {
+            "file": "./editor/language",
+            "imports": [
+              "createDotLanguage"
+            ]
+          },
+          {
+            "file": "./editor/linting",
+            "imports": [
+              "createDotLinter",
+              "lintGutter"
+            ]
+          },
+          {
+            "file": "./editor/search",
+            "imports": [
+              "createSearch"
+            ]
+          },
+          {
+            "file": "./editor/theme",
+            "imports": [
+              "createEditorTheme"
+            ]
+          },
+          {
+            "file": "./editor/zoom",
+            "imports": [
+              "createEditorZoomController",
+              "createEditorZoomExtension",
+              "createEditorZoomKeymap"
+            ]
+          },
+          {
+            "file": "./help/dialog",
+            "imports": [
+              "setupHelpDialog"
+            ]
+          },
+          {
+            "file": "./menu/commands",
+            "imports": [
+              "MenuCommandHandlers",
+              "setupMenuCommands"
+            ]
+          },
+          {
+            "file": "./menu/menu-template",
+            "imports": [
+              "LAYOUT_ENGINES"
+            ]
+          },
+          {
+            "file": "./palette/command-palette",
+            "imports": [
+              "Command",
+              "CommandPalette",
+              "createCommandPalette"
+            ]
+          },
+          {
+            "file": "./platform",
+            "imports": [
+              "confirm",
+              "dotVocabulary",
+              "graphStats",
+              "store",
+              "readTextFile",
+              "renderSvg",
+              "setMenuRecent",
+              "setMenuTheme",
+              "validateDiagram"
+            ]
+          },
+          {
+            "file": "./preferences/preferences-dialog",
+            "imports": [
+              "createPreferencesDialog"
+            ]
+          },
+          {
+            "file": "./preview/render",
+            "imports": [
+              "createPreview"
+            ]
+          },
+          {
+            "file": "./preview/zoom",
+            "imports": [
+              "createZoomController",
+              "setupWheelZoom",
+              "setupZoomControls",
+              "updateLevelDisplay"
+            ]
+          },
+          {
+            "file": "./recent/recent-files",
+            "imports": [
+              "addRecent",
+              "loadRecent",
+              "removeRecent",
+              "saveRecent"
+            ]
+          },
+          {
+            "file": "./session/session",
+            "imports": [
+              "captureSession",
+              "loadSession",
+              "persistSession",
+              "SessionData"
+            ]
+          },
+          {
+            "file": "./stats/stats-dialog",
+            "imports": [
+              "createStatsDialog"
+            ]
+          },
+          {
+            "file": "./tabs/manager",
+            "imports": [
+              "TabState"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./tabs/manager",
+            "imports": [
+              "MAX_TABS",
+              "TabManager"
+            ]
+          },
+          {
+            "file": "./tabs/tab-bar",
+            "imports": [
+              "renderTabBar",
+              "setupTabBar"
+            ]
+          },
+          {
+            "file": "./theme/color-scheme",
+            "imports": [
+              "COLOR_SCHEMES",
+              "ColorScheme",
+              "ColorSchemeController",
+              "createColorSchemeController",
+              "loadColorScheme",
+              "saveColorScheme"
+            ]
+          },
+          {
+            "file": "./toolbar/actions",
+            "imports": [
+              "setupToolbarActions"
+            ]
+          },
+          {
+            "file": "./toolbar/format",
+            "imports": [
+              "makeFormatKeymap"
+            ]
+          },
+          {
+            "file": "./toolbar/layout-engine",
+            "imports": [
+              "setupLayoutEngine"
+            ]
+          },
+          {
+            "file": "./toolbar/shortcuts",
+            "imports": [
+              "setupToolbarShortcuts"
+            ]
+          },
+          {
+            "file": "./toolbar/theme-button",
+            "imports": [
+              "setupThemeButton"
+            ]
+          },
+          {
+            "file": "./watch/file-watch",
+            "imports": [
+              "setupFileWatch"
+            ]
+          },
+          {
+            "file": "./window/state",
+            "imports": [
+              "loadEditorZoom",
+              "saveEditorZoom"
+            ]
+          },
+          {
+            "file": "./workspace/resize",
+            "imports": [
+              "initHorizontalResize"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": []
+      },
+      "src/vite-env.d.ts": {
+        "description": "/ <reference types=\"vite/client\" />",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": []
+      }
+    },
+    "menu": {
+      "src/menu/commands.ts": {
+        "description": "commands module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../platform",
+            "imports": [
+              "onMenuAction"
+            ]
+          },
+          {
+            "file": "./menu-template",
+            "imports": [
+              "MenuActionId"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "dispatchMenuAction",
+          "setupMenuCommands"
+        ],
+        "interfaces": [
+          "MenuCommandHandlers"
+        ],
+        "functions": [
+          "dispatchMenuAction",
+          "setupMenuCommands"
+        ]
+      },
+      "src/menu/menu-template.ts": {
+        "description": "Build the template of the native application menu.",
+        "externalDependencies": [
+          {
+            "package": "electron",
+            "imports": [
+              "MenuItemConstructorOptions"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../theme/color-scheme",
+            "imports": [
+              "ColorScheme"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "LAYOUT_ENGINES",
+          "buildMenuTemplate"
+        ],
+        "interfaces": [
+          "MenuBuildOptions"
+        ],
+        "functions": [
+          "buildMenuTemplate"
+        ],
+        "constants": [
+          "LAYOUT_ENGINES"
+        ]
+      }
+    },
+    "palette": {
+      "src/palette/command-palette.ts": {
+        "description": "Subsequence fuzzy score: every query char must appear in `text` in order",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "fuzzyScore",
+          "filterCommands",
+          "createCommandPalette"
+        ],
+        "interfaces": [
+          "Command",
+          "CommandPalette"
+        ],
+        "functions": [
+          "fuzzyScore",
+          "filterCommands",
+          "createCommandPalette"
+        ]
+      }
+    },
+    "platform": {
+      "src/platform/contract.ts": {
+        "description": "A file type filter for a native open or save dialog.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../../core/types",
+            "imports": [
+              "DiagramDiagnostics",
+              "DotVocabulary",
+              "ExportFormat",
+              "GraphStats",
+              "LayoutEngine",
+              "PdfExportOptions"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [],
+        "interfaces": [
+          "DiagramFilter",
+          "OpenedFile",
+          "ConfirmOptions",
+          "GraphvizApi"
+        ]
+      },
+      "src/platform/global.d.ts": {
+        "description": "global.d module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./contract",
+            "imports": [
+              "GraphvizApi"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": []
+      },
+      "src/platform/index.ts": {
+        "description": "Show a native open dialog and read the file that the user selects.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../../core/types",
+            "imports": [
+              "DiagramDiagnostics",
+              "DotVocabulary",
+              "ExportFormat",
+              "GraphStats",
+              "LayoutEngine",
+              "PdfExportOptions"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./contract",
+            "imports": [
+              "ConfirmOptions",
+              "DiagramFilter",
+              "OpenedFile"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./contract",
+            "imports": [
+              "ConfirmOptions",
+              "DiagramFilter",
+              "OpenedFile"
+            ],
+            "reExport": true,
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "ConfirmOptions",
+          "DiagramFilter",
+          "OpenedFile",
+          "openTextFile",
+          "pickSavePath",
+          "readTextFile",
+          "writeTextFile",
+          "writeBinaryFile",
+          "store",
+          "confirm",
+          "openExternal",
+          "appInfo",
+          "setWatchedPaths",
+          "onFileChanged",
+          "onMenuAction",
+          "setMenuRecent",
+          "setMenuTheme",
+          "renderSvg",
+          "validateDiagram",
+          "formatDot",
+          "dotVocabulary",
+          "graphStats",
+          "exportRender"
+        ],
+        "reExported": [
+          "ConfirmOptions",
+          "DiagramFilter",
+          "OpenedFile"
+        ],
+        "functions": [
+          "openTextFile",
+          "pickSavePath",
+          "readTextFile",
+          "writeTextFile",
+          "writeBinaryFile",
+          "confirm",
+          "openExternal",
+          "appInfo",
+          "setWatchedPaths",
+          "onFileChanged",
+          "onMenuAction",
+          "setMenuRecent",
+          "setMenuTheme",
+          "renderSvg",
+          "validateDiagram",
+          "formatDot",
+          "dotVocabulary",
+          "graphStats",
+          "exportRender"
+        ],
+        "constants": [
+          "store"
+        ]
+      }
+    },
+    "preferences": {
+      "src/preferences/preferences-dialog.ts": {
+        "description": "A small Preferences dialog. Today it hosts a single Appearance \u25b8 Theme",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../theme/color-scheme",
+            "imports": [
+              "ColorScheme"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "createPreferencesDialog"
+        ],
+        "interfaces": [
+          "PreferencesDialogOptions",
+          "PreferencesDialog"
+        ],
+        "functions": [
+          "createPreferencesDialog"
+        ]
+      }
+    },
+    "preview": {
+      "src/preview/render.ts": {
+        "description": "A function that schedules a preview render of DOT source.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../../core/types",
+            "imports": [
+              "LayoutEngine"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../utils/debounce",
+            "imports": [
+              "debounce"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "createPreview"
+        ],
+        "interfaces": [
+          "PreviewStatusCallbacks",
+          "PreviewOptions"
+        ],
+        "functions": [
+          "createPreview"
+        ]
+      },
+      "src/preview/zoom.ts": {
+        "description": "The zoom actions and the current level for the preview SVG.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "createZoomController",
+          "setupZoomControls",
+          "setupWheelZoom",
+          "updateLevelDisplay"
+        ],
+        "interfaces": [
+          "ZoomController"
+        ],
+        "functions": [
+          "createZoomController",
+          "setupZoomControls",
+          "setupWheelZoom",
+          "updateLevelDisplay"
+        ]
+      }
+    },
+    "recent": {
+      "src/recent/recent-files.ts": {
+        "description": "recent-files module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../platform",
+            "imports": [
+              "PlatformStore"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "RECENT_FILES_KEY",
+          "MAX_RECENT",
+          "addRecent",
+          "removeRecent",
+          "loadRecent",
+          "saveRecent"
+        ],
+        "functions": [
+          "addRecent",
+          "removeRecent",
+          "loadRecent",
+          "saveRecent"
+        ],
+        "constants": [
+          "RECENT_FILES_KEY",
+          "MAX_RECENT"
+        ]
+      }
+    },
+    "session": {
+      "src/session/session.ts": {
+        "description": "src/session/session.ts",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../../core/types",
+            "imports": [
+              "LayoutEngine"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../autosave/constants",
+            "imports": [
+              "TAB_DRAFTS_KEY"
+            ]
+          },
+          {
+            "file": "../platform",
+            "imports": [
+              "PlatformStore"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "SESSION_KEY",
+          "captureSession",
+          "deserializeSession",
+          "migrateLegacyDrafts",
+          "loadSession",
+          "persistSession"
+        ],
+        "interfaces": [
+          "SessionTab",
+          "SessionData"
+        ],
+        "functions": [
+          "captureSession",
+          "deserializeSession",
+          "migrateLegacyDrafts",
+          "loadSession",
+          "persistSession"
+        ],
+        "constants": [
+          "SESSION_KEY"
+        ]
+      }
+    },
+    "stats": {
+      "src/stats/stats-dialog.ts": {
+        "description": "Create a dialog that shows the statistics of a diagram.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../../core/types",
+            "imports": [
+              "GraphStats"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "createStatsDialog"
+        ],
+        "interfaces": [
+          "StatsDialogOptions",
+          "StatsDialog"
+        ],
+        "functions": [
+          "createStatsDialog"
+        ]
+      }
+    },
+    "tabs": {
+      "src/tabs/manager.ts": {
+        "description": "Manages multiple document tabs.",
+        "externalDependencies": [
+          {
+            "package": "codemirror",
+            "imports": [
+              "EditorView"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../../core/types",
+            "imports": [
+              "LayoutEngine"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_TABS",
+          "TabManager"
+        ],
+        "classes": [
+          "TabManager"
+        ],
+        "interfaces": [
+          "TabState",
+          "CreateTabOptions"
+        ],
+        "constants": [
+          "MAX_TABS"
+        ]
+      },
+      "src/tabs/tab-bar.ts": {
+        "description": "Extract a display name from a file path, or return 'Untitled'.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./manager",
+            "imports": [
+              "TabState"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "renderTabBar",
+          "setupTabBar"
+        ],
+        "interfaces": [
+          "TabBarCallbacks",
+          "TabBarOptions"
+        ],
+        "functions": [
+          "renderTabBar",
+          "setupTabBar"
+        ]
+      }
+    },
+    "theme": {
+      "src/theme/color-scheme.ts": {
+        "description": "Owns the live color scheme: applies it to the body, re-applies on OS changes",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../platform",
+            "imports": [
+              "store"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "COLOR_SCHEMES",
+          "COLOR_SCHEME_KEY",
+          "resolveDark",
+          "nextScheme",
+          "applyScheme",
+          "loadColorScheme",
+          "saveColorScheme",
+          "createColorSchemeController"
+        ],
+        "interfaces": [
+          "ColorSchemeController",
+          "ColorSchemeDeps"
+        ],
+        "functions": [
+          "resolveDark",
+          "nextScheme",
+          "applyScheme",
+          "loadColorScheme",
+          "saveColorScheme",
+          "createColorSchemeController"
+        ],
+        "constants": [
+          "COLOR_SCHEMES",
+          "COLOR_SCHEME_KEY"
+        ]
+      }
+    },
+    "toolbar": {
+      "src/toolbar/actions.ts": {
+        "description": "Describes the toolbar elements and callbacks that setupToolbarActions uses.",
+        "externalDependencies": [
+          {
+            "package": "codemirror",
+            "imports": [
+              "EditorView"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../../core/types",
+            "imports": [
+              "LayoutEngine"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./examples-menu",
+            "imports": [
+              "ExampleItem",
+              "setupExamplesMenu"
+            ]
+          },
+          {
+            "file": "./export-diagram",
+            "imports": [
+              "createExportHandler"
+            ]
+          },
+          {
+            "file": "./export-menu",
+            "imports": [
+              "setupExportMenu"
+            ]
+          },
+          {
+            "file": "./find",
+            "imports": [
+              "setupFind"
+            ]
+          },
+          {
+            "file": "./format",
+            "imports": [
+              "setupFormat"
+            ]
+          },
+          {
+            "file": "./new-diagram",
+            "imports": [
+              "setupNewDiagramAction"
+            ]
+          },
+          {
+            "file": "./open-diagram",
+            "imports": [
+              "setupOpenDiagramAction"
+            ]
+          },
+          {
+            "file": "./recent-menu",
+            "imports": [
+              "setupRecentMenu"
+            ]
+          },
+          {
+            "file": "./save-as",
+            "imports": [
+              "setupSaveAsAction"
+            ]
+          },
+          {
+            "file": "./save-diagram",
+            "imports": [
+              "setupSaveDiagramAction"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "setupToolbarActions"
+        ],
+        "interfaces": [
+          "ToolbarActionsOptions"
+        ],
+        "functions": [
+          "setupToolbarActions"
+        ]
+      },
+      "src/toolbar/examples-menu.ts": {
+        "description": "Describes one example diagram that the examples menu lists.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "setupExamplesMenu"
+        ],
+        "interfaces": [
+          "ExampleItem",
+          "ExamplesMenuOptions"
+        ],
+        "functions": [
+          "setupExamplesMenu"
+        ]
+      },
+      "src/toolbar/export-diagram.ts": {
+        "description": "Create a function that exports the diagram in a given format.",
+        "externalDependencies": [
+          {
+            "package": "codemirror",
+            "imports": [
+              "EditorView"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../../core/types",
+            "imports": [
+              "LayoutEngine"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../platform",
+            "imports": [
+              "exportRender",
+              "pickSavePath",
+              "writeBinaryFile"
+            ]
+          },
+          {
+            "file": "./export-menu",
+            "imports": [
+              "ExportFormat"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./pdf-options-dialog",
+            "imports": [
+              "openPdfOptionsDialog"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "createExportHandler"
+        ],
+        "functions": [
+          "createExportHandler"
+        ]
+      },
+      "src/toolbar/export-menu.ts": {
+        "description": "Describes the button, the menu and the selection callback that setupExportMenu uses.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../../core/types",
+            "imports": [
+              "ExportFormat"
+            ],
+            "reExport": true,
+            "typeOnly": true
+          },
+          {
+            "file": "../../core/types",
+            "imports": [
+              "ExportFormat"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "ExportFormat",
+          "setupExportMenu"
+        ],
+        "reExported": [
+          "ExportFormat"
+        ],
+        "interfaces": [
+          "ExportMenuOptions"
+        ],
+        "functions": [
+          "setupExportMenu"
+        ]
+      },
+      "src/toolbar/find.ts": {
+        "description": "Describes the button and the getEditor function that setupFind uses.",
+        "externalDependencies": [
+          {
+            "package": "@codemirror/search",
+            "imports": [
+              "openSearchPanel"
+            ]
+          },
+          {
+            "package": "codemirror",
+            "imports": [
+              "EditorView"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "setupFind"
+        ],
+        "interfaces": [
+          "FindActionOptions"
+        ],
+        "functions": [
+          "setupFind"
+        ]
+      },
+      "src/toolbar/format.ts": {
+        "description": "Describes the button, the getEditor function and the format callback that setupFormat uses.",
+        "externalDependencies": [
+          {
+            "package": "@codemirror/view",
+            "imports": [
+              "KeyBinding"
+            ]
+          },
+          {
+            "package": "codemirror",
+            "imports": [
+              "EditorView"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../platform",
+            "imports": [
+              "formatDot"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "formatView",
+          "setupFormat",
+          "makeFormatKeymap"
+        ],
+        "interfaces": [
+          "FormatActionOptions"
+        ],
+        "functions": [
+          "formatView",
+          "setupFormat",
+          "makeFormatKeymap"
+        ]
+      },
+      "src/toolbar/layout-engine.ts": {
+        "description": "Layout Engine Selector",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../../core/types",
+            "imports": [
+              "LayoutEngine"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "setupLayoutEngine",
+          "resetLayoutEngineCache"
+        ],
+        "functions": [
+          "setupLayoutEngine",
+          "resetLayoutEngineCache"
+        ]
+      },
+      "src/toolbar/new-diagram.ts": {
+        "description": "Call the onNew callback when the new button is clicked.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "setupNewDiagramAction"
+        ],
+        "functions": [
+          "setupNewDiagramAction"
+        ]
+      },
+      "src/toolbar/open-diagram.ts": {
+        "description": "Open a DOT file when the open button is clicked.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../platform",
+            "imports": [
+              "openTextFile"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "setupOpenDiagramAction"
+        ],
+        "functions": [
+          "setupOpenDiagramAction"
+        ]
+      },
+      "src/toolbar/pdf-options-dialog.ts": {
+        "description": "Open a modal dialog to choose PDF page options. Resolves the chosen options",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../../core/types",
+            "imports": [
+              "PdfExportOptions"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "openPdfOptionsDialog"
+        ],
+        "functions": [
+          "openPdfOptionsDialog"
+        ]
+      },
+      "src/toolbar/recent-menu.ts": {
+        "description": "Describes the button, menu, getRecent function and pick callback of setupRecentMenu.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "setupRecentMenu"
+        ],
+        "interfaces": [
+          "RecentMenuOptions"
+        ],
+        "functions": [
+          "setupRecentMenu"
+        ]
+      },
+      "src/toolbar/save-as.ts": {
+        "description": "Describes the getEditor and getPath functions and the callbacks for a save-as action.",
+        "externalDependencies": [
+          {
+            "package": "codemirror",
+            "imports": [
+              "EditorView"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../platform",
+            "imports": [
+              "pickSavePath",
+              "writeTextFile"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "performSaveAs",
+          "setupSaveAsAction"
+        ],
+        "interfaces": [
+          "SaveAsOptions"
+        ],
+        "functions": [
+          "performSaveAs",
+          "setupSaveAsAction"
+        ]
+      },
+      "src/toolbar/save-diagram.ts": {
+        "description": "Save the document to its file path when the save button is clicked.",
+        "externalDependencies": [
+          {
+            "package": "codemirror",
+            "imports": [
+              "EditorView"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../platform",
+            "imports": [
+              "pickSavePath",
+              "writeTextFile"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "setupSaveDiagramAction"
+        ],
+        "functions": [
+          "setupSaveDiagramAction"
+        ]
+      },
+      "src/toolbar/shortcuts.ts": {
+        "description": "Describes the buttons and tab callbacks that setupToolbarShortcuts uses.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "setupToolbarShortcuts"
+        ],
+        "interfaces": [
+          "ToolbarShortcutsOptions"
+        ],
+        "functions": [
+          "setupToolbarShortcuts"
+        ]
+      },
+      "src/toolbar/theme-button.ts": {
+        "description": "Describes the theme button and the callback that setupThemeButton uses.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../theme/color-scheme",
+            "imports": [
+              "ColorScheme"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "setupThemeButton"
+        ],
+        "interfaces": [
+          "ThemeButtonOptions"
+        ],
+        "functions": [
+          "setupThemeButton"
+        ]
+      }
+    },
+    "utils": {
+      "src/utils/debounce.ts": {
+        "description": "Return a function that calls fn after calls stop for wait milliseconds.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "debounce"
+        ],
+        "functions": [
+          "debounce"
+        ]
+      }
+    },
+    "watch": {
+      "src/watch/file-watch.ts": {
+        "description": "Describes the getOpenPaths function and the callback for external file changes.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../platform",
+            "imports": [
+              "onFileChanged",
+              "setWatchedPaths"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "setupFileWatch"
+        ],
+        "interfaces": [
+          "FileWatchOptions"
+        ],
+        "functions": [
+          "setupFileWatch"
+        ]
+      },
+      "src/watch/watch-plan.ts": {
+        "description": "Pure helpers for the main-process file watcher. No Electron/fs imports so the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "groupByDir",
+          "dirDiff"
+        ],
+        "functions": [
+          "groupByDir",
+          "dirDiff"
+        ]
+      }
+    },
+    "window": {
+      "src/window/state.ts": {
+        "description": "Read the saved editor zoom level from the store.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../platform",
+            "imports": [
+              "store"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "loadEditorZoom",
+          "saveEditorZoom"
+        ],
+        "functions": [
+          "loadEditorZoom",
+          "saveEditorZoom"
+        ]
+      }
+    },
+    "workspace": {
+      "src/workspace/resize.ts": {
+        "description": "Set up a draggable divider between the editor and preview panes when all elements exist.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "initHorizontalResize"
+        ],
+        "functions": [
+          "initHorizontalResize"
+        ]
+      }
+    }
+  },
+  "cyclicComponents": {
+    "runtime": [],
+    "typeOnly": []
+  },
+  "layers": [
+    {
+      "name": "Cli",
+      "files": [
+        "cli/args.ts",
+        "cli/index.ts"
+      ]
+    },
+    {
+      "name": "Core",
+      "files": [
+        "core/apply-fixes.ts",
+        "core/dot-catalog.ts",
+        "core/dot-colors.ts",
+        "core/dot-vocab.ts",
+        "core/edit-distance.ts",
+        "core/export-pdf.ts",
+        "core/export-png.ts",
+        "core/export.ts",
+        "core/format.ts",
+        "core/graph-stats.ts",
+        "core/normalize-svg.ts",
+        "core/parse-graph.ts",
+        "core/render.ts",
+        "core/scan-dot.ts",
+        "core/semantic-lint.ts",
+        "core/structure-lint.ts",
+        "core/types.ts",
+        "core/validate.ts"
+      ]
+    },
+    {
+      "name": "Electron",
+      "files": [
+        "electron/app-menu.ts",
+        "electron/file-watcher.ts",
+        "electron/main.ts",
+        "electron/preload.ts"
+      ]
+    },
+    {
+      "name": "Autosave",
+      "files": [
+        "src/autosave/constants.ts"
+      ]
+    },
+    {
+      "name": "Editor",
+      "files": [
+        "src/editor/autocomplete.ts",
+        "src/editor/language.ts",
+        "src/editor/linting.ts",
+        "src/editor/search.ts",
+        "src/editor/theme.ts",
+        "src/editor/zoom.ts"
+      ]
+    },
+    {
+      "name": "Help",
+      "files": [
+        "src/help/dialog.ts"
+      ]
+    },
+    {
+      "name": "Root",
+      "files": [
+        "src/main.ts",
+        "src/vite-env.d.ts"
+      ]
+    },
+    {
+      "name": "Menu",
+      "files": [
+        "src/menu/commands.ts",
+        "src/menu/menu-template.ts"
+      ]
+    },
+    {
+      "name": "Palette",
+      "files": [
+        "src/palette/command-palette.ts"
+      ]
+    },
+    {
+      "name": "Platform",
+      "files": [
+        "src/platform/contract.ts",
+        "src/platform/global.d.ts",
+        "src/platform/index.ts"
+      ]
+    },
+    {
+      "name": "Preferences",
+      "files": [
+        "src/preferences/preferences-dialog.ts"
+      ]
+    },
+    {
+      "name": "Preview",
+      "files": [
+        "src/preview/render.ts",
+        "src/preview/zoom.ts"
+      ]
+    },
+    {
+      "name": "Recent",
+      "files": [
+        "src/recent/recent-files.ts"
+      ]
+    },
+    {
+      "name": "Session",
+      "files": [
+        "src/session/session.ts"
+      ]
+    },
+    {
+      "name": "Stats",
+      "files": [
+        "src/stats/stats-dialog.ts"
+      ]
+    },
+    {
+      "name": "Tabs",
+      "files": [
+        "src/tabs/manager.ts",
+        "src/tabs/tab-bar.ts"
+      ]
+    },
+    {
+      "name": "Theme",
+      "files": [
+        "src/theme/color-scheme.ts"
+      ]
+    },
+    {
+      "name": "Toolbar",
+      "files": [
+        "src/toolbar/actions.ts",
+        "src/toolbar/examples-menu.ts",
+        "src/toolbar/export-diagram.ts",
+        "src/toolbar/export-menu.ts",
+        "src/toolbar/find.ts",
+        "src/toolbar/format.ts",
+        "src/toolbar/layout-engine.ts",
+        "src/toolbar/new-diagram.ts",
+        "src/toolbar/open-diagram.ts",
+        "src/toolbar/pdf-options-dialog.ts",
+        "src/toolbar/recent-menu.ts",
+        "src/toolbar/save-as.ts",
+        "src/toolbar/save-diagram.ts",
+        "src/toolbar/shortcuts.ts",
+        "src/toolbar/theme-button.ts"
+      ]
+    },
+    {
+      "name": "Utils",
+      "files": [
+        "src/utils/debounce.ts"
+      ]
+    },
+    {
+      "name": "Watch",
+      "files": [
+        "src/watch/file-watch.ts",
+        "src/watch/watch-plan.ts"
+      ]
+    },
+    {
+      "name": "Window",
+      "files": [
+        "src/window/state.ts"
+      ]
+    },
+    {
+      "name": "Workspace",
+      "files": [
+        "src/workspace/resize.ts"
+      ]
+    }
+  ]
+}
