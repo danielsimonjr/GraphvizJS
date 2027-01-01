@@ -8,6 +8,8 @@
  * (CLI, Node, workers).
  */
 
+import { Vector2 } from '@danielsimonjr/fourjs-math';
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 /** Result of normalizing an SVG: the rewritten markup plus its padded dimensions. */
@@ -65,10 +67,13 @@ export function normalizeSvg(svg: string, padding = 10): NormalizedSvg {
     height = readDimensionAttr(openingTag, 'height') ?? 0;
   }
 
-  const paddedWidth = sanitize(width) + padding * 2;
-  const paddedHeight = sanitize(height) + padding * 2;
-  const paddedMinX = (Number.isFinite(minX) ? minX : 0) - padding;
-  const paddedMinY = (Number.isFinite(minY) ? minY : 0) - padding;
+  // Keep the origin and extent independent so large offsets don't lose small
+  // fractional dimensions to rounding when computing the padded viewBox.
+  const origin = new Vector2(
+    Number.isFinite(minX) ? minX : 0,
+    Number.isFinite(minY) ? minY : 0
+  ).subScalar(padding);
+  const size = new Vector2(sanitize(width), sanitize(height)).addScalar(2 * padding);
 
   // Strip attributes we are about to re-set, so the canonical set below wins
   // and isn't duplicated. `xmlns:xlink` must survive — only drop plain `xmlns`.
@@ -79,14 +84,14 @@ export function normalizeSvg(svg: string, padding = 10): NormalizedSvg {
 
   attrs +=
     ` xmlns="${SVG_NS}"` +
-    ` width="${paddedWidth}"` +
-    ` height="${paddedHeight}"` +
-    ` viewBox="${paddedMinX} ${paddedMinY} ${paddedWidth} ${paddedHeight}"` +
+    ` width="${size.x}"` +
+    ` height="${size.y}"` +
+    ` viewBox="${origin.x} ${origin.y} ${size.x} ${size.y}"` +
     ` preserveAspectRatio="xMidYMid meet"`;
 
   const rebuiltTag = `<svg${attrs}>`;
   const rewritten =
     svg.slice(0, tagMatch.index) + rebuiltTag + svg.slice(tagMatch.index! + openingTag.length);
 
-  return { svg: rewritten, width: paddedWidth, height: paddedHeight };
+  return { svg: rewritten, width: size.x, height: size.y };
 }

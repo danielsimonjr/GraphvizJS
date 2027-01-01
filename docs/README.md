@@ -30,12 +30,19 @@ it. Nothing in `archive/` is a live plan.
 ## Website
 
 Run `bun install --frozen-lockfile` at the root of the repository.
-Run `bun run docs:site` to build the [website](https://danielsimonjr.com/GraphvizJS/).
+Run `bun run build:site` to build the [website](https://danielsimonjr.com/GraphvizJS/).
 Open `site/index.html` for the project page and `site/api/index.html` for the reference.
 The generator reads the CLI help, exported core functions and Electron API from TypeScript source.
 Run `bun run test test/tools/site.test.ts` to check both pages.
 
 The [Site workflow](../.github/workflows/site.yml) runs on pushes to `master` and on manual requests for that branch.
-The build job has read access. A separate job accepts only the two HTML files.
-The deployment job sends the artifact to GitHub Pages. A final job checks both live pages.
-Select **GitHub Actions** as the Pages source after merge.
+The build job has read access. A separate job checks the pages and the editor assets.
+The deployment job sends the artifact to GitHub Pages. A final job checks the three live pages.
+
+The [editor](https://danielsimonjr.com/GraphvizJS/editor/) uses the same CodeMirror interface as Electron.
+SciEngJS runs Graphviz in the browser. MathTS handles zoom steps and fourJS computes the SVG export dimensions.
+MemoryJS indexes relations for the CLI and Electron. The browser uses maps with the same statistics algorithms because the MemoryJS package loads Node modules.
+
+Run `bun run build:web` to build only the editor. Run `bunx playwright install chromium` and `bun run test:web` to test the build.
+The test starts a local server at the Pages path, disconnects Chromium and checks rendering and export.
+The service worker caches the editor files under its own scope. Close all editor windows to activate a new version.

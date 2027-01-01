@@ -2,9 +2,9 @@ metadata:
   name: graphvizjs-desktop-client
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 177
+  totalFiles: 190
   totalModules: 4
-  totalExports: 279
+  totalExports: 289
 modules:
   src:
     cli/args.ts:
@@ -74,6 +74,25 @@ modules:
           typeOnly: true
       exports:
         - applyFixes
+    core/browser-graph-stats.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: core/measure-graph.ts
+          imports:
+            - measureGraph
+          typeOnly: false
+        - file: core/parse-graph.ts
+          imports:
+            - parseGraph
+          typeOnly: false
+        - file: core/types.ts
+          imports:
+            - GraphEdge
+            - GraphStats
+          typeOnly: true
+      exports:
+        - graphStats
     core/dot-catalog.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -124,13 +143,22 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: core/page-geometry.ts
+          imports:
+            - computePageGeometry
+          typeOnly: false
         - file: core/types.ts
           imports:
             - PdfExportOptions
           typeOnly: true
+        - file: core/page-geometry.ts
+          imports:
+            - computePageGeometry
+            - PageGeometry
+          typeOnly: false
       exports:
-        - PageGeometry
         - computePageGeometry
+        - PageGeometry
         - svgToPdfBytes
     core/export-png.ts:
       externalDependencies: []
@@ -184,13 +212,30 @@ modules:
         - FormatOptions
         - formatDot
     core/graph-stats.ts:
-      externalDependencies: []
+      externalDependencies:
+        - '@danielsimonjr/memoryjs/utils'
       nodeDependencies: []
       internalDependencies:
+        - file: core/measure-graph.ts
+          imports:
+            - measureGraph
+          typeOnly: false
         - file: core/parse-graph.ts
           imports:
             - parseGraph
           typeOnly: false
+        - file: core/types.ts
+          imports:
+            - GraphModel
+            - GraphStats
+          typeOnly: true
+      exports:
+        - computeStats
+        - graphStats
+    core/measure-graph.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
         - file: core/types.ts
           imports:
             - GraphEdge
@@ -198,15 +243,27 @@ modules:
             - GraphStats
           typeOnly: true
       exports:
-        - computeStats
-        - graphStats
+        - EdgeIndex
+        - measureGraph
     core/normalize-svg.ts:
-      externalDependencies: []
+      externalDependencies:
+        - '@danielsimonjr/fourjs-math'
       nodeDependencies: []
       internalDependencies: []
       exports:
         - NormalizedSvg
         - normalizeSvg
+    core/page-geometry.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: core/types.ts
+          imports:
+            - PdfExportOptions
+          typeOnly: true
+      exports:
+        - PageGeometry
+        - computePageGeometry
     core/parse-graph.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -717,6 +774,10 @@ modules:
           imports:
             - initHorizontalResize
           typeOnly: false
+        - file: src/platform/browser.ts
+          imports:
+            - '*'
+          typeOnly: false
       exports: []
     src/menu/commands.ts:
       externalDependencies: []
@@ -758,6 +819,66 @@ modules:
         - filterCommands
         - CommandPalette
         - createCommandPalette
+    src/platform/browser-export.ts:
+      externalDependencies:
+        - dompurify
+      nodeDependencies: []
+      internalDependencies:
+        - file: core/normalize-svg.ts
+          imports:
+            - normalizeSvg
+          typeOnly: false
+        - file: core/page-geometry.ts
+          imports:
+            - computePageGeometry
+          typeOnly: false
+        - file: src/preview/layout.ts
+          imports:
+            - renderSvg
+          typeOnly: false
+        - file: src/platform/contract.ts
+          imports:
+            - GraphvizApi
+          typeOnly: true
+      exports:
+        - renderSvg
+        - exportRender
+    src/platform/browser.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: core/browser-graph-stats.ts
+          imports:
+            - graphStats
+          typeOnly: false
+        - file: core/dot-vocab.ts
+          imports:
+            - buildDotVocabulary
+          typeOnly: false
+        - file: core/format.ts
+          imports:
+            - formatDot
+          typeOnly: false
+        - file: src/preview/layout.ts
+          imports:
+            - validateDiagram
+          typeOnly: false
+        - file: src/recent/recent-files.ts
+          imports:
+            - MAX_RECENT
+            - RECENT_FILES_KEY
+          typeOnly: false
+        - file: src/platform/browser-export.ts
+          imports:
+            - exportRender
+            - renderSvg
+          typeOnly: false
+        - file: src/platform/contract.ts
+          imports:
+            - GraphvizApi
+          typeOnly: true
+      exports:
+        - createBrowserApi
     src/platform/contract.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -847,6 +968,27 @@ modules:
         - PreferencesDialogOptions
         - PreferencesDialog
         - createPreferencesDialog
+    src/preview/layout.ts:
+      externalDependencies:
+        - '@danielsimonjr/sciengjs/graph'
+      nodeDependencies: []
+      internalDependencies:
+        - file: core/semantic-lint.ts
+          imports:
+            - semanticDiagnostics
+          typeOnly: false
+        - file: core/structure-lint.ts
+          imports:
+            - structuralDiagnostics
+          typeOnly: false
+        - file: core/types.ts
+          imports:
+            - DiagramDiagnostics
+            - LayoutEngine
+          typeOnly: true
+      exports:
+        - renderSvg
+        - validateDiagram
     src/preview/render.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -865,7 +1007,8 @@ modules:
         - PreviewOptions
         - createPreview
     src/preview/zoom.ts:
-      externalDependencies: []
+      externalDependencies:
+        - '@danielsimonjr/mathts-core'
       nodeDependencies: []
       internalDependencies: []
       exports:
@@ -1235,6 +1378,11 @@ modules:
       internalDependencies: []
       exports:
         - initHorizontalResize
+    web/register.js:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports: []
   config:
     playwright.config.ts:
       externalDependencies:
@@ -1249,6 +1397,12 @@ modules:
       nodeDependencies:
         - node:path
         - node:url
+      internalDependencies: []
+      exports: []
+    vite.web.config.ts:
+      externalDependencies:
+        - vite
+      nodeDependencies: []
       internalDependencies: []
       exports: []
     vitest.config.ts:
@@ -1267,6 +1421,20 @@ modules:
         - node:path
       internalDependencies: []
       exports: []
+    scripts/build-pwa.mjs:
+      externalDependencies:
+        - '@resvg/resvg-js'
+      nodeDependencies:
+        - node:crypto
+        - node:fs
+        - node:path
+      internalDependencies: []
+      exports: []
+    scripts/editor-worker.js:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports: []
     scripts/exe-entry.mjs:
       externalDependencies: []
       nodeDependencies: []
@@ -1283,6 +1451,14 @@ modules:
         - node:fs
         - node:path
         - node:url
+      internalDependencies: []
+      exports: []
+    scripts/test-web.mjs:
+      externalDependencies:
+        - '@playwright/test'
+        - vite
+      nodeDependencies:
+        - node:assert/strict
       internalDependencies: []
       exports: []
     tools/dependency-graph/analyze.ts:
@@ -1697,6 +1873,10 @@ modules:
         - vitest
       nodeDependencies: []
       internalDependencies:
+        - file: core/browser-graph-stats.ts
+          imports:
+            - graphStats
+          typeOnly: false
         - file: core/graph-stats.ts
           imports:
             - graphStats
@@ -2210,6 +2390,20 @@ modules:
             - fuzzyScore
           typeOnly: false
       exports: []
+    test/platform/browser.test.ts:
+      externalDependencies:
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/platform/browser.ts
+          imports:
+            - createBrowserApi
+          typeOnly: false
+        - file: src/recent/recent-files.ts
+          imports:
+            - RECENT_FILES_KEY
+          typeOnly: false
+      exports: []
     test/platform/index.test.ts:
       externalDependencies:
         - vitest
@@ -2228,6 +2422,25 @@ modules:
         - file: src/preferences/preferences-dialog.ts
           imports:
             - createPreferencesDialog
+          typeOnly: false
+      exports: []
+    test/preview/layout.test.ts:
+      externalDependencies:
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: core/types.ts
+          imports:
+            - LayoutEngine
+          typeOnly: true
+        - file: src/menu/menu-template.ts
+          imports:
+            - LAYOUT_ENGINES
+          typeOnly: false
+        - file: src/preview/layout.ts
+          imports:
+            - renderSvg
+            - validateDiagram
           typeOnly: false
       exports: []
     test/preview/render.test.ts:
@@ -2734,20 +2947,20 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 177
-  totalSourceFiles: 177
+  totalTypeScriptFiles: 190
+  totalSourceFiles: 190
   totalModules: 4
-  totalLinesOfCode: 19871
-  totalExports: 279
-  entryRoots: 25
-  reachableFiles: 68
-  dormantFiles: 1
-  orphanedFiles: 1
+  totalLinesOfCode: 20488
+  totalExports: 289
+  entryRoots: 28
+  reachableFiles: 74
+  dormantFiles: 2
+  orphanedFiles: 2
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 0
-  totalTypeOnlyImports: 67
-  noImporterFileCount: 2
+  totalTypeOnlyImports: 74
+  noImporterFileCount: 3
   unusedExportsCount: 38
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
@@ -2755,17 +2968,18 @@ statistics:
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 0
   totalClasses: 1
-  totalInterfaces: 70
-  totalFunctions: 165
+  totalInterfaces: 71
+  totalFunctions: 169
   totalTypeGuards: 3
   totalEnums: 0
-  totalConstants: 19
-  totalReExports: 7
+  totalConstants: 22
+  totalReExports: 9
 reachability:
   roots:
     - cli/args.ts
     - cli/index.ts
     - core/apply-fixes.ts
+    - core/browser-graph-stats.ts
     - core/dot-catalog.ts
     - core/dot-colors.ts
     - core/dot-vocab.ts
@@ -2775,7 +2989,9 @@ reachability:
     - core/export.ts
     - core/format.ts
     - core/graph-stats.ts
+    - core/measure-graph.ts
     - core/normalize-svg.ts
+    - core/page-geometry.ts
     - core/parse-graph.ts
     - core/render.ts
     - core/scan-dot.ts
@@ -2788,10 +3004,11 @@ reachability:
     - electron/preload.ts
     - test/setup.ts
     - src/main.ts
-  reachableCount: 68
-  dormantCount: 1
+  reachableCount: 74
+  dormantCount: 2
   orphaned:
     - src/platform/global.d.ts
+    - web/register.js
   testOnly: []
 warnings:
   - package.json entry 'dist-electron/main.js' did not resolve to a known source file. The entry is ignored.

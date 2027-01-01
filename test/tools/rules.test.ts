@@ -20,6 +20,16 @@ describe('layerOf', () => {
 });
 
 describe('checkLayering', () => {
+  it('limits browser adapters to portable helpers and keeps desktop code separate', () => {
+    const files = [
+      f('src/platform/browser.ts', [{ file: '../../core/format' }, { file: '../../core/render' }]),
+      f('src/main.ts', [{ file: '../core/format' }]),
+      f('core/format.ts'),
+      f('core/render.ts'),
+    ];
+    expect(checkLayering(files).map((v) => v.to)).toEqual(['core/render.ts', 'core/format.ts']);
+  });
+
   it('flags core importing outside core (core is a leaf)', () => {
     const files = [f('core/a.ts', [{ file: '../cli/x' }]), f('cli/x.ts')];
     const v = checkLayering(files);

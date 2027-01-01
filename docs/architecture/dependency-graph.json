@@ -3,11 +3,11 @@
     "name": "graphvizjs-desktop-client"
   },
   "stats": {
-    "fileCount": 67,
+    "fileCount": 73,
     "moduleCount": 22,
-    "totalLoc": 8420,
-    "edgeCount": 130,
-    "exportCount": 206
+    "totalLoc": 8691,
+    "edgeCount": 152,
+    "exportCount": 214
   },
   "modules": {
     "autosave": [
@@ -35,6 +35,8 @@
       "src/palette/command-palette.ts"
     ],
     "platform": [
+      "src/platform/browser-export.ts",
+      "src/platform/browser.ts",
       "src/platform/contract.ts",
       "src/platform/index.ts"
     ],
@@ -42,6 +44,7 @@
       "src/preferences/preferences-dialog.ts"
     ],
     "preview": [
+      "src/preview/layout.ts",
       "src/preview/render.ts",
       "src/preview/zoom.ts"
     ],
@@ -93,6 +96,7 @@
     ],
     "core": [
       "core/apply-fixes.ts",
+      "core/browser-graph-stats.ts",
       "core/dot-catalog.ts",
       "core/dot-colors.ts",
       "core/dot-vocab.ts",
@@ -102,7 +106,9 @@
       "core/export.ts",
       "core/format.ts",
       "core/graph-stats.ts",
+      "core/measure-graph.ts",
       "core/normalize-svg.ts",
+      "core/page-geometry.ts",
       "core/parse-graph.ts",
       "core/render.ts",
       "core/scan-dot.ts",
@@ -154,7 +160,9 @@
       "theme"
     ],
     "platform": [
-      "core"
+      "core",
+      "preview",
+      "recent"
     ],
     "preferences": [
       "theme"
@@ -319,10 +327,6 @@
         "name": "AttrType"
       },
       {
-        "file": "core/export-pdf.ts",
-        "name": "PageGeometry"
-      },
-      {
         "file": "core/format.ts",
         "name": "FormatOptions"
       },
@@ -331,8 +335,16 @@
         "name": "computeStats"
       },
       {
+        "file": "core/measure-graph.ts",
+        "name": "EdgeIndex"
+      },
+      {
         "file": "core/normalize-svg.ts",
         "name": "NormalizedSvg"
+      },
+      {
+        "file": "core/page-geometry.ts",
+        "name": "PageGeometry"
       },
       {
         "file": "core/parse-graph.ts",
@@ -438,13 +450,24 @@
     {
       "file": "src/menu/menu-template.ts",
       "testFiles": [
-        "test/menu/menu-template.test.ts"
+        "test/menu/menu-template.test.ts",
+        "test/preview/layout.test.ts"
       ]
     },
     {
       "file": "src/palette/command-palette.ts",
       "testFiles": [
         "test/palette/command-palette.test.ts"
+      ]
+    },
+    {
+      "file": "src/platform/browser-export.ts",
+      "testFiles": []
+    },
+    {
+      "file": "src/platform/browser.ts",
+      "testFiles": [
+        "test/platform/browser.test.ts"
       ]
     },
     {
@@ -471,6 +494,12 @@
       ]
     },
     {
+      "file": "src/preview/layout.ts",
+      "testFiles": [
+        "test/preview/layout.test.ts"
+      ]
+    },
+    {
       "file": "src/preview/render.ts",
       "testFiles": [
         "test/preview/render.test.ts"
@@ -485,6 +514,7 @@
     {
       "file": "src/recent/recent-files.ts",
       "testFiles": [
+        "test/platform/browser.test.ts",
         "test/recent/recent-files.test.ts"
       ]
     },
@@ -645,6 +675,12 @@
       ]
     },
     {
+      "file": "core/browser-graph-stats.ts",
+      "testFiles": [
+        "test/core/graph-stats.test.ts"
+      ]
+    },
+    {
       "file": "core/dot-catalog.ts",
       "testFiles": [
         "test/core/dot-catalog.test.ts",
@@ -705,12 +741,20 @@
       ]
     },
     {
+      "file": "core/measure-graph.ts",
+      "testFiles": []
+    },
+    {
       "file": "core/normalize-svg.ts",
       "testFiles": [
         "test/core/export-pdf.test.ts",
         "test/core/export-png.test.ts",
         "test/core/normalize-svg.test.ts"
       ]
+    },
+    {
+      "file": "core/page-geometry.ts",
+      "testFiles": []
     },
     {
       "file": "core/parse-graph.ts",
@@ -751,6 +795,7 @@
       "testFiles": [
         "test/editor/language.test.ts",
         "test/editor/linting.test.ts",
+        "test/preview/layout.test.ts",
         "test/session/session.test.ts",
         "test/tabs/manager.test.ts"
       ]
@@ -1005,7 +1050,7 @@
     },
     {
       "path": "src/main.ts",
-      "loc": 914,
+      "loc": 926,
       "exports": []
     },
     {
@@ -1036,6 +1081,21 @@
         "createCommandPalette",
         "Command",
         "CommandPalette"
+      ]
+    },
+    {
+      "path": "src/platform/browser-export.ts",
+      "loc": 65,
+      "exports": [
+        "renderSvg",
+        "exportRender"
+      ]
+    },
+    {
+      "path": "src/platform/browser.ts",
+      "loc": 129,
+      "exports": [
+        "createBrowserApi"
       ]
     },
     {
@@ -1085,6 +1145,14 @@
       ]
     },
     {
+      "path": "src/preview/layout.ts",
+      "loc": 38,
+      "exports": [
+        "renderSvg",
+        "validateDiagram"
+      ]
+    },
+    {
       "path": "src/preview/render.ts",
       "loc": 104,
       "exports": [
@@ -1096,7 +1164,7 @@
     },
     {
       "path": "src/preview/zoom.ts",
-      "loc": 149,
+      "loc": 144,
       "exports": [
         "createZoomController",
         "setupZoomControls",
@@ -1343,6 +1411,13 @@
       ]
     },
     {
+      "path": "core/browser-graph-stats.ts",
+      "loc": 22,
+      "exports": [
+        "graphStats"
+      ]
+    },
+    {
       "path": "core/dot-catalog.ts",
       "loc": 232,
       "exports": [
@@ -1381,11 +1456,9 @@
     },
     {
       "path": "core/export-pdf.ts",
-      "loc": 225,
+      "loc": 152,
       "exports": [
-        "computePageGeometry",
-        "svgToPdfBytes",
-        "PageGeometry"
+        "svgToPdfBytes"
       ]
     },
     {
@@ -1412,18 +1485,34 @@
     },
     {
       "path": "core/graph-stats.ts",
-      "loc": 119,
+      "loc": 32,
       "exports": [
         "computeStats",
         "graphStats"
       ]
     },
     {
-      "path": "core/normalize-svg.ts",
+      "path": "core/measure-graph.ts",
       "loc": 92,
+      "exports": [
+        "measureGraph",
+        "EdgeIndex"
+      ]
+    },
+    {
+      "path": "core/normalize-svg.ts",
+      "loc": 97,
       "exports": [
         "normalizeSvg",
         "NormalizedSvg"
+      ]
+    },
+    {
+      "path": "core/page-geometry.ts",
+      "loc": 73,
+      "exports": [
+        "computePageGeometry",
+        "PageGeometry"
       ]
     },
     {

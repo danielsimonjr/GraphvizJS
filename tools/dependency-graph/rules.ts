@@ -15,8 +15,16 @@ export function layerOf(path: string): string {
 
 // Which layers each layer may import (besides itself). Encodes the headless
 // architecture: core is a self-contained leaf; the CLI and Electron main both
-// sit on top of core; the renderer is Graphviz-free (its one allowed reference
-// to core is the type-only core/types contract, special-cased below).
+// sit on top of core; the desktop renderer uses the core/types contract only.
+// The web entry can reuse these specific browser-compatible helpers.
+const WEB_CORE = new Map([
+  ['src/platform/browser-export.ts', ['core/normalize-svg.ts', 'core/page-geometry.ts']],
+  [
+    'src/platform/browser.ts',
+    ['core/dot-vocab.ts', 'core/format.ts', 'core/browser-graph-stats.ts'],
+  ],
+  ['src/preview/layout.ts', ['core/semantic-lint.ts', 'core/structure-lint.ts']],
+]);
 const CORE_TYPES = 'core/types.ts';
 const POLICY: Record<string, ReadonlySet<string>> = {
   core: new Set(),
@@ -48,7 +56,7 @@ export function checkLayering(files: ParsedFile[]): LayerViolation[] {
       if (toLayer === from) continue; // intra-layer edges are always fine
 
       if (from === 'renderer' && toLayer === 'core') {
-        // The renderer may reference core only as the type-only core/types contract.
+        if (WEB_CORE.get(file.path)?.includes(to)) continue;
         if (dep.typeOnly && to === CORE_TYPES) continue;
         out.push({
           from: file.path,

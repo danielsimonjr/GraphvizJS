@@ -1,7 +1,21 @@
 import { describe, expect, it } from 'vitest';
+import { graphStats as browserGraphStats } from '../../core/browser-graph-stats';
 import { graphStats } from '../../core/graph-stats';
 
-describe('graphStats', () => {
+describe.each([
+  ['MemoryJS', graphStats],
+  ['browser', browserGraphStats],
+] as const)('graphStats (%s)', (_, graphStats) => {
+  it('removes every parallel edge before visiting a shared destination', () => {
+    const s = graphStats('digraph { a -> b; a -> b; d -> b; b -> c; e }');
+    expect(s).toMatchObject({ roots: 3, leaves: 2, isolated: 1, hasCycle: false });
+  });
+
+  it('finds a cycle even in a disconnected component with an incoming path', () => {
+    const s = graphStats('digraph { a -> b; x -> y -> z -> y }');
+    expect(s).toMatchObject({ roots: 2, leaves: 1, isolated: 0, hasCycle: true });
+  });
+
   it('counts nodes, edges, subgraphs, clusters', () => {
     const s = graphStats('digraph { subgraph cluster_a { x } a -> b -> c }');
     expect(s).toMatchObject({

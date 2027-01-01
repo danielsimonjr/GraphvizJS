@@ -828,9 +828,58 @@ body.dark .editor-host .cm-scroller::-webkit-scrollbar-thumb {
   border-style: solid;
 }
 
-@media (max-width: 640px) {
-  .app-main {
-    grid-template-columns: 1fr;
+@media (max-width: 800px) {
+  .app-shell {
+    grid-template-columns: minmax(0, 1fr);
+    height: 100dvh;
+  }
+
+  .toolbar,
+  .toolbar-left,
+  .toolbar-right {
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .toolbar-left,
+  .toolbar-right {
+    flex: 1 1 auto;
+  }
+
+  .toolbar-select {
+    flex: 1;
+    min-width: 4rem;
+  }
+
+  .toolbar-right {
+    justify-content: flex-end;
+  }
+
+  .toolbar-dropdown:first-child .toolbar-menu {
+    left: 0;
+    right: auto;
+    max-width: 60vw;
+  }
+
+  .app-main,
+  .app-header,
+  .app-footer {
+    padding: 0.5rem;
+  }
+
+  .workspace {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .divider,
+  .toolbar-separator {
+    display: none;
+  }
+
+  .panel[data-pane] {
+    flex: 1 1 0 !important;
+    min-width: 0;
   }
 }
 

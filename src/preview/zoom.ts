@@ -1,3 +1,5 @@
+import { BigNumber } from '@danielsimonjr/mathts-core';
+
 const ZOOM_MIN = 0.25;
 const ZOOM_MAX = 10;
 const ZOOM_STEP = 0.25;
@@ -38,18 +40,11 @@ export function createZoomController(
     onZoomChange?.(zoomLevel);
   }
 
-  function zoomIn(): void {
-    if (zoomLevel < ZOOM_MAX) {
-      zoomLevel = Math.min(ZOOM_MAX, zoomLevel + ZOOM_STEP);
-      applyZoom();
-    }
-  }
-
-  function zoomOut(): void {
-    if (zoomLevel > ZOOM_MIN) {
-      zoomLevel = Math.max(ZOOM_MIN, zoomLevel - ZOOM_STEP);
-      applyZoom();
-    }
+  function step(delta: number): void {
+    const next = new BigNumber(zoomLevel).add(delta).clamp(ZOOM_MIN, ZOOM_MAX).toNumber();
+    if (next === zoomLevel) return;
+    zoomLevel = next;
+    applyZoom();
   }
 
   function reset(): void {
@@ -62,8 +57,8 @@ export function createZoomController(
   }
 
   return {
-    zoomIn,
-    zoomOut,
+    zoomIn: () => step(ZOOM_STEP),
+    zoomOut: () => step(-ZOOM_STEP),
     reset,
     getLevel,
     applyZoom,
@@ -145,5 +140,5 @@ export function setupWheelZoom(previewEl: HTMLElement, controller: ZoomControlle
  * @returns No value.
  */
 export function updateLevelDisplay(element: HTMLElement, level: number): void {
-  element.textContent = `${Math.round(level * 100)}%`;
+  element.textContent = `${new BigNumber(level).multiply(100).toFixed(0)}%`;
 }

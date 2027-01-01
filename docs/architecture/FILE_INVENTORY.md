@@ -8,38 +8,38 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 177
+**Total files**: 190
 
 ## Disposition counts
 
 | Disposition | Count | Meaning |
 | --- | --: | --- |
-| `reachable` | 44 | A `src`-area file that an entry root reaches. |
-| `build-entry` | 24 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
+| `reachable` | 47 | A `src`-area file that an entry root reaches. |
+| `build-entry` | 27 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
-| `orphan` | 1 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 91 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
-| `tool` | 14 | A file in a `tools/` or `scripts/` folder outside `src/`. |
-| `config` | 3 | A `*.config.*` file of TypeScript or JavaScript. |
+| `orphan` | 2 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
+| `test` | 93 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `tool` | 17 | A file in a `tools/` or `scripts/` folder outside `src/`. |
+| `config` | 4 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **177** | |
+| **Total** | **190** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
-| `config` | 3 |
-| `src` | 69 |
-| `tests` | 91 |
-| `tools` | 14 |
+| `config` | 4 |
+| `src` | 76 |
+| `tests` | 93 |
+| `tools` | 17 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 132 |
-| `graphvizjs-desktop-client` | 45 |
+| `(root)` | 142 |
+| `graphvizjs-desktop-client` | 48 |
 
 ## All files
 
@@ -48,16 +48,19 @@ This report lists each source file that the map census finds, with a disposition
 | `cli/args.ts` | (root) | src | build-entry | 294 |
 | `cli/index.ts` | (root) | src | build-entry | 208 |
 | `core/apply-fixes.ts` | (root) | src | build-entry | 33 |
+| `core/browser-graph-stats.ts` | (root) | src | build-entry | 22 |
 | `core/dot-catalog.ts` | (root) | src | build-entry | 232 |
 | `core/dot-colors.ts` | (root) | src | build-entry | 184 |
 | `core/dot-vocab.ts` | (root) | src | build-entry | 203 |
 | `core/edit-distance.ts` | (root) | src | build-entry | 57 |
-| `core/export-pdf.ts` | (root) | src | build-entry | 225 |
+| `core/export-pdf.ts` | (root) | src | build-entry | 152 |
 | `core/export-png.ts` | (root) | src | build-entry | 43 |
 | `core/export.ts` | (root) | src | build-entry | 47 |
 | `core/format.ts` | (root) | src | build-entry | 161 |
-| `core/graph-stats.ts` | (root) | src | build-entry | 119 |
-| `core/normalize-svg.ts` | (root) | src | build-entry | 92 |
+| `core/graph-stats.ts` | (root) | src | build-entry | 32 |
+| `core/measure-graph.ts` | (root) | src | build-entry | 92 |
+| `core/normalize-svg.ts` | (root) | src | build-entry | 97 |
+| `core/page-geometry.ts` | (root) | src | build-entry | 73 |
 | `core/parse-graph.ts` | (root) | src | build-entry | 361 |
 | `core/render.ts` | (root) | src | build-entry | 129 |
 | `core/scan-dot.ts` | (root) | src | build-entry | 159 |
@@ -71,8 +74,11 @@ This report lists each source file that the map census finds, with a disposition
 | `electron/preload.ts` | (root) | src | build-entry | 39 |
 | `playwright.config.ts` | (root) | config | config | 28 |
 | `scripts/build-cli-exe.mjs` | (root) | tools | tool | 109 |
+| `scripts/build-pwa.mjs` | (root) | tools | tool | 29 |
+| `scripts/editor-worker.js` | (root) | tools | tool | 41 |
 | `scripts/exe-entry.mjs` | (root) | tools | tool | 10 |
 | `scripts/render-icon.mjs` | (root) | tools | tool | 13 |
+| `scripts/test-web.mjs` | (root) | tools | tool | 54 |
 | `src/autosave/constants.ts` | graphvizjs-desktop-client | src | reachable | 9 |
 | `src/editor/autocomplete.ts` | graphvizjs-desktop-client | src | reachable | 102 |
 | `src/editor/language.ts` | graphvizjs-desktop-client | src | reachable | 119 |
@@ -81,16 +87,19 @@ This report lists each source file that the map census finds, with a disposition
 | `src/editor/theme.ts` | graphvizjs-desktop-client | src | reachable | 32 |
 | `src/editor/zoom.ts` | graphvizjs-desktop-client | src | reachable | 155 |
 | `src/help/dialog.ts` | graphvizjs-desktop-client | src | reachable | 141 |
-| `src/main.ts` | graphvizjs-desktop-client | src | build-entry | 914 |
+| `src/main.ts` | graphvizjs-desktop-client | src | build-entry | 926 |
 | `src/menu/commands.ts` | graphvizjs-desktop-client | src | reachable | 91 |
 | `src/menu/menu-template.ts` | graphvizjs-desktop-client | src | reachable | 336 |
 | `src/palette/command-palette.ts` | graphvizjs-desktop-client | src | reachable | 173 |
+| `src/platform/browser-export.ts` | graphvizjs-desktop-client | src | reachable | 65 |
+| `src/platform/browser.ts` | graphvizjs-desktop-client | src | reachable | 129 |
 | `src/platform/contract.ts` | graphvizjs-desktop-client | src | reachable | 71 |
 | `src/platform/global.d.ts` | graphvizjs-desktop-client | src | orphan | 7 |
 | `src/platform/index.ts` | graphvizjs-desktop-client | src | reachable | 256 |
 | `src/preferences/preferences-dialog.ts` | graphvizjs-desktop-client | src | reachable | 118 |
+| `src/preview/layout.ts` | graphvizjs-desktop-client | src | reachable | 38 |
 | `src/preview/render.ts` | graphvizjs-desktop-client | src | reachable | 104 |
-| `src/preview/zoom.ts` | graphvizjs-desktop-client | src | reachable | 149 |
+| `src/preview/zoom.ts` | graphvizjs-desktop-client | src | reachable | 144 |
 | `src/recent/recent-files.ts` | graphvizjs-desktop-client | src | reachable | 31 |
 | `src/session/session.ts` | graphvizjs-desktop-client | src | reachable | 109 |
 | `src/stats/stats-dialog.ts` | graphvizjs-desktop-client | src | reachable | 83 |
@@ -119,7 +128,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/window/state.ts` | graphvizjs-desktop-client | src | reachable | 33 |
 | `src/workspace/resize.ts` | graphvizjs-desktop-client | src | reachable | 67 |
 | `test/architecture/no-vacuous-assertions.test.ts` | (root) | tests | test | 157 |
-| `test/architecture/renderer-purity.test.ts` | (root) | tests | test | 74 |
+| `test/architecture/renderer-purity.test.ts` | (root) | tests | test | 80 |
 | `test/cli/args.test.ts` | (root) | tests | test | 133 |
 | `test/cli/cli.integration.test.ts` | (root) | tests | test | 147 |
 | `test/cli/dist.integration.test.ts` | (root) | tests | test | 95 |
@@ -133,8 +142,8 @@ This report lists each source file that the map census finds, with a disposition
 | `test/core/export-png.test.ts` | (root) | tests | test | 25 |
 | `test/core/export.test.ts` | (root) | tests | test | 33 |
 | `test/core/format.test.ts` | (root) | tests | test | 83 |
-| `test/core/graph-stats.test.ts` | (root) | tests | test | 81 |
-| `test/core/normalize-svg.test.ts` | (root) | tests | test | 47 |
+| `test/core/graph-stats.test.ts` | (root) | tests | test | 95 |
+| `test/core/normalize-svg.test.ts` | (root) | tests | test | 55 |
 | `test/core/parse-graph.test.ts` | (root) | tests | test | 241 |
 | `test/core/render.test.ts` | (root) | tests | test | 16 |
 | `test/core/scan-dot.test.ts` | (root) | tests | test | 60 |
@@ -165,15 +174,17 @@ This report lists each source file that the map census finds, with a disposition
 | `test/editor/search.test.ts` | (root) | tests | test | 24 |
 | `test/editor/theme.test.ts` | (root) | tests | test | 39 |
 | `test/editor/zoom.test.ts` | (root) | tests | test | 331 |
-| `test/help/dialog.test.ts` | (root) | tests | test | 185 |
+| `test/help/dialog.test.ts` | (root) | tests | test | 183 |
 | `test/menu/commands.test.ts` | (root) | tests | test | 66 |
 | `test/menu/menu-template.test.ts` | (root) | tests | test | 138 |
 | `test/mocks/graphviz.ts` | (root) | tests | test | 56 |
 | `test/palette/command-palette.test.ts` | (root) | tests | test | 121 |
+| `test/platform/browser.test.ts` | (root) | tests | test | 93 |
 | `test/platform/index.test.ts` | (root) | tests | test | 123 |
 | `test/preferences/preferences-dialog.test.ts` | (root) | tests | test | 55 |
+| `test/preview/layout.test.ts` | (root) | tests | test | 24 |
 | `test/preview/render.test.ts` | (root) | tests | test | 277 |
-| `test/preview/zoom.test.ts` | (root) | tests | test | 139 |
+| `test/preview/zoom.test.ts` | (root) | tests | test | 152 |
 | `test/recent/recent-files.test.ts` | (root) | tests | test | 60 |
 | `test/session/session.test.ts` | (root) | tests | test | 125 |
 | `test/setup.ts` | (root) | tests | test | 97 |
@@ -202,9 +213,9 @@ This report lists each source file that the map census finds, with a disposition
 | `test/tools/index.test.ts` | (root) | tests | test | 77 |
 | `test/tools/ipc.test.ts` | (root) | tests | test | 117 |
 | `test/tools/render.test.ts` | (root) | tests | test | 121 |
-| `test/tools/rules.test.ts` | (root) | tests | test | 96 |
+| `test/tools/rules.test.ts` | (root) | tests | test | 106 |
 | `test/tools/scan.test.ts` | (root) | tests | test | 156 |
-| `test/tools/site.test.ts` | (root) | tests | test | 38 |
+| `test/tools/site.test.ts` | (root) | tests | test | 39 |
 | `test/utils/debounce.test.ts` | (root) | tests | test | 84 |
 | `test/watch/watch-plan.test.ts` | (root) | tests | test | 30 |
 | `test/window/state.test.ts` | (root) | tests | test | 36 |
@@ -214,14 +225,16 @@ This report lists each source file that the map census finds, with a disposition
 | `tools/dependency-graph/index.ts` | (root) | tools | tool | 210 |
 | `tools/dependency-graph/ipc.ts` | (root) | tools | tool | 105 |
 | `tools/dependency-graph/render.ts` | (root) | tools | tool | 163 |
-| `tools/dependency-graph/rules.ts` | (root) | tools | tool | 90 |
+| `tools/dependency-graph/rules.ts` | (root) | tools | tool | 98 |
 | `tools/dependency-graph/scan.ts` | (root) | tools | tool | 195 |
 | `tools/dependency-graph/types.ts` | (root) | tools | tool | 128 |
 | `tools/docs-check/index.ts` | (root) | tools | tool | 103 |
 | `tools/site/index.mjs` | (root) | tools | tool | 96 |
 | `tools/site/site.mjs` | (root) | tools | tool | 152 |
-| `vite.config.ts` | (root) | config | config | 64 |
+| `vite.config.ts` | (root) | config | config | 78 |
+| `vite.web.config.ts` | (root) | config | config | 28 |
 | `vitest.config.ts` | (root) | config | config | 27 |
+| `web/register.js` | (root) | src | orphan | 5 |
 
 ## Skipped links
 

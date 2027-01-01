@@ -15,6 +15,7 @@ it('builds repeatable project pages from the CLI, core and Electron contract', (
     expect(build()).toEqual(pages);
     const [home, api] = pages.map((html) => new DOMParser().parseFromString(html, 'text/html'));
     expect(home.querySelector('h1')?.textContent).toBe('GraphvizJS');
+    expect(home.querySelector('a[href="editor/"]')).not.toBeNull();
     expect(home.querySelector('a[href="api/"]')).not.toBeNull();
     expect(api.querySelector('a[href="../"]')).not.toBeNull();
     for (const page of [home, api]) {

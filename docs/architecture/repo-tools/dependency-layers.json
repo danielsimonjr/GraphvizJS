@@ -1,7 +1,7 @@
 {
   "metadata": {
     "name": "graphvizjs-desktop-client",
-    "version": "2.8.1",
+    "version": "2.9.0",
     "schemaVersion": "2.0.0",
     "language": "typescript"
   },
@@ -151,6 +151,40 @@
           "applyFixes"
         ]
       },
+      "core/browser-graph-stats.ts": {
+        "description": "browser-graph-stats module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./measure-graph.js",
+            "imports": [
+              "measureGraph"
+            ]
+          },
+          {
+            "file": "./parse-graph.js",
+            "imports": [
+              "parseGraph"
+            ]
+          },
+          {
+            "file": "./types.js",
+            "imports": [
+              "GraphEdge",
+              "GraphStats"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "graphStats"
+        ],
+        "constants": [
+          "graphStats"
+        ]
+      },
       "core/dot-catalog.ts": {
         "description": "The kind of value that a DOT attribute accepts.",
         "externalDependencies": [],
@@ -251,23 +285,38 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "./page-geometry.js",
+            "imports": [
+              "computePageGeometry"
+            ]
+          },
+          {
             "file": "./types.js",
             "imports": [
               "PdfExportOptions"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "./page-geometry.js",
+            "imports": [
+              "computePageGeometry",
+              "PageGeometry"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
         "exports": [
           "computePageGeometry",
+          "PageGeometry",
           "svgToPdfBytes"
         ],
-        "interfaces": [
+        "reExported": [
+          "computePageGeometry",
           "PageGeometry"
         ],
         "functions": [
-          "computePageGeometry",
           "svgToPdfBytes"
         ]
       },
@@ -365,9 +414,22 @@
       },
       "core/graph-stats.ts": {
         "description": "Measure a parsed graph and return its counts and flags.",
-        "externalDependencies": [],
+        "externalDependencies": [
+          {
+            "package": "@danielsimonjr/memoryjs/utils",
+            "imports": [
+              "RelationIndex"
+            ]
+          }
+        ],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "./measure-graph.js",
+            "imports": [
+              "measureGraph"
+            ]
+          },
           {
             "file": "./parse-graph.js",
             "imports": [
@@ -377,7 +439,6 @@
           {
             "file": "./types.js",
             "imports": [
-              "GraphEdge",
               "GraphModel",
               "GraphStats"
             ],
@@ -394,9 +455,42 @@
           "graphStats"
         ]
       },
+      "core/measure-graph.ts": {
+        "description": "Compute graph statistics using a relation index populated from the same model.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./types.js",
+            "imports": [
+              "GraphEdge",
+              "GraphModel",
+              "GraphStats"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "measureGraph"
+        ],
+        "interfaces": [
+          "EdgeIndex"
+        ],
+        "functions": [
+          "measureGraph"
+        ]
+      },
       "core/normalize-svg.ts": {
         "description": "Pure string-based SVG normalization.",
-        "externalDependencies": [],
+        "externalDependencies": [
+          {
+            "package": "@danielsimonjr/fourjs-math",
+            "imports": [
+              "Vector2"
+            ]
+          }
+        ],
         "nodeDependencies": [],
         "internalDependencies": [],
         "workspaceDependencies": [],
@@ -408,6 +502,30 @@
         ],
         "functions": [
           "normalizeSvg"
+        ]
+      },
+      "core/page-geometry.ts": {
+        "description": "The page size, orientation, and diagram rectangle for a PDF page, in points.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./types.js",
+            "imports": [
+              "PdfExportOptions"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "computePageGeometry"
+        ],
+        "interfaces": [
+          "PageGeometry"
+        ],
+        "functions": [
+          "computePageGeometry"
         ]
       },
       "core/parse-graph.ts": {
@@ -1451,6 +1569,12 @@
             "imports": [
               "initHorizontalResize"
             ]
+          },
+          {
+            "file": "./platform/browser",
+            "imports": [
+              "*"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -1558,6 +1682,113 @@
       }
     },
     "platform": {
+      "src/platform/browser-export.ts": {
+        "description": "browser-export module",
+        "externalDependencies": [
+          {
+            "package": "dompurify",
+            "imports": [
+              "default"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../../core/normalize-svg",
+            "imports": [
+              "normalizeSvg"
+            ]
+          },
+          {
+            "file": "../../core/page-geometry",
+            "imports": [
+              "computePageGeometry"
+            ]
+          },
+          {
+            "file": "../preview/layout",
+            "imports": [
+              "renderSvg"
+            ]
+          },
+          {
+            "file": "./contract",
+            "imports": [
+              "GraphvizApi"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "renderSvg",
+          "exportRender"
+        ],
+        "constants": [
+          "renderSvg",
+          "exportRender"
+        ]
+      },
+      "src/platform/browser.ts": {
+        "description": "browser module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../../core/browser-graph-stats",
+            "imports": [
+              "graphStats"
+            ]
+          },
+          {
+            "file": "../../core/dot-vocab",
+            "imports": [
+              "buildDotVocabulary"
+            ]
+          },
+          {
+            "file": "../../core/format",
+            "imports": [
+              "formatDot"
+            ]
+          },
+          {
+            "file": "../preview/layout",
+            "imports": [
+              "validateDiagram"
+            ]
+          },
+          {
+            "file": "../recent/recent-files",
+            "imports": [
+              "MAX_RECENT",
+              "RECENT_FILES_KEY"
+            ]
+          },
+          {
+            "file": "./browser-export",
+            "imports": [
+              "exportRender",
+              "renderSvg"
+            ]
+          },
+          {
+            "file": "./contract",
+            "imports": [
+              "GraphvizApi"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "createBrowserApi"
+        ],
+        "functions": [
+          "createBrowserApi"
+        ]
+      },
       "src/platform/contract.ts": {
         "description": "A file type filter for a native open or save dialog.",
         "externalDependencies": [],
@@ -1723,6 +1954,51 @@
       }
     },
     "preview": {
+      "src/preview/layout.ts": {
+        "description": "layout module",
+        "externalDependencies": [
+          {
+            "package": "@danielsimonjr/sciengjs/graph",
+            "imports": [
+              "checkDot",
+              "dotToSvg",
+              "LayoutEngine"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../../core/semantic-lint",
+            "imports": [
+              "semanticDiagnostics"
+            ]
+          },
+          {
+            "file": "../../core/structure-lint",
+            "imports": [
+              "structuralDiagnostics"
+            ]
+          },
+          {
+            "file": "../../core/types",
+            "imports": [
+              "DiagramDiagnostics",
+              "LayoutEngine"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "renderSvg",
+          "validateDiagram"
+        ],
+        "functions": [
+          "renderSvg",
+          "validateDiagram"
+        ]
+      },
       "src/preview/render.ts": {
         "description": "A function that schedules a preview render of DOT source.",
         "externalDependencies": [],
@@ -1756,7 +2032,14 @@
       },
       "src/preview/zoom.ts": {
         "description": "The zoom actions and the current level for the preview SVG.",
-        "externalDependencies": [],
+        "externalDependencies": [
+          {
+            "package": "@danielsimonjr/mathts-core",
+            "imports": [
+              "BigNumber"
+            ]
+          }
+        ],
         "nodeDependencies": [],
         "internalDependencies": [],
         "workspaceDependencies": [],
@@ -2551,6 +2834,16 @@
           "initHorizontalResize"
         ]
       }
+    },
+    "web": {
+      "web/register.js": {
+        "description": "register.js module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": []
+      }
     }
   },
   "cyclicComponents": {
@@ -2569,6 +2862,7 @@
       "name": "Core",
       "files": [
         "core/apply-fixes.ts",
+        "core/browser-graph-stats.ts",
         "core/dot-catalog.ts",
         "core/dot-colors.ts",
         "core/dot-vocab.ts",
@@ -2578,7 +2872,9 @@
         "core/export.ts",
         "core/format.ts",
         "core/graph-stats.ts",
+        "core/measure-graph.ts",
         "core/normalize-svg.ts",
+        "core/page-geometry.ts",
         "core/parse-graph.ts",
         "core/render.ts",
         "core/scan-dot.ts",
@@ -2643,6 +2939,8 @@
     {
       "name": "Platform",
       "files": [
+        "src/platform/browser-export.ts",
+        "src/platform/browser.ts",
         "src/platform/contract.ts",
         "src/platform/global.d.ts",
         "src/platform/index.ts"
@@ -2657,6 +2955,7 @@
     {
       "name": "Preview",
       "files": [
+        "src/preview/layout.ts",
         "src/preview/render.ts",
         "src/preview/zoom.ts"
       ]
@@ -2735,6 +3034,12 @@
       "name": "Workspace",
       "files": [
         "src/workspace/resize.ts"
+      ]
+    },
+    {
+      "name": "Web",
+      "files": [
+        "web/register.js"
       ]
     }
   ]

@@ -11,7 +11,7 @@
     "unreferencedAnywhereCount": 0,
     "referencedInModuleCount": 38,
     "unclassifiedExportCount": 0,
-    "noImporterFileCount": 2
+    "noImporterFileCount": 3
   },
   "unreferencedAnywhere": {},
   "unreferencedAnywhereNotes": {},
@@ -27,14 +27,14 @@
       "AttrType",
       "DotAttributeSpec"
     ],
-    "core/export-pdf.ts": [
-      "PageGeometry"
-    ],
     "core/format.ts": [
       "FormatOptions"
     ],
     "core/graph-stats.ts": [
       "computeStats"
+    ],
+    "core/measure-graph.ts": [
+      "EdgeIndex"
     ],
     "core/normalize-svg.ts": [
       "NormalizedSvg"
@@ -116,6 +116,7 @@
   "unclassifiedExports": {},
   "noImporterFiles": [
     "src/platform/global.d.ts",
-    "src/vite-env.d.ts"
+    "src/vite-env.d.ts",
+    "web/register.js"
   ]
 }

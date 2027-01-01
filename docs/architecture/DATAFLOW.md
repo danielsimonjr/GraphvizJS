@@ -1,8 +1,7 @@
 # GraphvizJS — Data Flow Documentation
 
-Every arrow that crosses from the renderer (`src/`) into Graphviz passes through the
-IPC boundary — the renderer holds no Graphviz. The CLI reaches the same `core/`
-functions in-process. These flows show both.
+The desktop renderer calls Graphviz through Electron IPC. The CLI calls the Node core directly.
+The [web editor](#web-editor) uses a browser implementation of the same editor API.
 
 ---
 
@@ -23,7 +22,20 @@ functions in-process. These flows show both.
 
 ---
 
+## Web editor
+
+1. In web mode, `src/main.ts` installs `createBrowserApi()` on `window.graphviz`.
+2. `src/preview/layout.ts` uses SciEngJS to render DOT and check syntax. The shared linters add structural and semantic diagnostics.
+3. The browser indexes edges with maps. The CLI and Electron use MemoryJS. Both paths call `measureGraph`.
+4. `browser-export.ts` uses SVG bytes, canvas for PNG, or jsPDF and svg2pdf.js for PDF. The adapter downloads each file.
+5. The browser stores session data in local storage when available. Recent files and their contents stay in memory.
+
+The service worker caches the editor files under `/GraphvizJS/editor/`.
+After installation, the editor can reload and export files offline.
+
 ## Overview
+
+The remaining diagrams show the desktop and CLI paths.
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐

@@ -1,10 +1,15 @@
-# GraphvizJS Desktop Client
+# GraphvizJS
 
-GraphvizJS is a desktop editor for [Graphviz](https://graphviz.org/) DOT diagrams with real-time preview, syntax highlighting, and SVG/PNG/PDF export. The app is built with Electron. The editor has multi-tab editing in CodeMirror and a live preview powered by Graphviz WebAssembly. The app also has a light/dark theme, a command palette, and zoom controls for the editor and the preview. All Graphviz work (render, validation, and export) runs headlessly in a Node-only core in the main process. The same core also ships as a `graphvizjs` CLI.
+GraphvizJS is a web and desktop editor for [Graphviz](https://graphviz.org/) DOT diagrams with real-time preview, syntax highlighting, and SVG/PNG/PDF export. The desktop app uses Electron. The editor has multi-tab editing in CodeMirror and a live preview powered by Graphviz WebAssembly. The app also has a light/dark theme, a command palette, and zoom controls for the editor and the preview. On the desktop, all Graphviz work (render, validation, and export) runs headlessly in a Node-only core in the main process. The same core also ships as a `graphvizjs` CLI.
 
 Based on [MermaidJS Desktop Client](https://github.com/skydiver/mermaidjs-desktop-client) by Martín M.
 
-[Website](https://danielsimonjr.com/GraphvizJS/) · [API reference](https://danielsimonjr.com/GraphvizJS/api/) · [Buy me a coffee](https://buymeacoffee.com/danielsimonjr)
+[Open the editor](https://danielsimonjr.com/GraphvizJS/editor/) · [Website](https://danielsimonjr.com/GraphvizJS/) · [API reference](https://danielsimonjr.com/GraphvizJS/api/) · [Buy me a coffee](https://buymeacoffee.com/danielsimonjr)
+
+Open the editor online once. Use the browser install command to run the editor as an app.
+You can edit and export diagrams offline after the browser saves the app files.
+Save downloads a copy. The browser keeps tabs in local storage if available.
+The recent file list lasts until you reload or close the page.
 
 # Table of Contents
 

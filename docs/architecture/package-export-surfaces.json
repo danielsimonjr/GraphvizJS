@@ -14,6 +14,7 @@
       "DOT_COLOR_ATTRIBUTES",
       "DOT_KEYWORDS",
       "DiagramDiagnostics",
+      "PageGeometry",
       "StructuralDiagnostic",
       "applyFixes",
       "buildDotVocabulary",
@@ -28,6 +29,7 @@
       "initGraphviz",
       "isColorAttribute",
       "isGraphvizReady",
+      "measureGraph",
       "nearest",
       "normalizeSvg",
       "parseGraph",
@@ -58,6 +60,7 @@
     "toolbar": [],
     "utils": [],
     "watch": [],
+    "web": [],
     "window": [],
     "workspace": []
   }

@@ -38,6 +38,13 @@ describe('preview/zoom', () => {
       expect(controller.getLevel()).toBe(1);
     });
 
+    it('stops notifying listeners at the lower bound', () => {
+      const onZoomChange = vi.fn();
+      const controller = createZoomController(previewEl, onZoomChange);
+      for (let i = 0; i < 4; i++) controller.zoomOut();
+      expect(onZoomChange.mock.calls).toEqual([[0.75], [0.5], [0.25]]);
+    });
+
     it('respects min/max bounds', () => {
       const controller = createZoomController(previewEl);
 
@@ -124,6 +131,12 @@ describe('preview/zoom', () => {
   });
 
   describe('updateLevelDisplay()', () => {
+    it('rounds halfway percentages in decimal arithmetic', () => {
+      const display = document.createElement('span');
+      updateLevelDisplay(display, 1.005);
+      expect(display.textContent).toBe('101%');
+    });
+
     it('formats percentage', () => {
       const display = document.createElement('span');
       updateLevelDisplay(display, 1);

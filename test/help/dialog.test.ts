@@ -176,9 +176,7 @@ describe('help/dialog', () => {
       aboutBtn.click();
 
       await vi.waitFor(() => {
-        expect(openExternal).toHaveBeenCalledWith(
-          'https://github.com/danielsimonjr/graphvizjs-desktop'
-        );
+        expect(openExternal).toHaveBeenCalledWith('https://github.com/danielsimonjr/GraphvizJS');
       });
     });
   });

@@ -1,34 +1,38 @@
 {
   "metadata": {
-    "totalSourceFiles": 67,
-    "totalTestFiles": 87,
-    "testedCount": 61,
-    "untestedCount": 6,
-    "coveragePercent": "91.0",
+    "totalSourceFiles": 74,
+    "totalTestFiles": 89,
+    "testedCount": 65,
+    "untestedCount": 9,
+    "coveragePercent": "87.8",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 67,
-      "testedActive": 61,
-      "activeUntested": 6,
+      "activeFiles": 74,
+      "testedActive": 65,
+      "activeUntested": 9,
       "excludedTotal": 0,
-      "percent": "91.0",
+      "percent": "87.8",
       "breakdown": {
-        "active_untested": 6
+        "active_untested": 9
       }
     }
   },
   "untestedFiles": [
+    "core/measure-graph.ts",
     "electron/app-menu.ts",
     "electron/file-watcher.ts",
     "electron/main.ts",
     "electron/preload.ts",
     "src/main.ts",
-    "src/watch/file-watch.ts"
+    "src/platform/browser-export.ts",
+    "src/watch/file-watch.ts",
+    "web/register.js"
   ],
   "testedFiles": [
     "cli/args.ts",
     "cli/index.ts",
     "core/apply-fixes.ts",
+    "core/browser-graph-stats.ts",
     "core/dot-catalog.ts",
     "core/dot-colors.ts",
     "core/dot-vocab.ts",
@@ -39,6 +43,7 @@
     "core/format.ts",
     "core/graph-stats.ts",
     "core/normalize-svg.ts",
+    "core/page-geometry.ts",
     "core/parse-graph.ts",
     "core/render.ts",
     "core/scan-dot.ts",
@@ -57,9 +62,11 @@
     "src/menu/commands.ts",
     "src/menu/menu-template.ts",
     "src/palette/command-palette.ts",
+    "src/platform/browser.ts",
     "src/platform/contract.ts",
     "src/platform/index.ts",
     "src/preferences/preferences-dialog.ts",
+    "src/preview/layout.ts",
     "src/preview/render.ts",
     "src/preview/zoom.ts",
     "src/recent/recent-files.ts",
@@ -99,6 +106,9 @@
     "core/apply-fixes.ts": [
       "test/core/apply-fixes.test.ts"
     ],
+    "core/browser-graph-stats.ts": [
+      "test/core/graph-stats.test.ts"
+    ],
     "core/dot-catalog.ts": [
       "test/core/dot-catalog.test.ts",
       "test/core/dot-vocab.test.ts"
@@ -132,10 +142,14 @@
     "core/graph-stats.ts": [
       "test/core/graph-stats.test.ts"
     ],
+    "core/measure-graph.ts": [],
     "core/normalize-svg.ts": [
       "test/core/export-pdf.test.ts",
       "test/core/export-png.test.ts",
       "test/core/normalize-svg.test.ts"
+    ],
+    "core/page-geometry.ts": [
+      "test/core/export-pdf.test.ts"
     ],
     "core/parse-graph.ts": [
       "test/core/parse-graph.test.ts"
@@ -162,6 +176,7 @@
       "test/core/validate-diagram.test.ts",
       "test/editor/language.test.ts",
       "test/editor/linting.test.ts",
+      "test/preview/layout.test.ts",
       "test/session/session.test.ts",
       "test/tabs/manager.test.ts",
       "test/toolbar/export-menu.test.ts"
@@ -202,10 +217,15 @@
       "test/menu/commands.test.ts"
     ],
     "src/menu/menu-template.ts": [
-      "test/menu/menu-template.test.ts"
+      "test/menu/menu-template.test.ts",
+      "test/preview/layout.test.ts"
     ],
     "src/palette/command-palette.ts": [
       "test/palette/command-palette.test.ts"
+    ],
+    "src/platform/browser-export.ts": [],
+    "src/platform/browser.ts": [
+      "test/platform/browser.test.ts"
     ],
     "src/platform/contract.ts": [
       "test/help/dialog.test.ts",
@@ -230,6 +250,9 @@
     "src/preferences/preferences-dialog.ts": [
       "test/preferences/preferences-dialog.test.ts"
     ],
+    "src/preview/layout.ts": [
+      "test/preview/layout.test.ts"
+    ],
     "src/preview/render.ts": [
       "test/preview/render.test.ts"
     ],
@@ -237,6 +260,7 @@
       "test/preview/zoom.test.ts"
     ],
     "src/recent/recent-files.ts": [
+      "test/platform/browser.test.ts",
       "test/recent/recent-files.test.ts"
     ],
     "src/session/session.ts": [
@@ -313,7 +337,8 @@
     ],
     "src/workspace/resize.ts": [
       "test/workspace/resize.test.ts"
-    ]
+    ],
+    "web/register.js": []
   },
   "testToSourceMap": {
     "test/architecture/no-vacuous-assertions.test.ts": [],
@@ -348,6 +373,7 @@
     ],
     "test/core/export-pdf.test.ts": [
       "core/export-pdf.ts",
+      "core/page-geometry.ts",
       "core/normalize-svg.ts",
       "core/render.ts"
     ],
@@ -363,6 +389,7 @@
       "core/format.ts"
     ],
     "test/core/graph-stats.test.ts": [
+      "core/browser-graph-stats.ts",
       "core/graph-stats.ts"
     ],
     "test/core/normalize-svg.test.ts": [
@@ -444,12 +471,21 @@
     "test/palette/command-palette.test.ts": [
       "src/palette/command-palette.ts"
     ],
+    "test/platform/browser.test.ts": [
+      "src/platform/browser.ts",
+      "src/recent/recent-files.ts"
+    ],
     "test/platform/index.test.ts": [
       "src/platform/index.ts",
       "src/platform/contract.ts"
     ],
     "test/preferences/preferences-dialog.test.ts": [
       "src/preferences/preferences-dialog.ts"
+    ],
+    "test/preview/layout.test.ts": [
+      "core/types.ts",
+      "src/menu/menu-template.ts",
+      "src/preview/layout.ts"
     ],
     "test/preview/render.test.ts": [
       "src/preview/render.ts"
@@ -563,6 +599,10 @@
   },
   "classifiedUntested": [
     {
+      "file": "core/measure-graph.ts",
+      "category": null
+    },
+    {
       "file": "electron/app-menu.ts",
       "category": null
     },
@@ -583,7 +623,15 @@
       "category": null
     },
     {
+      "file": "src/platform/browser-export.ts",
+      "category": null
+    },
+    {
       "file": "src/watch/file-watch.ts",
+      "category": null
+    },
+    {
+      "file": "web/register.js",
       "category": null
     }
   ]

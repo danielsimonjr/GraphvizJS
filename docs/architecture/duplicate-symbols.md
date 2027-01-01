@@ -17,11 +17,11 @@ A name is listed here when two or more distinct files across the monorepo define
 
 | Category | Count |
 | --- | --: |
-| **TRUE_DUPLICATE** (actionable) | 0 |
+| **TRUE_DUPLICATE** (actionable) | 4 |
 | DISPATCH_VARIANT | 0 |
 | ALIAS_DELEGATION | 0 |
-| ALLOWLISTED | 4 |
-| _Total flagged names_ | 4 |
+| ALLOWLISTED | 2 |
+| _Total flagged names_ | 6 |
 
 ## Summary — types (interface/type/enum)
 
@@ -37,7 +37,12 @@ A name is listed here when two or more distinct files across the monorepo define
 
 ### TRUE_DUPLICATE — actionable merge targets
 
-_None._
+| Name | Category | Defining files (package, public?, sub-tag) | Canonical hint |
+| --- | --- | --- | --- |
+| `graphStats` | constant+function | `core/browser-graph-stats.ts` (unknown, public, PLAIN)<br>`core/graph-stats.ts` (unknown, public, PLAIN)<br>`src/platform/index.ts` (unknown, internal, ALLOWLISTED: Each name is a renderer wrapper in src/platform/index.ts. The wrapper calls an IPC channel of the main process. A function of the same name sits on the other side of that channel, in core/ or in electron/. The renderer imports no runtime module of core, only the types in core/types. The two definitions are the two sides of the IPC boundary, not a copy.) | **AMBIGUOUS** |
+| `renderSvg` | constant+function | `src/platform/browser-export.ts` (unknown, internal, PLAIN)<br>`src/platform/index.ts` (unknown, internal, PLAIN)<br>`src/preview/layout.ts` (unknown, internal, PLAIN) | `internal-only` |
+| `validateDiagram` | function | `core/validate.ts` (unknown, public, PLAIN)<br>`src/platform/index.ts` (unknown, internal, ALLOWLISTED: Each name is a renderer wrapper in src/platform/index.ts. The wrapper calls an IPC channel of the main process. A function of the same name sits on the other side of that channel, in core/ or in electron/. The renderer imports no runtime module of core, only the types in core/types. The two definitions are the two sides of the IPC boundary, not a copy.)<br>`src/preview/layout.ts` (unknown, internal, PLAIN) | `core/validate.ts` |
+| `exportRender` | constant+function | `src/platform/browser-export.ts` (unknown, internal, PLAIN)<br>`src/platform/index.ts` (unknown, internal, PLAIN) | `internal-only` |
 
 ### DISPATCH_VARIANT — distinct public typed-dispatch surfaces
 
@@ -52,9 +57,7 @@ _None._
 | Name | Category | Defining files (package, public?, sub-tag) | Canonical hint |
 | --- | --- | --- | --- |
 | `formatDot` | function | `core/format.ts` (unknown, public, PLAIN)<br>`src/platform/index.ts` (unknown, internal, ALLOWLISTED: Each name is a renderer wrapper in src/platform/index.ts. The wrapper calls an IPC channel of the main process. A function of the same name sits on the other side of that channel, in core/ or in electron/. The renderer imports no runtime module of core, only the types in core/types. The two definitions are the two sides of the IPC boundary, not a copy.) | `core/format.ts` |
-| `graphStats` | function | `core/graph-stats.ts` (unknown, public, PLAIN)<br>`src/platform/index.ts` (unknown, internal, ALLOWLISTED: Each name is a renderer wrapper in src/platform/index.ts. The wrapper calls an IPC channel of the main process. A function of the same name sits on the other side of that channel, in core/ or in electron/. The renderer imports no runtime module of core, only the types in core/types. The two definitions are the two sides of the IPC boundary, not a copy.) | `core/graph-stats.ts` |
 | `setMenuTheme` | function | `electron/app-menu.ts` (unknown, internal, PLAIN)<br>`src/platform/index.ts` (unknown, internal, ALLOWLISTED: Each name is a renderer wrapper in src/platform/index.ts. The wrapper calls an IPC channel of the main process. A function of the same name sits on the other side of that channel, in core/ or in electron/. The renderer imports no runtime module of core, only the types in core/types. The two definitions are the two sides of the IPC boundary, not a copy.) | `internal-only` |
-| `validateDiagram` | function | `core/validate.ts` (unknown, public, PLAIN)<br>`src/platform/index.ts` (unknown, internal, ALLOWLISTED: Each name is a renderer wrapper in src/platform/index.ts. The wrapper calls an IPC channel of the main process. A function of the same name sits on the other side of that channel, in core/ or in electron/. The renderer imports no runtime module of core, only the types in core/types. The two definitions are the two sides of the IPC boundary, not a copy.) | `core/validate.ts` |
 
 ## Type duplicates (lower priority)
 

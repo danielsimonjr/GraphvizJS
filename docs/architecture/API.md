@@ -1,12 +1,12 @@
 # GraphvizJS — API Reference
 
-GraphvizJS exposes three public surfaces, all backed by the same `core/`:
+GraphvizJS exposes three public surfaces.
 
 1. The **`graphvizjs` CLI** — headless render / validate / format.
-2. The **`GraphvizApi` IPC contract** — `window.graphviz` in the renderer.
+2. The **`GraphvizApi` contract** on `window.graphviz` in Electron and the browser.
 3. The **`core/` module functions** — consumed by the CLI and the Electron main process.
 
-The symbol counts come from `repo-tools map`. The scope is every source file of the repository, including tests and tools. The tool counts 279 exports. The tool also counts 70 interfaces, 165 functions, 19 constants and 1 class. The Verification table at the end of this document records them.
+The symbol counts come from `repo-tools map`. The scope is every source file of the repository, including tests and tools. The tool counts 289 exports. The tool also counts 71 interfaces, 169 functions, 22 constants and 1 class. The Verification table at the end of this document records them.
 
 ---
 
@@ -129,6 +129,8 @@ Declared in `src/platform/contract.ts`, exposed on `window.graphviz` by
 `electron/preload.ts`, and wrapped for renderer use in `src/platform/index.ts`.
 `graph:check` compares preload calls to `ipcRenderer.invoke` with the contract and main process handlers.
 Renderer wrappers and push events fall outside the check.
+The [browser adapter](../../src/platform/browser.ts) implements the same interface without IPC.
+File writes start downloads. Native menu and file watch methods have no effect in the browser.
 
 ```typescript
 interface GraphvizApi {
@@ -174,9 +176,9 @@ touching `window.graphviz` directly — e.g. `renderSvg`, `validateDiagram`, `fo
 
 ## Core Functions
 
-`core/` is Node-only. Import paths carry explicit `.js` extensions (NodeNext) within
-`core/`/`cli/`; the renderer must **not** import these at runtime (type-only
-`core/types` is the sole exception).
+The CLI and Electron main process use Node imports with explicit `.js` extensions.
+The desktop renderer imports only the types from `core/types`.
+The [layer rules](../../tools/dependency-graph/rules.ts) list the portable functions available to the web build.
 
 ```typescript
 // core/render.ts
@@ -223,8 +225,7 @@ function graphStats(source: string): GraphStats    // parseGraph(source) → com
 
 ## Value Types
 
-Declared in `core/types.ts` — the shared vocabulary across the IPC boundary and the
-only `core/` module the renderer may (type-only) import.
+The value types in `core/types.ts` define the data that the desktop and browser adapters exchange with the editor.
 
 ```typescript
 type LayoutEngine = 'dot' | 'neato' | 'fdp' | 'sfdp' | 'circo' | 'twopi' | 'osage' | 'patchwork';
@@ -266,8 +267,8 @@ The application graph keeps its IPC and layer checks. The [repository graph](rep
 
 | Claim | Value | Source |
 |---|---|---|
-| totalExports | 279 | repo-tools map: dependency-graph.json |
-| totalInterfaces | 70 | repo-tools map: dependency-graph.json |
-| totalFunctions | 165 | repo-tools map: dependency-graph.json |
-| totalConstants | 19 | repo-tools map: dependency-graph.json |
+| totalExports | 289 | repo-tools map: dependency-graph.json |
+| totalInterfaces | 71 | repo-tools map: dependency-graph.json |
+| totalFunctions | 169 | repo-tools map: dependency-graph.json |
+| totalConstants | 22 | repo-tools map: dependency-graph.json |
 | totalClasses | 1 | repo-tools map: dependency-graph.json |

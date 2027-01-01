@@ -8,24 +8,30 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 67 |
-| Total Test Files | 87 |
-| Source Files with Tests | 61 |
-| Source Files without Tests | 6 |
-| Coverage (raw, direct-import) | **91.0%** |
+| Total Source Files | 74 |
+| Total Test Files | 89 |
+| Source Files with Tests | 65 |
+| Source Files without Tests | 9 |
+| Coverage (raw, direct-import) | **87.8%** |
 ---
 
 ## Source Files Not Imported By A Test
 
-The following 6 source files are not directly imported by any test file:
+The following 9 source files are not directly imported by any test file:
 
 ### root/
 
+- `core/measure-graph.ts`
 - `electron/app-menu.ts`
 - `electron/file-watcher.ts`
 - `electron/main.ts`
 - `electron/preload.ts`
 - `src/main.ts`
+- `web/register.js`
+
+### platform/
+
+- `src/platform/browser-export.ts`
 
 ### watch/
 
@@ -40,6 +46,7 @@ The following 6 source files are not directly imported by any test file:
 | `cli/args.ts` | `args.test.ts` |
 | `cli/index.ts` | `cli.integration.test.ts`, `offset.test.ts` |
 | `core/apply-fixes.ts` | `apply-fixes.test.ts` |
+| `core/browser-graph-stats.ts` | `graph-stats.test.ts` |
 | `core/dot-catalog.ts` | `dot-catalog.test.ts`, `dot-vocab.test.ts` |
 | `core/dot-colors.ts` | `dot-colors.test.ts`, `dot-vocab.test.ts` |
 | `core/dot-vocab.ts` | `dot-catalog.test.ts`, `dot-vocab.test.ts`, `autocomplete.test.ts`, `language.test.ts` |
@@ -50,12 +57,13 @@ The following 6 source files are not directly imported by any test file:
 | `core/format.ts` | `format.test.ts`, `format.test.ts` |
 | `core/graph-stats.ts` | `graph-stats.test.ts` |
 | `core/normalize-svg.ts` | `export-pdf.test.ts`, `export-png.test.ts`, `normalize-svg.test.ts` |
+| `core/page-geometry.ts` | `export-pdf.test.ts` |
 | `core/parse-graph.ts` | `parse-graph.test.ts` |
 | `core/render.ts` | `export-pdf.test.ts`, `export-png.test.ts`, `normalize-svg.test.ts`, `render.test.ts`, `validate.test.ts` |
 | `core/scan-dot.ts` | `scan-dot.test.ts` |
 | `core/semantic-lint.ts` | `semantic-lint.test.ts` |
 | `core/structure-lint.ts` | `structure-lint.test.ts` |
-| `core/types.ts` | `semantic-lint.test.ts`, `structure-lint.test.ts`, `validate-diagram.test.ts`, `language.test.ts`, `linting.test.ts`, `session.test.ts`, `manager.test.ts`, `export-menu.test.ts` |
+| `core/types.ts` | `semantic-lint.test.ts`, `structure-lint.test.ts`, `validate-diagram.test.ts`, `language.test.ts`, `linting.test.ts`, `layout.test.ts`, `session.test.ts`, `manager.test.ts`, `export-menu.test.ts` |
 | `core/validate.ts` | `validate-diagram.test.ts` |
 | `autosave/constants.ts` | `session.test.ts` |
 | `editor/autocomplete.ts` | `autocomplete.test.ts` |
@@ -66,14 +74,16 @@ The following 6 source files are not directly imported by any test file:
 | `editor/zoom.ts` | `zoom.test.ts` |
 | `help/dialog.ts` | `dialog.test.ts` |
 | `menu/commands.ts` | `commands.test.ts` |
-| `menu/menu-template.ts` | `menu-template.test.ts` |
+| `menu/menu-template.ts` | `menu-template.test.ts`, `layout.test.ts` |
 | `palette/command-palette.ts` | `command-palette.test.ts` |
+| `platform/browser.ts` | `browser.test.ts` |
 | `platform/contract.ts` | `dialog.test.ts`, `index.test.ts`, `color-scheme.test.ts`, `export-diagram.test.ts`, `open-diagram.test.ts`, `save-as.test.ts`, `save-diagram.test.ts`, `state.test.ts` |
 | `platform/index.ts` | `dialog.test.ts`, `index.test.ts`, `color-scheme.test.ts`, `export-diagram.test.ts`, `open-diagram.test.ts`, `save-as.test.ts`, `save-diagram.test.ts`, `state.test.ts` |
 | `preferences/preferences-dialog.ts` | `preferences-dialog.test.ts` |
+| `preview/layout.ts` | `layout.test.ts` |
 | `preview/render.ts` | `render.test.ts` |
 | `preview/zoom.ts` | `zoom.test.ts` |
-| `recent/recent-files.ts` | `recent-files.test.ts` |
+| `recent/recent-files.ts` | `browser.test.ts`, `recent-files.test.ts` |
 | `session/session.ts` | `session.test.ts` |
 | `stats/stats-dialog.ts` | `stats-dialog.test.ts` |
 | `tabs/manager.ts` | `manager.test.ts`, `tab-bar.test.ts` |
@@ -116,11 +126,11 @@ The following 6 source files are not directly imported by any test file:
 | `core/dot-colors.test.ts` | 1 files |
 | `core/dot-vocab.test.ts` | 3 files |
 | `core/edit-distance.test.ts` | 1 files |
-| `core/export-pdf.test.ts` | 3 files |
+| `core/export-pdf.test.ts` | 4 files |
 | `core/export-png.test.ts` | 3 files |
 | `core/export.test.ts` | 1 files |
 | `core/format.test.ts` | 1 files |
-| `core/graph-stats.test.ts` | 1 files |
+| `core/graph-stats.test.ts` | 2 files |
 | `core/normalize-svg.test.ts` | 2 files |
 | `core/parse-graph.test.ts` | 1 files |
 | `core/render.test.ts` | 1 files |
@@ -154,8 +164,10 @@ The following 6 source files are not directly imported by any test file:
 | `menu/commands.test.ts` | 1 files |
 | `menu/menu-template.test.ts` | 1 files |
 | `palette/command-palette.test.ts` | 1 files |
+| `platform/browser.test.ts` | 2 files |
 | `platform/index.test.ts` | 2 files |
 | `preferences/preferences-dialog.test.ts` | 1 files |
+| `preview/layout.test.ts` | 3 files |
 | `preview/render.test.ts` | 1 files |
 | `preview/zoom.test.ts` | 1 files |
 | `recent/recent-files.test.ts` | 1 files |

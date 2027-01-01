@@ -30,6 +30,14 @@ describe('normalizeSvg', () => {
     expect(svg).toContain('viewBox="-5 -3 120 70"');
   });
 
+  it('pads negative origins and fractional extents in SVG user units', () => {
+    const input = '<svg viewBox="-7.25 -3 14.5 6.25"></svg>';
+    const { svg, width, height } = normalizeSvg(input, 0.5);
+    expect(svg).toContain('viewBox="-7.75 -3.5 15.5 7.25"');
+    expect(width).toBe(15.5);
+    expect(height).toBe(7.25);
+  });
+
   it('falls back to width/height when viewBox is absent', () => {
     const input = '<svg width="80" height="40" xmlns="http://www.w3.org/2000/svg"></svg>';
     const { width, height } = normalizeSvg(input, 5);

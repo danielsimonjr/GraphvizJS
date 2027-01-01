@@ -4,7 +4,7 @@
 
 # graphvizjs-desktop-client - Dependency Graph
 
-**Version**: 2.8.1
+**Version**: 2.9.0
 
 This document provides a comprehensive dependency graph of all files, components, imports, functions, and variables in the codebase.
 
@@ -35,10 +35,11 @@ This document provides a comprehensive dependency graph of all files, components
 21. [Watch Dependencies](#watch-dependencies)
 22. [Window Dependencies](#window-dependencies)
 23. [Workspace Dependencies](#workspace-dependencies)
-24. [Dependency Matrix](#dependency-matrix)
-25. [Circular Dependency Analysis](#circular-dependency-analysis)
-26. [Visual Dependency Graph](#visual-dependency-graph)
-27. [Summary Statistics](#summary-statistics)
+24. [Web Dependencies](#web-dependencies)
+25. [Dependency Matrix](#dependency-matrix)
+26. [Circular Dependency Analysis](#circular-dependency-analysis)
+27. [Visual Dependency Graph](#visual-dependency-graph)
+28. [Summary Statistics](#summary-statistics)
 
 ---
 
@@ -48,7 +49,7 @@ This document provides a comprehensive dependency graph of all files, components
 The codebase is organized into the following modules:
 
 - **cli**: 2 files
-- **core**: 18 files
+- **core**: 21 files
 - **electron**: 4 files
 - **autosave**: 1 file
 - **editor**: 6 files
@@ -56,9 +57,9 @@ The codebase is organized into the following modules:
 - **root**: 2 files
 - **menu**: 2 files
 - **palette**: 1 file
-- **platform**: 3 files
+- **platform**: 5 files
 - **preferences**: 1 file
-- **preview**: 2 files
+- **preview**: 3 files
 - **recent**: 1 file
 - **session**: 1 file
 - **stats**: 1 file
@@ -69,6 +70,7 @@ The codebase is organized into the following modules:
 - **watch**: 2 files
 - **window**: 1 file
 - **workspace**: 1 file
+- **web**: 1 file
 
 ---
 
@@ -135,6 +137,20 @@ The codebase is organized into the following modules:
 
 ---
 
+### `core/browser-graph-stats.ts` - browser-graph-stats module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./measure-graph.js` | `measureGraph` | Import |
+| `./parse-graph.js` | `parseGraph` | Import |
+| `./types.js` | `GraphEdge, GraphStats` | Import (type-only) |
+
+**Exports:**
+- Constants: `graphStats`
+
+---
+
 ### `core/dot-catalog.ts` - The kind of value that a DOT attribute accepts.
 
 **Exports:**
@@ -180,11 +196,13 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `./page-geometry.js` | `computePageGeometry` | Import |
 | `./types.js` | `PdfExportOptions` | Import (type-only) |
+| `./page-geometry.js` | `computePageGeometry, PageGeometry` | Re-export |
 
 **Exports:**
-- Interfaces: `PageGeometry`
-- Functions: `computePageGeometry`, `svgToPdfBytes`
+- Functions: `svgToPdfBytes`
+- Re-exports: `computePageGeometry`, `PageGeometry`
 
 ---
 
@@ -227,22 +245,59 @@ The codebase is organized into the following modules:
 
 ### `core/graph-stats.ts` - Measure a parsed graph and return its counts and flags.
 
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `@danielsimonjr/memoryjs/utils` | `RelationIndex` |
+
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `./measure-graph.js` | `measureGraph` | Import |
 | `./parse-graph.js` | `parseGraph` | Import |
-| `./types.js` | `GraphEdge, GraphModel, GraphStats` | Import (type-only) |
+| `./types.js` | `GraphModel, GraphStats` | Import (type-only) |
 
 **Exports:**
 - Functions: `computeStats`, `graphStats`
 
 ---
 
+### `core/measure-graph.ts` - Compute graph statistics using a relation index populated from the same model.
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./types.js` | `GraphEdge, GraphModel, GraphStats` | Import (type-only) |
+
+**Exports:**
+- Interfaces: `EdgeIndex`
+- Functions: `measureGraph`
+
+---
+
 ### `core/normalize-svg.ts` - Pure string-based SVG normalization.
+
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `@danielsimonjr/fourjs-math` | `Vector2` |
 
 **Exports:**
 - Interfaces: `NormalizedSvg`
 - Functions: `normalizeSvg`
+
+---
+
+### `core/page-geometry.ts` - The page size, orientation, and diagram rectangle for a PDF page, in points.
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./types.js` | `PdfExportOptions` | Import (type-only) |
+
+**Exports:**
+- Interfaces: `PageGeometry`
+- Functions: `computePageGeometry`
 
 ---
 
@@ -624,6 +679,7 @@ The codebase is organized into the following modules:
 | `./watch/file-watch` | `setupFileWatch` | Import |
 | `./window/state` | `loadEditorZoom, saveEditorZoom` | Import |
 | `./workspace/resize` | `initHorizontalResize` | Import |
+| `./platform/browser` | `*` | Import |
 
 ---
 
@@ -684,6 +740,44 @@ The codebase is organized into the following modules:
 <a id="platform-dependencies"></a>
 
 ## Platform Dependencies
+
+### `src/platform/browser-export.ts` - browser-export module
+
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `dompurify` | `default` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../../core/normalize-svg` | `normalizeSvg` | Import |
+| `../../core/page-geometry` | `computePageGeometry` | Import |
+| `../preview/layout` | `renderSvg` | Import |
+| `./contract` | `GraphvizApi` | Import (type-only) |
+
+**Exports:**
+- Constants: `renderSvg`, `exportRender`
+
+---
+
+### `src/platform/browser.ts` - browser module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../../core/browser-graph-stats` | `graphStats` | Import |
+| `../../core/dot-vocab` | `buildDotVocabulary` | Import |
+| `../../core/format` | `formatDot` | Import |
+| `../preview/layout` | `validateDiagram` | Import |
+| `../recent/recent-files` | `MAX_RECENT, RECENT_FILES_KEY` | Import |
+| `./browser-export` | `exportRender, renderSvg` | Import |
+| `./contract` | `GraphvizApi` | Import (type-only) |
+
+**Exports:**
+- Functions: `createBrowserApi`
+
+---
 
 ### `src/platform/contract.ts` - A file type filter for a native open or save dialog.
 
@@ -751,6 +845,25 @@ The codebase is organized into the following modules:
 
 ## Preview Dependencies
 
+### `src/preview/layout.ts` - layout module
+
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `@danielsimonjr/sciengjs/graph` | `checkDot, dotToSvg, LayoutEngine` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../../core/semantic-lint` | `semanticDiagnostics` | Import |
+| `../../core/structure-lint` | `structuralDiagnostics` | Import |
+| `../../core/types` | `DiagramDiagnostics, LayoutEngine` | Import (type-only) |
+
+**Exports:**
+- Functions: `renderSvg`, `validateDiagram`
+
+---
+
 ### `src/preview/render.ts` - A function that schedules a preview render of DOT source.
 
 **Internal Dependencies:**
@@ -767,6 +880,11 @@ The codebase is organized into the following modules:
 ---
 
 ### `src/preview/zoom.ts` - The zoom actions and the current level for the preview SVG.
+
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `@danielsimonjr/mathts-core` | `BigNumber` |
 
 **Exports:**
 - Interfaces: `ZoomController`
@@ -1161,6 +1279,14 @@ The codebase is organized into the following modules:
 
 ---
 
+<a id="web-dependencies"></a>
+
+## Web Dependencies
+
+### `web/register.js` - register.js module
+
+---
+
 <a id="dependency-matrix"></a>
 ## Dependency Matrix
 
@@ -1168,30 +1294,38 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/main` | 30 files | 0 files |
-| `core/types` | 0 files | 28 files |
+| `core/types` | 0 files | 32 files |
+| `src/main` | 31 files | 0 files |
 | `src/platform/index` | 2 files | 13 files |
 | `src/toolbar/actions` | 11 files | 1 file |
 | `electron/main` | 10 files | 0 files |
+| `src/platform/browser` | 7 files | 1 file |
 | `cli/index` | 7 files | 0 files |
 | `core/export` | 5 files | 2 files |
-| `core/semantic-lint` | 5 files | 1 file |
+| `core/semantic-lint` | 5 files | 2 files |
+| `src/platform/contract` | 1 file | 6 files |
+| `core/dot-vocab` | 3 files | 3 files |
 | `core/validate` | 4 files | 2 files |
 | `src/theme/color-scheme` | 1 file | 5 files |
-| `core/dot-vocab` | 3 files | 2 files |
-| `src/platform/contract` | 1 file | 4 files |
+| `core/graph-stats` | 3 files | 2 files |
+| `core/structure-lint` | 3 files | 2 files |
+| `src/platform/browser-export` | 4 files | 1 file |
+| `src/preview/layout` | 3 files | 2 files |
 | `src/toolbar/export-diagram` | 4 files | 1 file |
-| `core/graph-stats` | 2 files | 2 files |
+| `core/browser-graph-stats` | 3 files | 1 file |
+| `core/format` | 1 file | 3 files |
+| `core/parse-graph` | 2 files | 2 files |
 | `core/render` | 1 file | 3 files |
 | `core/scan-dot` | 0 files | 4 files |
-| `core/structure-lint` | 3 files | 1 file |
 | `src/menu/menu-template` | 1 file | 3 files |
 | `src/session/session` | 3 files | 1 file |
-| `core/format` | 1 file | 2 files |
-| `core/parse-graph` | 2 files | 1 file |
+| `core/export-pdf` | 2 files | 1 file |
+| `core/measure-graph` | 1 file | 2 files |
+| `core/page-geometry` | 1 file | 2 files |
 | `electron/app-menu` | 2 files | 1 file |
 | `src/menu/commands` | 2 files | 1 file |
 | `src/preview/render` | 2 files | 1 file |
+| `src/recent/recent-files` | 1 file | 2 files |
 | `src/tabs/manager` | 1 file | 2 files |
 | `src/toolbar/export-menu` | 1 file | 2 files |
 | `src/toolbar/format` | 1 file | 2 files |
@@ -1199,15 +1333,7 @@ The codebase is organized into the following modules:
 | `core/apply-fixes` | 1 file | 1 file |
 | `core/dot-catalog` | 0 files | 2 files |
 | `core/dot-colors` | 0 files | 2 files |
-| `core/export-pdf` | 1 file | 1 file |
-| `electron/file-watcher` | 1 file | 1 file |
-| `src/autosave/constants` | 0 files | 2 files |
-| `src/editor/autocomplete` | 1 file | 1 file |
-| `src/editor/language` | 1 file | 1 file |
-| `src/editor/linting` | 1 file | 1 file |
-| `src/help/dialog` | 1 file | 1 file |
-| `src/preferences/preferences-dialog` | 1 file | 1 file |
-| `src/recent/recent-files` | 1 file | 1 file |
+| `core/normalize-svg` | 0 files | 2 files |
 
 ---
 
@@ -1229,16 +1355,16 @@ graph TD
 
     subgraph Core
         N2[apply-fixes]
-        N3[dot-catalog]
-        N4[dot-colors]
-        N5[dot-vocab]
-        N6[edit-distance]
-        N7[export-pdf]
-        N8[export-png]
-        N9[export]
-        N10[format]
-        N11[graph-stats]
-        N12[...8 more]
+        N3[browser-graph-stats]
+        N4[dot-catalog]
+        N5[dot-colors]
+        N6[dot-vocab]
+        N7[edit-distance]
+        N8[export-pdf]
+        N9[export-png]
+        N10[export]
+        N11[format]
+        N12[...11 more]
     end
 
     subgraph Electron
@@ -1280,93 +1406,98 @@ graph TD
     end
 
     subgraph Platform
-        N30[contract]
-        N31[global.d]
-        N32[index]
+        N30[browser-export]
+        N31[browser]
+        N32[contract]
+        N33[global.d]
+        N34[index]
     end
 
     subgraph Preferences
-        N33[preferences-dialog]
+        N35[preferences-dialog]
     end
 
     subgraph Preview
-        N34[render]
-        N35[zoom]
+        N36[layout]
+        N37[render]
+        N38[zoom]
     end
 
     subgraph Recent
-        N36[recent-files]
+        N39[recent-files]
     end
 
     subgraph Session
-        N37[session]
+        N40[session]
     end
 
     subgraph Stats
-        N38[stats-dialog]
+        N41[stats-dialog]
     end
 
     subgraph Tabs
-        N39[manager]
-        N40[tab-bar]
+        N42[manager]
+        N43[tab-bar]
     end
 
     subgraph Theme
-        N41[color-scheme]
+        N44[color-scheme]
     end
 
     subgraph Toolbar
-        N42[actions]
-        N43[examples-menu]
-        N44[export-diagram]
-        N45[export-menu]
-        N46[find]
-        N47[format]
-        N48[layout-engine]
-        N49[new-diagram]
-        N50[open-diagram]
-        N51[pdf-options-dialog]
-        N52[...5 more]
+        N45[actions]
+        N46[examples-menu]
+        N47[export-diagram]
+        N48[export-menu]
+        N49[find]
+        N50[format]
+        N51[layout-engine]
+        N52[new-diagram]
+        N53[open-diagram]
+        N54[pdf-options-dialog]
+        N55[...5 more]
     end
 
     subgraph Utils
-        N53[debounce]
+        N56[debounce]
     end
 
     subgraph Watch
-        N54[file-watch]
-        N55[watch-plan]
+        N57[file-watch]
+        N58[watch-plan]
     end
 
     subgraph Window
-        N56[state]
+        N59[state]
     end
 
     subgraph Workspace
-        N57[resize]
+        N60[resize]
+    end
+
+    subgraph Web
+        N61[register.js]
     end
 
     N1 --> N2
-    N1 --> N9
     N1 --> N10
     N1 --> N11
     N1 --> N0
-    N5 --> N3
-    N5 --> N4
-    N9 --> N7
-    N9 --> N8
+    N6 --> N4
+    N6 --> N5
+    N10 --> N8
+    N10 --> N9
     N13 --> N28
-    N13 --> N41
-    N14 --> N55
-    N15 --> N5
-    N15 --> N9
+    N13 --> N44
+    N14 --> N58
+    N15 --> N6
     N15 --> N10
     N15 --> N11
-    N15 --> N30
+    N15 --> N32
     N15 --> N13
     N15 --> N14
-    N16 --> N30
-    N24 --> N32
+    N16 --> N32
+    N24 --> N34
     N25 --> N17
     N25 --> N18
     N25 --> N19
@@ -1378,48 +1509,51 @@ graph TD
     N25 --> N27
     N25 --> N28
     N25 --> N29
-    N25 --> N32
-    N25 --> N33
     N25 --> N34
     N25 --> N35
-    N25 --> N36
     N25 --> N37
     N25 --> N38
     N25 --> N39
     N25 --> N40
     N25 --> N41
     N25 --> N42
-    N25 --> N47
-    N25 --> N48
-    N25 --> N54
-    N25 --> N56
+    N25 --> N43
+    N25 --> N44
+    N25 --> N45
+    N25 --> N50
+    N25 --> N51
     N25 --> N57
-    N27 --> N32
+    N25 --> N59
+    N25 --> N60
+    N25 --> N31
+    N27 --> N34
     N27 --> N28
-    N28 --> N41
+    N28 --> N44
+    N30 --> N36
+    N30 --> N32
+    N31 --> N3
+    N31 --> N6
+    N31 --> N11
+    N31 --> N36
+    N31 --> N39
     N31 --> N30
-    N32 --> N30
-    N33 --> N41
-    N34 --> N53
-    N36 --> N32
-    N37 --> N17
-    N37 --> N32
-    N40 --> N39
-    N41 --> N32
-    N42 --> N43
-    N42 --> N44
-    N42 --> N45
-    N42 --> N46
-    N42 --> N47
-    N42 --> N49
-    N42 --> N50
-    N44 --> N32
-    N44 --> N45
-    N44 --> N51
-    N47 --> N32
-    N50 --> N32
-    N54 --> N32
-    N56 --> N32
+    N31 --> N32
+    N33 --> N32
+    N34 --> N32
+    N35 --> N44
+    N37 --> N56
+    N39 --> N34
+    N40 --> N17
+    N40 --> N34
+    N43 --> N42
+    N44 --> N34
+    N45 --> N46
+    N45 --> N47
+    N45 --> N48
+    N45 --> N49
+    N45 --> N50
+    N45 --> N52
+    N45 --> N53
 ```
 
 ---
@@ -1429,17 +1563,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 177 |
-| Subsystems | 22 |
-| Total Lines of Code | 19871 |
-| Total Exports | 279 |
-| Total Re-exports | 7 |
+| Total Source Files | 190 |
+| Subsystems | 23 |
+| Total Lines of Code | 20488 |
+| Total Exports | 289 |
+| Total Re-exports | 9 |
 | Total Classes | 1 |
-| Total Interfaces | 70 |
-| Total Functions | 165 |
+| Total Interfaces | 71 |
+| Total Functions | 169 |
 | Total Type Guards | 3 |
 | Total Enums | 0 |
-| Type-only Imports | 67 |
+| Type-only Imports | 74 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 0 |
 | Files in Runtime Cycles | 0 |
@@ -1447,4 +1581,4 @@ graph TD
 
 ---
 
-*Version*: 2.8.1
+*Version*: 2.9.0

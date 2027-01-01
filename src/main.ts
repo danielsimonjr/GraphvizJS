@@ -80,6 +80,11 @@ const EDITOR_THEME = createEditorTheme();
 window.addEventListener('DOMContentLoaded', bootstrap);
 
 async function bootstrap(): Promise<void> {
+  if (import.meta.env.MODE === 'web') {
+    const { createBrowserApi } = await import('./platform/browser');
+    window.graphviz = createBrowserApi();
+  }
+
   const host = document.querySelector<HTMLDivElement>('#editor-host');
   const previewElement = document.querySelector<HTMLDivElement>('#preview-host');
   const newDiagramButton = document.querySelector<HTMLButtonElement>('[data-action="new-diagram"]');
@@ -648,6 +653,13 @@ async function bootstrap(): Promise<void> {
   window.setInterval(() => {
     void persistSession(platformStore, captureCurrentSession());
   }, AUTOSAVE_INTERVAL);
+
+  if (import.meta.env.MODE === 'web') {
+    // Flush edits that are still inside the 500 ms debounce when navigating away.
+    window.addEventListener('pagehide', () => {
+      void persistSession(platformStore, captureCurrentSession());
+    });
+  }
 
   setupHelpDialog(helpButton);
 

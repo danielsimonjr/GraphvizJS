@@ -8,11 +8,11 @@
 
 | Metric | Value |
 | --- | --- |
-| Files | 67 |
+| Files | 73 |
 | Modules | 22 |
-| Lines of code | 8420 |
-| Internal edges | 130 |
-| Exports | 206 |
+| Lines of code | 8691 |
+| Internal edges | 152 |
+| Exports | 214 |
 
 ## Modules
 
@@ -28,6 +28,7 @@
 ### core
 
 - `core/apply-fixes.ts`
+- `core/browser-graph-stats.ts`
 - `core/dot-catalog.ts`
 - `core/dot-colors.ts`
 - `core/dot-vocab.ts`
@@ -37,7 +38,9 @@
 - `core/export.ts`
 - `core/format.ts`
 - `core/graph-stats.ts`
+- `core/measure-graph.ts`
 - `core/normalize-svg.ts`
+- `core/page-geometry.ts`
 - `core/parse-graph.ts`
 - `core/render.ts`
 - `core/scan-dot.ts`
@@ -77,6 +80,8 @@
 
 ### platform
 
+- `src/platform/browser-export.ts`
+- `src/platform/browser.ts`
 - `src/platform/contract.ts`
 - `src/platform/index.ts`
 
@@ -86,6 +91,7 @@
 
 ### preview
 
+- `src/preview/layout.ts`
 - `src/preview/render.ts`
 - `src/preview/zoom.ts`
 
@@ -158,7 +164,7 @@
 | electron | core, menu, platform, theme, watch |
 | help | platform |
 | menu | platform, theme |
-| platform | core |
+| platform | core, preview, recent |
 | preferences | theme |
 | preview | core, utils |
 | recent | platform |
@@ -215,10 +221,11 @@ None. ✅
 - `FileWatchOptions` in `src/watch/file-watch.ts`
 - `DotAttributeSpec` in `core/dot-catalog.ts`
 - `AttrType` in `core/dot-catalog.ts`
-- `PageGeometry` in `core/export-pdf.ts`
 - `FormatOptions` in `core/format.ts`
 - `computeStats` in `core/graph-stats.ts`
+- `EdgeIndex` in `core/measure-graph.ts`
 - `NormalizedSvg` in `core/normalize-svg.ts`
+- `PageGeometry` in `core/page-geometry.ts`
 - `Tok` in `core/parse-graph.ts`
 - `TokKind` in `core/parse-graph.ts`
 - `BalanceResult` in `core/scan-dot.ts`
@@ -244,14 +251,17 @@ None. ✅
 | `src/help/dialog.ts` | `test/help/dialog.test.ts` |
 | `src/main.ts` | — |
 | `src/menu/commands.ts` | `test/menu/commands.test.ts` |
-| `src/menu/menu-template.ts` | `test/menu/menu-template.test.ts` |
+| `src/menu/menu-template.ts` | `test/menu/menu-template.test.ts`, `test/preview/layout.test.ts` |
 | `src/palette/command-palette.ts` | `test/palette/command-palette.test.ts` |
+| `src/platform/browser-export.ts` | — |
+| `src/platform/browser.ts` | `test/platform/browser.test.ts` |
 | `src/platform/contract.ts` | — |
 | `src/platform/index.ts` | `test/help/dialog.test.ts`, `test/platform/index.test.ts`, `test/theme/color-scheme.test.ts`, `test/toolbar/export-diagram.test.ts`, `test/toolbar/open-diagram.test.ts`, `test/toolbar/save-as.test.ts`, `test/toolbar/save-diagram.test.ts`, `test/window/state.test.ts` |
 | `src/preferences/preferences-dialog.ts` | `test/preferences/preferences-dialog.test.ts` |
+| `src/preview/layout.ts` | `test/preview/layout.test.ts` |
 | `src/preview/render.ts` | `test/preview/render.test.ts` |
 | `src/preview/zoom.ts` | `test/preview/zoom.test.ts` |
-| `src/recent/recent-files.ts` | `test/recent/recent-files.test.ts` |
+| `src/recent/recent-files.ts` | `test/platform/browser.test.ts`, `test/recent/recent-files.test.ts` |
 | `src/session/session.ts` | `test/session/session.test.ts` |
 | `src/stats/stats-dialog.ts` | `test/stats/stats-dialog.test.ts` |
 | `src/tabs/manager.ts` | `test/tabs/manager.test.ts`, `test/tabs/tab-bar.test.ts` |
@@ -278,6 +288,7 @@ None. ✅
 | `src/window/state.ts` | `test/window/state.test.ts` |
 | `src/workspace/resize.ts` | `test/workspace/resize.test.ts` |
 | `core/apply-fixes.ts` | `test/core/apply-fixes.test.ts` |
+| `core/browser-graph-stats.ts` | `test/core/graph-stats.test.ts` |
 | `core/dot-catalog.ts` | `test/core/dot-catalog.test.ts`, `test/core/dot-vocab.test.ts` |
 | `core/dot-colors.ts` | `test/core/dot-colors.test.ts`, `test/core/dot-vocab.test.ts` |
 | `core/dot-vocab.ts` | `test/core/dot-catalog.test.ts`, `test/core/dot-vocab.test.ts`, `test/editor/autocomplete.test.ts`, `test/editor/language.test.ts` |
@@ -287,13 +298,15 @@ None. ✅
 | `core/export.ts` | `test/core/export.test.ts` |
 | `core/format.ts` | `test/core/format.test.ts`, `test/toolbar/format.test.ts` |
 | `core/graph-stats.ts` | `test/core/graph-stats.test.ts` |
+| `core/measure-graph.ts` | — |
 | `core/normalize-svg.ts` | `test/core/export-pdf.test.ts`, `test/core/export-png.test.ts`, `test/core/normalize-svg.test.ts` |
+| `core/page-geometry.ts` | — |
 | `core/parse-graph.ts` | `test/core/parse-graph.test.ts` |
 | `core/render.ts` | `test/core/export-pdf.test.ts`, `test/core/export-png.test.ts`, `test/core/normalize-svg.test.ts`, `test/core/render.test.ts`, `test/core/validate.test.ts` |
 | `core/scan-dot.ts` | `test/core/scan-dot.test.ts` |
 | `core/semantic-lint.ts` | `test/core/semantic-lint.test.ts` |
 | `core/structure-lint.ts` | `test/core/structure-lint.test.ts` |
-| `core/types.ts` | `test/editor/language.test.ts`, `test/editor/linting.test.ts`, `test/session/session.test.ts`, `test/tabs/manager.test.ts` |
+| `core/types.ts` | `test/editor/language.test.ts`, `test/editor/linting.test.ts`, `test/preview/layout.test.ts`, `test/session/session.test.ts`, `test/tabs/manager.test.ts` |
 | `core/validate.ts` | `test/core/validate-diagram.test.ts` |
 | `cli/args.ts` | `test/cli/args.test.ts` |
 | `cli/index.ts` | `test/cli/cli.integration.test.ts`, `test/cli/offset.test.ts` |
